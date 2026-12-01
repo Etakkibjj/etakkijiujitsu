@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EJJ 4 Invitational - Torneo No-Gi Submission Only | Verano 2027</title>
+    <title>EJJ 4 Invitational - Inscripción | Verano 2027</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Orbitron (Sci-Fi/Retro), Rajdhani (Tech), Yellowtail (Miami Script) -->
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
+        // Configure Tailwind custom font families and Miami/Outrun neon palette
         tailwind.config = {
             theme: {
                 extend: {
@@ -60,7 +61,7 @@
         }
 
         /* =========================================================
-           CANVAS DE FONDO MIAMI 90s / OUTRUN DE ALTA DEFINICIÓN
+           CANVAS DE FONDO MIAMI 90s / OUTRUN
         ========================================================= */
         #miami-canvas {
             position: fixed;
@@ -72,17 +73,16 @@
             pointer-events: none;
         }
 
-        /* Viñeta sutil para legibilidad perfecta de tarjetas */
         .retro-vignette {
             position: fixed;
             inset: 0;
             z-index: -2;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 42%, rgba(6, 2, 17, 0.12) 0%, rgba(6, 2, 17, 0.58) 100%);
+            background: radial-gradient(circle at 50% 42%, rgba(6, 2, 17, 0.12) 0%, rgba(6, 2, 17, 0.62) 100%);
         }
 
         /* =========================================================
-           TUBOS FINOS DE NEÓN ANIMADOS (CIRCULANDO Y CAMBIANDO COLOR)
+           TUBOS FINOS DE NEÓN ANIMADOS
         ========================================================= */
         .neon-tube-horizontal {
             height: 3px;
@@ -104,7 +104,6 @@
             100% { box-shadow: 0 0 12px #b537f2, 0 0 26px rgba(181, 55, 242, 0.9); }
         }
 
-        /* Tubos verticales finos en los bordes laterales de pantalla */
         .neon-side-tube-left, .neon-side-tube-right {
             position: fixed;
             top: 0;
@@ -132,7 +131,6 @@
             100% { background-position: 50% 300%; }
         }
 
-        /* Contenedor con borde de tubo fino de neón circulante */
         @property --tube-angle {
             syntax: '<angle>';
             initial-value: 0deg;
@@ -161,7 +159,7 @@
         }
 
         .neon-card-inner {
-            background: rgba(11, 5, 26, 0.86);
+            background: rgba(11, 5, 26, 0.88);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-radius: calc(1.25rem - 2px);
@@ -180,19 +178,14 @@
             text-shadow: 0 0 8px rgba(0, 243, 255, 0.85), 0 0 22px rgba(0, 243, 255, 0.55);
         }
 
-        .text-neon-gold {
-            color: #fff066;
-            text-shadow: 0 0 8px rgba(255, 230, 0, 0.85), 0 0 18px rgba(255, 165, 0, 0.55);
-        }
-
-        /* Botón Reglamento Oficial estilo Tubo Neón */
+        /* Botón Reglamento Oficial */
         .btn-reglamento {
             position: relative;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.65rem;
-            padding: 0.85rem 1.8rem;
+            padding: 0.75rem 1.6rem;
             border-radius: 999px;
             font-family: 'Orbitron', sans-serif;
             font-weight: 700;
@@ -224,10 +217,10 @@
             border: 1.5px solid rgba(0, 243, 255, 0.38);
             color: #ffffff;
             border-radius: 0.75rem;
-            padding: 0.72rem 1rem;
+            padding: 0.75rem 1rem;
             width: 100%;
             font-family: 'Rajdhani', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 600;
             transition: all 0.2s ease;
         }
@@ -244,14 +237,14 @@
         }
 
         /* Badges de Categoría */
-        .badge-iniciantes {
+        .badge-iniciante {
             background: rgba(0, 255, 157, 0.14);
             color: #00ff9d;
             border: 1px solid rgba(0, 255, 157, 0.55);
             box-shadow: 0 0 10px rgba(0, 255, 157, 0.25);
         }
 
-        .badge-avanzados {
+        .badge-avanzado {
             background: rgba(255, 0, 127, 0.18);
             color: #ff66b2;
             border: 1px solid rgba(255, 0, 127, 0.65);
@@ -274,32 +267,28 @@
 </head>
 <body class="antialiased selection:bg-pink-500 selection:text-white">
 
-    <!-- =========================================================
-         ESCENARIO RETRO MIAMI 90s DE ALTA DEFINICIÓN (CANVAS 2D)
-    ========================================================= -->
+    <!-- ESCENARIO RETRO MIAMI 90s -->
     <canvas id="miami-canvas" aria-hidden="true"></canvas>
     <div class="retro-vignette" aria-hidden="true"></div>
 
-    <!-- Tubos finos de neón en los 4 bordes de pantalla -->
+    <!-- Tubos finos de neón -->
     <div class="neon-tube-horizontal sticky top-0 z-40"></div>
     <div class="neon-side-tube-left hidden sm:block"></div>
     <div class="neon-side-tube-right hidden sm:block"></div>
 
-    <!-- =========================================================
-         CONTENEDOR PRINCIPAL
-    ========================================================= -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
 
-        <!-- HEADER Y LOGOTIPO CUSTOM SVG: EJJ 4 / Invitational / NOGI SUBMISSION ONLY -->
-        <header class="text-center mb-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/70 border border-cyan-400/50 text-xs sm:text-sm font-orbitron tracking-widest text-cyan-300 mb-4 shadow-lg">
+        <!-- HEADER Y LOGOTIPO CUSTOM SVG -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/70 border border-cyan-400/50 text-xs sm:text-sm font-orbitron tracking-widest text-cyan-300 mb-3 shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
-                <span>EDICIÓN VERANO 2027 • GRAPPLING PROFESIONAL & AMATEUR</span>
+                <span>EDICIÓN VERANO 2027 • NOGI SUBMISSION ONLY</span>
             </div>
 
             <!-- Logotipo Oficial SVG -->
-            <div class="flex justify-center my-2">
-                <svg class="w-full max-w-[540px] h-auto drop-shadow-[0_0_24px_rgba(255,0,127,0.55)]" viewBox="0 0 640 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div class="flex justify-center my-1">
+                <svg class="w-full max-w-[480px] h-auto drop-shadow-[0_0_24px_rgba(255,0,127,0.55)]" viewBox="0 0 640 270" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#ffffff"/>
@@ -322,27 +311,22 @@
                         </filter>
                     </defs>
 
-                    <!-- Triángulo invertido retro Miami -->
                     <polygon points="150,24 490,24 320,235" fill="rgba(17, 8, 38, 0.72)" stroke="url(#triNeon)" stroke-width="4" filter="url(#neonGlow)"/>
                     <polygon points="168,34 472,34 320,218" fill="none" stroke="#00f3ff" stroke-width="1.2" stroke-dasharray="8 6" opacity="0.7"/>
 
-                    <!-- Líneas horizontales neón laterales -->
                     <line x1="35" y1="95" x2="155" y2="95" stroke="#00f3ff" stroke-width="3" filter="url(#neonGlow)"/>
                     <line x1="60" y1="107" x2="162" y2="107" stroke="#ff007f" stroke-width="2"/>
                     <line x1="485" y1="95" x2="605" y2="95" stroke="#00f3ff" stroke-width="3" filter="url(#neonGlow)"/>
                     <line x1="478" y1="107" x2="580" y2="107" stroke="#ff007f" stroke-width="2"/>
 
-                    <!-- Título Principal: EJJ 4 -->
                     <text x="320" y="114" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="900" font-size="82" letter-spacing="6" fill="url(#chromeGrad)" stroke="#ff007f" stroke-width="2.5" filter="url(#neonGlow)">
                         EJJ 4
                     </text>
 
-                    <!-- Subtítulo Script: Invitational (Solo primera letra Mayúscula) -->
                     <text x="320" y="168" text-anchor="middle" font-family="'Yellowtail', cursive" font-size="58" fill="#ff4da6" stroke="#ffffff" stroke-width="0.9" filter="url(#neonGlow)">
                         Invitational
                     </text>
 
-                    <!-- Pill Inferior: NOGI SUBMISSION ONLY -->
                     <rect x="145" y="192" width="350" height="34" rx="17" fill="#090418" stroke="#00f3ff" stroke-width="2.2" filter="url(#neonGlow)"/>
                     <text x="320" y="214" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="700" font-size="16" letter-spacing="3.5" fill="#5ceeff">
                         NOGI SUBMISSION ONLY
@@ -350,102 +334,33 @@
                 </svg>
             </div>
 
-            <!-- Reglas EBI + Overtime por Puntos + Botón al Reglamento Oficial -->
-            <div class="mt-3 flex flex-col items-center gap-4">
-                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-orbitron font-bold tracking-wider">
-                    <span class="px-3.5 py-1.5 rounded-lg bg-pink-500/15 border border-pink-500/50 text-neon-pink">
-                        <i class="fa-solid fa-fire-flame-curved mr-1.5"></i>REGLAS EBI
-                    </span>
-                    <span class="text-cyan-400 hidden sm:inline">•</span>
-                    <span class="px-3.5 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/50 text-neon-cyan">
-                        <i class="fa-solid fa-stopwatch mr-1.5"></i>OVERTIME POR PUNTOS
-                    </span>
-                    <span class="text-pink-400 hidden sm:inline">•</span>
-                    <span class="px-3.5 py-1.5 rounded-lg bg-yellow-400/15 border border-yellow-400/50 text-neon-gold">
-                        <i class="fa-solid fa-sun mr-1.5"></i>VERANO 2027
-                    </span>
-                </div>
-
-                <!-- Botón Link al Reglamento Oficial -->
+            <!-- Botón Reglamento -->
+            <div class="mt-2 flex justify-center">
                 <a href="http://etakkibjj.github.io/etakkijiujitsu/reglamento.html" target="_blank" rel="noopener noreferrer" class="btn-reglamento text-xs sm:text-sm">
                     <i class="fa-solid fa-book-open text-cyan-300 text-base"></i>
-                    <span>VER REGLAMENTO OFICIAL (EBI / OT PUNTOS)</span>
+                    <span>REGLAMENTO OFICIAL</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-pink-400 text-xs"></i>
                 </a>
             </div>
         </header>
 
         <!-- =========================================================
-             TARJETAS DE ESTADÍSTICAS EN VIVO
-        ========================================================= -->
-        <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 mb-8">
-            <div class="neon-border-runner">
-                <div class="neon-card-inner p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-orbitron uppercase tracking-wider text-cyan-300">Total Inscriptos</p>
-                        <p id="stat-total" class="text-3xl sm:text-4xl font-orbitron font-black text-white mt-1">0</p>
-                    </div>
-                    <div class="w-11 h-11 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xl">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="neon-border-runner">
-                <div class="neon-card-inner p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-orbitron uppercase tracking-wider text-emerald-300">Iniciantes (Blanco)</p>
-                        <p id="stat-iniciantes" class="text-3xl sm:text-4xl font-orbitron font-black text-emerald-400 mt-1">0</p>
-                    </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 text-xl">
-                        <i class="fa-solid fa-seedling"></i>
-                    </div>
-                </div>
-            </div>
-
-            <div class="neon-border-runner">
-                <div class="neon-card-inner p-4 flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-orbitron uppercase tracking-wider text-pink-300">Avanzados (Azul y Roxa)</p>
-                        <p id="stat-avanzados" class="text-3xl sm:text-4xl font-orbitron font-black text-pink-400 mt-1">0</p>
-                    </div>
-                    <div class="w-11 h-11 rounded-xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-pink-400 text-xl">
-                        <i class="fa-solid fa-crown"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             GRID PRINCIPAL: FORMULARIO + LISTA DE PRE-INSCRIPTOS
+             GRID PRINCIPAL: FORMULARIO SIMPLE + LISTA GUARDADA
         ========================================================= -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
-            <!-- COLUMNA IZQUIERDA: FORMULARIO DE PRE-INSCRIPCIÓN -->
+            <!-- COLUMNA IZQUIERDA: FORMULARIO SIMPLE (5 CAMPOS) -->
             <div class="lg:col-span-5 neon-border-runner">
                 <div class="neon-card-inner p-5 sm:p-7">
-                    <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-cyan-500/25">
-                        <div>
-                            <h2 class="font-orbitron font-bold text-lg sm:text-xl text-neon-cyan tracking-wide">
-                                <i class="fa-solid fa-user-plus mr-2 text-pink-500"></i>PRE-INSCRIPCIÓN
-                            </h2>
-                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Registra atletas en tiempo real para EJJ 4</p>
-                        </div>
-
-                        <!-- Indicador Estado Nube + Botón Config Externa -->
-                        <div class="flex items-center gap-1.5">
-                            <span id="cloud-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold bg-cyan-950/80 border border-cyan-400/40 text-cyan-300">
-                                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                                <span id="cloud-status-text">NUBE</span>
-                            </span>
-                            <button id="btn-open-cloud-cfg" type="button" title="Configurar conexión externa de base de datos (GitHub Pages)" class="p-1.5 rounded-lg bg-slate-900/90 border border-slate-700 hover:border-pink-500 text-slate-300 hover:text-pink-400 transition">
-                                <i class="fa-solid fa-gear text-xs"></i>
-                            </button>
-                        </div>
+                    <div class="pb-4 mb-5 border-b border-cyan-500/25">
+                        <h2 class="font-orbitron font-bold text-lg sm:text-xl text-neon-cyan tracking-wide">
+                            <i class="fa-solid fa-user-plus mr-2 text-pink-500"></i>INSCRIPCIÓN
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Completa tus datos para anotarte</p>
                     </div>
 
                     <form id="registration-form" class="space-y-4">
-                        <!-- Nombre y Apellido -->
+                        <!-- 1. Nombre -->
                         <div>
                             <label for="athlete-name" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
                                 Nombre y Apellido <span class="text-pink-500">*</span>
@@ -453,1267 +368,488 @@
                             <input type="text" id="athlete-name" required placeholder="Ej: Marcos Almeida" class="vice-input">
                         </div>
 
-                        <!-- Academia / Equipo -->
+                        <!-- 2. Academia -->
                         <div>
                             <label for="athlete-team" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Academia / Equipo
+                                Academia <span class="text-pink-500">*</span>
                             </label>
-                            <input type="text" id="athlete-team" placeholder="Ej: Etakki Jiu-Jitsu (o Independiente)" class="vice-input">
+                            <input type="text" id="athlete-team" required placeholder="Ej: Etakki Dojo" class="vice-input">
                         </div>
 
-                        <!-- Nivel / Categoría: INICIANTE - INTERMEDIO - AVANZADO -->
-                        <!-- Nivel / Categoría: INICIANTES (BLANCO) - AVANZADOS (AZUL Y ROXA) -->
+                        <!-- 3 y 4. Peso y Edad -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="athlete-weight" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
+                                    Peso (kg) <span class="text-pink-500">*</span>
+                                </label>
+                                <input type="number" id="athlete-weight" step="0.1" min="35" max="200" required placeholder="Ej: 76.5" class="vice-input">
+                            </div>
+                            <div>
+                                <label for="athlete-age" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
+                                    Edad <span class="text-pink-500">*</span>
+                                </label>
+                                <input type="number" id="athlete-age" min="14" max="80" required placeholder="Ej: 26" class="vice-input">
+                            </div>
+                        </div>
+
+                        <!-- 5. Nivel (Iniciante / Avanzado) -->
                         <div>
                             <label for="athlete-level" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Categoría de Nivel <span class="text-pink-500">*</span>
+                                Nivel <span class="text-pink-500">*</span>
                             </label>
                             <select id="athlete-level" required class="vice-input">
-                                <option value="INICIANTES (BLANCO)" selected>INICIANTES (BLANCO)</option>
-                                <option value="AVANZADOS (AZUL Y ROXA)">AVANZADOS (AZUL Y ROXA)</option>
+                                <option value="INICIANTE">INICIANTE</option>
+                                <option value="AVANZADO">AVANZADO</option>
                             </select>
                         </div>
 
-                        <!-- Peso Exacto -->
-                        <div>
-                            <label for="athlete-weight-kg" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Peso Actual (kg) <span class="text-pink-500">*</span>
-                            </label>
-                            <input type="number" id="athlete-weight-kg" step="0.1" min="40" max="180" required placeholder="Ej: 75.5" class="vice-input">
-                        </div>
-
-                        <!-- Edad + División por Edad -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label for="athlete-age" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Edad (años) <span class="text-pink-500">*</span>
-                                </label>
-                                <input type="number" id="athlete-age" min="14" max="75" required placeholder="Ej: 27" class="vice-input">
-                            </div>
-                            <div>
-                                <label for="athlete-division" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Categoría Edad
-                                </label>
-                                <select id="athlete-division" class="vice-input">
-                                    <option value="ADULTO (menos de 30)" selected>ADULTO (menos de 30)</option>
-                                    <option value="MASTER (mas de 30)">MASTER (mas de 30)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Edad + División por Edad -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label for="athlete-age" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Edad (años) <span class="text-pink-500">*</span>
-                                </label>
-                                <input type="number" id="athlete-age" min="14" max="75" required placeholder="Ej: 27" class="vice-input">
-                            </div>
-                            <div>
-                                <label for="athlete-division" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Categoría Edad
-                                </label>
-                                <select id="athlete-division" class="vice-input">
-                                    <option value="Juvenil (16-17)">Juvenil (16-17)</option>
-                                    <option value="Adulto (18-29)" selected>Adulto (18-29)</option>
-                                    <option value="Master 1 (30-35)">Master 1 (30-35)</option>
-                                    <option value="Master 2 (36-40)">Master 2 (36-40)</option>
-                                    <option value="Master 3+ (41+)">Master 3+ (41+)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Notas / Superfight opcional -->
-                        <div>
-                            <label for="athlete-notes" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Notas / Disponibilidad Superfight (Opcional)
-                            </label>
-                            <input type="text" id="athlete-notes" placeholder="Ej: Disponible también para Absoluto" class="vice-input">
-                        </div>
-
-                        <!-- Botón Registrar -->
-                        <button type="submit" id="btn-submit-athlete" class="w-full py-3.5 px-6 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(255,0,127,0.5)] hover:shadow-[0_0_28px_rgba(0,243,255,0.75)] transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+                        <!-- Botón Guardar -->
+                        <button type="submit" class="w-full mt-2 py-3.5 px-6 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(255,0,127,0.5)] hover:shadow-[0_0_28px_rgba(0,243,255,0.75)] transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-bolt text-yellow-300"></i>
-                            <span>CONFIRMAR PRE-INSCRIPCIÓN</span>
+                            <span>GUARDAR INSCRIPCIÓN</span>
                         </button>
                     </form>
+
+                    <!-- Mensaje de confirmación / aviso en UI (sin alert/confirm) -->
+                    <div id="toast-msg" role="status" aria-live="polite" class="hidden mt-4 p-3 rounded-xl bg-emerald-950/90 border border-emerald-400 text-emerald-300 text-center text-sm font-orbitron">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> <span id="toast-text">¡Inscripción guardada con éxito!</span>
+                    </div>
+
+                    <!-- Barra de confirmación inline para vaciar lista -->
+                    <div id="confirm-clear-bar" class="hidden mt-4 p-3.5 rounded-xl bg-red-950/90 border border-red-500/70 text-red-100 text-sm">
+                        <p class="font-orbitron text-xs uppercase tracking-wider text-red-300 mb-2.5">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>¿Borrar toda la lista de inscriptos?
+                        </p>
+                        <div class="flex items-center justify-end gap-2">
+                            <button id="btn-cancel-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
+                                CANCELAR
+                            </button>
+                            <button id="btn-confirm-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">
+                                SÍ, BORRAR
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- COLUMNA DERECHA: LISTADO EN VIVO Y HERRAMIENTAS -->
+            <!-- COLUMNA DERECHA: LISTA DE INSCRIPTOS -->
             <div class="lg:col-span-7 neon-border-runner">
                 <div class="neon-card-inner p-5 sm:p-7">
-                    <!-- Cabecera Lista + Acciones -->
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-pink-500/25">
+                    <!-- Cabecera Lista -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-pink-500/25">
                         <div>
                             <h2 class="font-orbitron font-bold text-lg sm:text-xl text-neon-pink tracking-wide">
-                                <i class="fa-solid fa-list-check mr-2 text-cyan-400"></i>ATLETAS PRE-INSCRIPTOS
+                                <i class="fa-solid fa-list-check mr-2 text-cyan-400"></i>INSCRIPTOS (<span id="count-total">0</span>)
                             </h2>
-                            <p id="sync-footer-label" class="text-xs text-emerald-300 font-semibold mt-0.5">
-                                <i class="fa-solid fa-cloud mr-1"></i>Sincronización multi-dispositivo activa
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                Iniciantes: <span id="count-iniciante" class="text-emerald-400 font-bold">0</span> •
+                                Avanzados: <span id="count-avanzado" class="text-pink-400 font-bold">0</span>
                             </p>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="btn-seed-demo" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-purple-900/60 hover:bg-purple-800/80 border border-purple-400/50 text-purple-200 transition cursor-pointer" title="Cargar 4 atletas de ejemplo">
-                                <i class="fa-solid fa-wand-magic-sparkles mr-1 text-yellow-300"></i>Demo
-                            </button>
-                            <button id="btn-export-csv" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/50 text-cyan-300 transition cursor-pointer">
+                        <div class="flex items-center gap-2">
+                            <button id="btn-export-csv" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/50 text-cyan-300 transition cursor-pointer" title="Descargar en Excel / CSV">
                                 <i class="fa-solid fa-file-csv mr-1"></i>CSV
                             </button>
-                            <button id="btn-export-json" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-pink-950/80 hover:bg-pink-900 border border-pink-400/50 text-pink-300 transition cursor-pointer">
-                                <i class="fa-solid fa-file-code mr-1"></i>JSON
-                            </button>
-                            <button id="btn-clear-all" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-red-950/70 hover:bg-red-900/90 border border-red-500/50 text-red-300 transition cursor-pointer" title="Vaciar lista">
+                            <button id="btn-clear-all" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-red-950/70 hover:bg-red-900/90 border border-red-500/50 text-red-300 transition cursor-pointer" title="Borrar todos">
                                 <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Buscador y Filtros por Categoría -->
-                    <div class="flex flex-col sm:flex-row gap-3 mb-5">
-                        <div class="relative flex-1">
-                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400 text-sm"></i>
-                            <input type="text" id="search-input" placeholder="Buscar por nombre, academia o peso..." class="vice-input pl-10 py-2 text-sm">
-                        </div>
-
-                        <div class="flex flex-wrap gap-1.5" id="filter-buttons">
-                            <button type="button" data-filter="ALL" class="filter-btn active px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-cyan-500/25 border border-cyan-400 text-white transition cursor-pointer">
-                                TODOS
-                            </button>
-                            <button type="button" data-filter="INICIANTES (BLANCO)" class="filter-btn px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-slate-900/80 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer">
-                                INICIANTES (BLANCO)
-                            </button>
-                            <button type="button" data-filter="AVANZADOS (AZUL Y ROXA)" class="filter-btn px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-slate-900/80 border border-pink-500/40 text-pink-300 hover:bg-pink-500/20 transition cursor-pointer">
-                                AVANZADOS (AZUL Y ROXA)
-                            </button>
-                        </div>
+                    <!-- Filtro rápido -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <button type="button" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-cyan-500/25 border border-cyan-400 text-white cursor-pointer">
+                            TODOS
+                        </button>
+                        <button type="button" data-filter="INICIANTE" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-slate-900/80 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer">
+                            INICIANTES
+                        </button>
+                        <button type="button" data-filter="AVANZADO" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-slate-900/80 border border-pink-500/40 text-pink-300 hover:bg-pink-500/20 cursor-pointer">
+                            AVANZADOS
+                        </button>
                     </div>
 
-                    <!-- Tabla Responsiva de Inscriptos -->
+                    <!-- Tabla de Inscriptos -->
                     <div class="overflow-x-auto rounded-xl border border-cyan-500/20 bg-slate-950/60">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-cyan-500/30 bg-purple-950/50 text-[11px] font-orbitron uppercase tracking-wider text-cyan-300">
-                                    <th class="py-3 px-3.5">Atleta / Academia</th>
-                                    <th class="py-3 px-3">Categoría</th>
-                                    <th class="py-3 px-3">Peso</th>
-                                    <th class="py-3 px-3">Edad</th>
-                                    <th class="py-3 px-3 text-right">Acción</th>
+                                <tr class="border-b border-cyan-500/30 bg-purple-950/50 text-xs font-orbitron uppercase text-cyan-300">
+                                    <th class="py-3 px-4">Nombre</th>
+                                    <th class="py-3 px-4">Academia</th>
+                                    <th class="py-3 px-3 text-center">Peso</th>
+                                    <th class="py-3 px-3 text-center">Edad</th>
+                                    <th class="py-3 px-4">Nivel</th>
+                                    <th class="py-3 px-3 text-center"></th>
                                 </tr>
                             </thead>
-                            <tbody id="athletes-tbody" class="divide-y divide-slate-800/80 text-sm">
-                                <!-- Renderizado dinámico -->
+                            <tbody id="athletes-tbody" class="divide-y divide-cyan-500/15 text-base">
+                                <!-- Se llena dinámicamente con JS -->
                             </tbody>
                         </table>
-                    </div>
 
-                    <!-- Estado Vacío -->
-                    <div id="empty-state" class="hidden text-center py-10 px-4">
-                        <div class="w-14 h-14 mx-auto rounded-full bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400 text-2xl mb-3">
-                            <i class="fa-solid fa-user-ninja"></i>
+                        <!-- Estado vacío -->
+                        <div id="empty-state" class="py-10 text-center text-slate-400">
+                            <i class="fa-solid fa-user-ninja text-3xl text-cyan-500/40 mb-2"></i>
+                            <p class="font-orbitron text-sm">Aún no hay atletas inscriptos</p>
                         </div>
-                        <p class="font-orbitron font-bold text-base text-slate-200">Aún no hay atletas en esta vista</p>
-                        <p class="text-sm text-slate-400 mt-1">Completa el formulario de pre-inscripción o presiona <strong>Demo</strong> para probar.</p>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- FOOTER -->
-        <footer class="mt-12 text-center text-xs sm:text-sm text-slate-400 pb-6">
-            <div class="neon-tube-horizontal mb-6 opacity-70"></div>
-            <p class="font-orbitron tracking-wider text-cyan-300/90">
-                EJJ 4 Invitational • NOGI SUBMISSION ONLY • VERANO 2027
-            </p>
-            <p class="mt-1 text-slate-400">
-                Reglas Oficiales EBI con Overtime por Puntos •
-                <a href="http://etakkibjj.github.io/etakkijiujitsu/reglamento.html" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-cyan-300 underline transition">
-                    Consultar Reglamento Completo
-                </a>
-            </p>
-        </footer>
-    </div>
-
-    <!-- =========================================================
-         MODAL PERSONALIZADO DE CONFIRMACIÓN (SIN alert/confirm)
-    ========================================================= -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="neon-border-runner max-w-md w-full">
-            <div class="neon-card-inner p-6 text-center">
-                <div class="w-12 h-12 mx-auto rounded-full bg-pink-500/20 border border-pink-500/50 flex items-center justify-center text-pink-400 text-xl mb-3">
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                </div>
-                <h3 id="confirm-title" class="font-orbitron font-bold text-lg text-white">Confirmar acción</h3>
-                <p id="confirm-message" class="text-sm text-slate-300 mt-2">¿Estás seguro de continuar?</p>
-                <div class="flex items-center justify-center gap-3 mt-6">
-                    <button id="btn-confirm-cancel" type="button" class="px-4 py-2 rounded-lg font-orbitron text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition cursor-pointer">
-                        CANCELAR
-                    </button>
-                    <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-lg font-orbitron text-xs font-bold bg-gradient-to-r from-pink-600 to-red-600 hover:from-pink-500 hover:to-red-500 text-white shadow-lg transition cursor-pointer">
-                        CONFIRMAR
-                    </button>
-                </div>
-            </div>
         </div>
     </div>
 
     <!-- =========================================================
-         MODAL DE CONFIGURACIÓN FIREBASE EXTERNA (GITHUB PAGES)
+         JAVASCRIPT: GUARDADO EN EL SITIO + CANVAS RETRO MIAMI
     ========================================================= -->
-    <div id="cloud-cfg-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="neon-border-runner max-w-lg w-full">
-            <div class="neon-card-inner p-6">
-                <div class="flex items-center justify-between pb-3 mb-4 border-b border-cyan-500/30">
-                    <h3 class="font-orbitron font-bold text-base sm:text-lg text-neon-cyan">
-                        <i class="fa-solid fa-cloud-arrow-up mr-2 text-pink-400"></i>Sincronización Nube (Opcional)
-                    </h3>
-                    <button id="btn-close-cloud-cfg" type="button" class="text-slate-400 hover:text-white cursor-pointer">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-300 mb-3">
-                    En este entorno la nube ya se conecta automáticamente. Si descargas este HTML para subirlo a <strong>GitHub Pages</strong>, puedes pegar aquí el objeto JSON <code class="text-pink-400">firebaseConfig</code> de tu proyecto Firebase para mantener la sincronización entre dispositivos:
-                </p>
-                <textarea id="cloud-cfg-textarea" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="vice-input font-mono text-xs"></textarea>
-                <div class="flex flex-wrap items-center justify-end gap-2 mt-4">
-                    <button id="btn-clear-cloud-cfg" type="button" class="px-3.5 py-2 rounded-lg font-orbitron text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 cursor-pointer">
-                        USAR POR DEFECTO
-                    </button>
-                    <button id="btn-save-cloud-cfg" type="button" class="px-4 py-2 rounded-lg font-orbitron text-xs font-bold bg-gradient-to-r from-cyan-500 to-pink-600 text-white shadow-lg cursor-pointer">
-                        GUARDAR Y CONECTAR
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         NOTIFICACIONES TOAST
-    ========================================================= -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- =========================================================
-         SCRIPT PRINCIPAL: UI + SINCRONIZACIÓN EN TIEMPO REAL
-    ========================================================= -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, addDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Variables de estado global
-        const appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'ejj4-invitational-2027';
-        const LOCAL_BACKUP_KEY = 'ejj4_invitational_athletes_backup_v1';
-        const CUSTOM_CLOUD_CFG_KEY = 'ejj4_custom_firebase_cfg_v1';
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let isCloudActive = false;
-        let unsubscribeSnapshot = null;
-
+    <script>
+        // =========================================================
+        // 1. GESTIÓN DE INSCRIPCIONES (LOCALSTORAGE)
+        // =========================================================
+        const STORAGE_KEY = 'ejj4_inscriptos_v1';
         let athletes = [];
-        let activeFilter = 'ALL';
-        let searchQuery = '';
-        let confirmCallback = null;
+        let currentFilter = 'ALL';
+        let toastTimeout = null;
 
-        // Referencias DOM
         const form = document.getElementById('registration-form');
-        const nameInput = document.getElementById('athlete-name');
-        const teamInput = document.getElementById('athlete-team');
-        const levelInput = document.getElementById('athlete-level');
-        const weightKgInput = document.getElementById('athlete-weight-kg');
-        const ageInput = document.getElementById('athlete-age');
-        const divisionInput = document.getElementById('athlete-division');
-        const notesInput = document.getElementById('athlete-notes');
-
         const tbody = document.getElementById('athletes-tbody');
         const emptyState = document.getElementById('empty-state');
-        const searchInput = document.getElementById('search-input');
-        const filterButtons = document.querySelectorAll('.filter-btn');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastText = document.getElementById('toast-text');
+        const confirmClearBar = document.getElementById('confirm-clear-bar');
 
-        const btnSeedDemo = document.getElementById('btn-seed-demo');
-        const btnExportCsv = document.getElementById('btn-export-csv');
-        const btnExportJson = document.getElementById('btn-export-json');
-        const btnClearAll = document.getElementById('btn-clear-all');
+        /**
+         * Displays a non-blocking UI status message instead of native alert().
+         */
+        function showToast(message, isError = false) {
+            if (!toastMsg || !toastText) return;
+            toastText.textContent = message;
+            toastMsg.className = isError
+                ? 'mt-4 p-3 rounded-xl bg-amber-950/90 border border-amber-400 text-amber-200 text-center text-sm font-orbitron'
+                : 'mt-4 p-3 rounded-xl bg-emerald-950/90 border border-emerald-400 text-emerald-300 text-center text-sm font-orbitron';
+            toastMsg.classList.remove('hidden');
 
-        // Modal Confirmación
-        const confirmModal = document.getElementById('confirm-modal');
-        const confirmTitle = document.getElementById('confirm-title');
-        const confirmMessage = document.getElementById('confirm-message');
-        const btnConfirmCancel = document.getElementById('btn-confirm-cancel');
-        const btnConfirmOk = document.getElementById('btn-confirm-ok');
-
-        // Modal Config Nube
-        const cloudCfgModal = document.getElementById('cloud-cfg-modal');
-        const btnOpenCloudCfg = document.getElementById('btn-open-cloud-cfg');
-        const btnCloseCloudCfg = document.getElementById('btn-close-cloud-cfg');
-        const btnSaveCloudCfg = document.getElementById('btn-save-cloud-cfg');
-        const btnClearCloudCfg = document.getElementById('btn-clear-cloud-cfg');
-        const cloudCfgTextarea = document.getElementById('cloud-cfg-textarea');
-
-        // ==========================================
-        // 1. UTILIDADES UI (TOASTS Y MODALES)
-        // ==========================================
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'border-emerald-400 bg-slate-950/95 text-emerald-200 shadow-[0_0_18px_rgba(0,255,157,0.35)]',
-                error: 'border-pink-500 bg-slate-950/95 text-pink-200 shadow-[0_0_18px_rgba(255,0,127,0.45)]',
-                info: 'border-cyan-400 bg-slate-950/95 text-cyan-200 shadow-[0_0_18px_rgba(0,243,255,0.35)]'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-pink-400',
-                info: 'fa-circle-info text-cyan-400'
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border ${styles[type] || styles.info} text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${escapeHtml(message)}</span>`;
-            container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3400);
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastMsg.classList.add('hidden');
+            }, 2800);
         }
 
-        function openConfirmModal(title, message, onConfirm) {
-            if (!confirmModal) return;
-            confirmTitle.textContent = title;
-            confirmMessage.textContent = message;
-            confirmCallback = onConfirm;
-            confirmModal.classList.remove('hidden');
-            confirmModal.classList.add('flex');
+        /**
+         * Safely loads athletes from localStorage with fallback handling.
+         */
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                athletes = Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                console.error('Error reading registrations from localStorage:', err);
+                athletes = [];
+            }
         }
 
-        function closeConfirmModal() {
-            if (!confirmModal) return;
-            confirmModal.classList.add('hidden');
-            confirmModal.classList.remove('flex');
-            confirmCallback = null;
+        /**
+         * Persists the current athletes array to localStorage.
+         */
+        function saveToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(athletes));
+            } catch (err) {
+                console.error('Error saving registrations to localStorage:', err);
+                showToast('No se pudo guardar en el almacenamiento local.', true);
+            }
         }
 
-        if (btnConfirmCancel) btnConfirmCancel.addEventListener('click', closeConfirmModal);
-        if (btnConfirmOk) {
-            btnConfirmOk.addEventListener('click', async () => {
-                if (typeof confirmCallback === 'function') {
-                    await confirmCallback();
-                }
-                closeConfirmModal();
-            });
+        /**
+         * Escapes HTML special characters to prevent XSS in dynamic table rows.
+         */
+        function escapeHTML(str) {
+            return String(str).replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
         }
 
-        // Eventos Modal Config Nube
-        if (btnOpenCloudCfg && cloudCfgModal) {
-            btnOpenCloudCfg.addEventListener('click', () => {
-                const saved = localStorage.getItem(CUSTOM_CLOUD_CFG_KEY) || '';
-                if (cloudCfgTextarea) cloudCfgTextarea.value = saved;
-                cloudCfgModal.classList.remove('hidden');
-                cloudCfgModal.classList.add('flex');
-            });
-        }
+        /**
+         * Renders counters and filtered rows into the registration table.
+         */
+        function renderList() {
+            try {
+                const totalEl = document.getElementById('count-total');
+                const inicianteEl = document.getElementById('count-iniciante');
+                const avanzadoEl = document.getElementById('count-avanzado');
 
-        if (btnCloseCloudCfg && cloudCfgModal) {
-            btnCloseCloudCfg.addEventListener('click', () => {
-                cloudCfgModal.classList.add('hidden');
-                cloudCfgModal.classList.remove('flex');
-            });
-        }
+                totalEl.textContent = athletes.length;
+                inicianteEl.textContent = athletes.filter(a => a.level === 'INICIANTE').length;
+                avanzadoEl.textContent = athletes.filter(a => a.level === 'AVANZADO').length;
 
-        if (btnSaveCloudCfg) {
-            btnSaveCloudCfg.addEventListener('click', () => {
-                const raw = (cloudCfgTextarea?.value || '').trim();
-                try {
-                    const parsed = JSON.parse(raw);
-                    if (!parsed.projectId || !parsed.apiKey) {
-                        showToast('El JSON debe incluir al menos apiKey y projectId.', 'error');
-                        return;
-                    }
-                    localStorage.setItem(CUSTOM_CLOUD_CFG_KEY, JSON.stringify(parsed));
-                    cloudCfgModal.classList.add('hidden');
-                    cloudCfgModal.classList.remove('flex');
-                    showToast('Configuración guardada. Reconectando...', 'info');
-                    initCloudSync();
-                } catch (e) {
-                    showToast('Formato JSON inválido. Revisa las llaves y comillas.', 'error');
-                }
-            });
-        }
+                const filtered = currentFilter === 'ALL'
+                    ? athletes
+                    : athletes.filter(a => a.level === currentFilter);
 
-        if (btnClearCloudCfg) {
-            btnClearCloudCfg.addEventListener('click', () => {
-                localStorage.removeItem(CUSTOM_CLOUD_CFG_KEY);
-                if (cloudCfgTextarea) cloudCfgTextarea.value = '';
-                cloudCfgModal.classList.add('hidden');
-                cloudCfgModal.classList.remove('flex');
-                showToast('Restaurada configuración automática.', 'info');
-                initCloudSync();
-            });
-        }
+                tbody.innerHTML = '';
 
-        function setConnectionUI(mode, labelText) {
-            const badge = document.getElementById('cloud-status-badge');
-            const dot = document.getElementById('cloud-status-dot');
-            const text = document.getElementById('cloud-status-text');
-            const footerLabel = document.getElementById('sync-footer-label');
-
-            isCloudActive = (mode === 'cloud');
-
-            if (text) text.textContent = mode === 'cloud' ? 'NUBE EN VIVO' : (mode === 'connecting' ? 'CONECTANDO' : 'LOCAL');
-
-            if (badge && dot) {
-                if (mode === 'cloud') {
-                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold bg-emerald-950/90 border border-emerald-400/60 text-emerald-300 shadow-[0_0_12px_rgba(0,255,157,0.3)]';
-                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-                } else if (mode === 'connecting') {
-                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold bg-cyan-950/90 border border-cyan-400/50 text-cyan-300';
-                    dot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-pulse';
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
                 } else {
-                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold bg-amber-950/90 border border-amber-400/50 text-amber-300';
-                    dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                    emptyState.classList.add('hidden');
+                    filtered.forEach(athlete => {
+                        const isAvanzado = athlete.level === 'AVANZADO';
+                        const badgeClass = isAvanzado ? 'badge-avanzado' : 'badge-iniciante';
+
+                        const tr = document.createElement('tr');
+                        tr.className = 'hover:bg-purple-900/20 transition';
+                        tr.innerHTML = `
+                            <td class="py-3 px-4 font-bold text-white">${escapeHTML(athlete.name)}</td>
+                            <td class="py-3 px-4 text-cyan-200">${escapeHTML(athlete.team)}</td>
+                            <td class="py-3 px-3 text-center font-orbitron text-sm text-yellow-300">${escapeHTML(athlete.weight)} kg</td>
+                            <td class="py-3 px-3 text-center font-orbitron text-sm text-slate-200">${escapeHTML(athlete.age)}</td>
+                            <td class="py-3 px-4">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold ${badgeClass}">
+                                    ${escapeHTML(athlete.level)}
+                                </span>
+                            </td>
+                            <td class="py-3 px-3 text-center">
+                                <button type="button" data-delete-id="${escapeHTML(athlete.id)}" class="delete-athlete-btn text-slate-500 hover:text-red-400 transition p-1 cursor-pointer" title="Eliminar">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
                 }
-            }
-
-            if (footerLabel && labelText) {
-                footerLabel.innerHTML = `<i class="fa-solid ${mode === 'cloud' ? 'fa-cloud text-emerald-400' : 'fa-database text-amber-400'} mr-1.5"></i>${escapeHtml(labelText)}`;
+            } catch (err) {
+                console.error('Error rendering athletes list:', err);
             }
         }
 
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
+        // Handle new athlete form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            try {
+                const nameVal = document.getElementById('athlete-name').value.trim();
+                const teamVal = document.getElementById('athlete-team').value.trim();
+                const weightVal = parseFloat(document.getElementById('athlete-weight').value);
+                const ageVal = parseInt(document.getElementById('athlete-age').value, 10);
+                const levelVal = document.getElementById('athlete-level').value;
 
-        // ==========================================
-        // 2. RENDERIZADO DE TABLA Y FILTROS
-        // ==========================================
-        function getLevelBadgeClass(level) {
-            const norm = (level || '').toUpperCase();
-            if (norm.includes('INICIANTE')) return 'badge-iniciantes';
-            return 'badge-avanzados';
-        }
-
-        function renderTable() {
-            updateStats();
-            if (!tbody) return;
-
-            const filtered = athletes.filter((a) => {
-                const matchesFilter = activeFilter === 'ALL' || (a.level || '').toUpperCase() === activeFilter;
-                const q = searchQuery.trim().toLowerCase();
-                if (!q) return matchesFilter;
-
-                const haystack = `${a.name || ''} ${a.team || ''} ${a.level || ''} ${a.weightCategory || ''} ${a.weightKg || ''} ${a.division || ''}`.toLowerCase();
-                return matchesFilter && haystack.includes(q);
-            });
-
-            tbody.innerHTML = '';
-
-            if (filtered.length === 0) {
-                if (emptyState) emptyState.classList.remove('hidden');
-                return;
-            }
-
-            if (emptyState) emptyState.classList.add('hidden');
-
-            filtered.forEach((athlete) => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-purple-900/25 transition-colors group';
-
-                const badgeCls = getLevelBadgeClass(athlete.level);
-                const notesHtml = athlete.notes
-                    ? `<div class="text-[11px] text-pink-300/90 mt-0.5"><i class="fa-solid fa-note-sticky mr-1"></i>${escapeHtml(athlete.notes)}</div>`
-                    : '';
-
-                tr.innerHTML = `
-                    <td class="py-3 px-3.5">
-                        <div class="font-bold text-white text-base leading-tight">${escapeHtml(athlete.name)}</div>
-                        <div class="text-xs text-cyan-300/85 font-semibold">${escapeHtml(athlete.team || 'Independiente')}</div>
-                        ${notesHtml}
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-orbitron font-bold tracking-wider ${badgeCls}">
-                            ${escapeHtml(athlete.level)}
-                        </span>
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <div class="font-orbitron font-bold text-white text-xs sm:text-sm">${escapeHtml(athlete.weightKg)} kg</div>
-                    </td>
-                    <td class="py-3 px-3 whitespace-nowrap">
-                        <div class="font-bold text-slate-200">${escapeHtml(athlete.age)} años</div>
-                        <div class="text-[11px] text-purple-300">${escapeHtml(athlete.division)}</div>
-                    </td>
-                    <td class="py-3 px-3 text-right whitespace-nowrap">
-                        <button type="button" data-delete-id="${escapeHtml(athlete.id)}" class="btn-delete-athlete p-2 rounded-lg bg-red-950/50 hover:bg-red-600/80 border border-red-500/40 text-red-300 hover:text-white transition cursor-pointer" title="Eliminar pre-inscripción">
-                            <i class="fa-solid fa-trash-can text-xs"></i>
-                        </button>
-                    </td>
-                `;
-
-                tbody.appendChild(tr);
-            });
-
-            // Enlazar botones de eliminar
-            document.querySelectorAll('.btn-delete-athlete').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-delete-id');
-                    const target = athletes.find(item => item.id === id);
-                    openConfirmModal(
-                        'Eliminar Pre-inscripción',
-                        `¿Deseas quitar a "${target ? target.name : 'este atleta'}" de la lista oficial?`,
-                        async () => {
-                            await deleteAthleteById(id);
-                        }
-                    );
-                });
-            });
-        }
-
-        // ==========================================
-        // 3. ALTAS Y BAJAS (NUBE + RESPALDO LOCAL)
-        // ==========================================
-        if (form) {
-            form.addEventListener('submit', async (e) => {
-                e.preventDefault();
-
-                const name = nameInput.value.trim();
-                const team = teamInput.value.trim() || 'Independiente';
-                const level = levelInput.value;
-                const weightKg = parseFloat(weightKgInput.value).toFixed(1);
-                const age = parseInt(ageInput.value, 10);
-                const division = divisionInput.value;
-                const notes = notesInput.value.trim();
-
-                if (!name || isNaN(parseFloat(weightKg)) || isNaN(age)) {
-                    showToast('Por favor completa nombre, peso y edad válidos.', 'error');
+                if (!nameVal || !teamVal || Number.isNaN(weightVal) || Number.isNaN(ageVal)) {
+                    showToast('Completa todos los campos obligatorios.', true);
                     return;
                 }
 
                 const newAthlete = {
-                    name,
-                    team,
-                    level,
-                    weightKg,
-                    age,
-                    division,
-                    notes,
-                    registeredAt: new Date().toISOString()
+                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                    name: nameVal,
+                    team: teamVal,
+                    weight: weightVal.toFixed(1),
+                    age: ageVal,
+                    level: levelVal === 'AVANZADO' ? 'AVANZADO' : 'INICIANTE'
                 };
 
-                try {
-                    if (isCloudActive && db && currentUser) {
-                        await addDoc(getPublicCollectionRef(), newAthlete);
-                        showToast(`${name} registrado y sincronizado en la nube.`, 'success');
-                    } else {
-                        const localEntry = { id: 'local-' + Date.now(), ...newAthlete };
-                        athletes = [localEntry, ...athletes];
-                        saveLocalBackup();
-                        renderTable();
-                        showToast(`${name} registrado en memoria local.`, 'success');
-                    }
-
-                    form.reset();
-                    levelInput.value = 'INICIANTES (BLANCO)';
-                    divisionInput.value = 'ADULTO (menos de 30)';
-                    nameInput.focus();
-                } catch (err) {
-                    console.error('Error registrando atleta:', err);
-                    showToast('No se pudo guardar el registro. Intenta nuevamente.', 'error');
-                }
-            });
-        }
-
-        async function deleteAthleteById(id) {
-            try {
-                if (isCloudActive && db && currentUser && !id.startsWith('local-')) {
-                    const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'ejj4_inscriptos', id);
-                    await deleteDoc(docRef);
-                    showToast('Atleta eliminado de la nube.', 'info');
-                } else {
-                    athletes = athletes.filter(a => a.id !== id);
-                    saveLocalBackup();
-                    renderTable();
-                    showToast('Atleta eliminado localmente.', 'info');
-                }
+                athletes.unshift(newAthlete);
+                saveToStorage();
+                renderList();
+                form.reset();
+                showToast('¡Inscripción guardada con éxito!');
             } catch (err) {
-                console.error('Error eliminando atleta:', err);
-                showToast('Error al eliminar el atleta.', 'error');
+                console.error('Error submitting athlete form:', err);
+                showToast('Ocurrió un error al guardar la inscripción.', true);
             }
-        }
+        });
 
-        // Vaciar toda la lista
-        if (btnClearAll) {
-            btnClearAll.addEventListener('click', () => {
-                if (athletes.length === 0) {
-                    showToast('La lista ya está vacía.', 'info');
-                    return;
-                }
+        // Event delegation for individual delete buttons
+        tbody.addEventListener('click', (e) => {
+            const btn = e.target.closest('.delete-athlete-btn');
+            if (!btn) return;
+            const id = btn.getAttribute('data-delete-id');
+            if (!id) return;
 
-                openConfirmModal(
-                    'Vaciar Lista de Inscriptos',
-                    `Se eliminarán los ${athletes.length} atletas registrados. Esta acción no se puede deshacer.`,
-                    async () => {
-                        try {
-                            if (isCloudActive && db && currentUser) {
-                                const batch = writeBatch(db);
-                                athletes.forEach((a) => {
-                                    if (!a.id.startsWith('local-')) {
-                                        const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'ejj4_inscriptos', a.id);
-                                        batch.delete(docRef);
-                                    }
-                                });
-                                await batch.commit();
-                            }
-                            athletes = [];
-                            saveLocalBackup();
-                            renderTable();
-                            showToast('Lista vaciada correctamente.', 'info');
-                        } catch (err) {
-                            console.error('Error vaciando lista:', err);
-                            showToast('Error al vaciar los registros.', 'error');
-                        }
-                    }
-                );
-            });
-        }
+            athletes = athletes.filter(a => a.id !== id);
+            saveToStorage();
+            renderList();
+            showToast('Atleta eliminado de la lista.');
+        });
 
-        // Cargar 4 atletas de ejemplo
-        if (btnSeedDemo) {
-            btnSeedDemo.addEventListener('click', async () => {
-                const now = Date.now();
-                const demoAthletes = [
-                    {
-                        name: 'Tommy Vercetti',
-                        team: 'Etakki Jiu-Jitsu',
-                        level: 'AVANZADOS (AZUL Y ROXA)',
-                        weightKg: '81.5',
-                        age: 34,
-                        division: 'MASTER (mas de 30)',
-                        notes: 'Superfight 82kg',
-                        registeredAt: new Date(now + 400).toISOString()
-                    },
-                    {
-                        name: 'Lucia Caminos',
-                        team: 'Miami Top Team',
-                        level: 'AVANZADOS (AZUL Y ROXA)',
-                        weightKg: '63.2',
-                        age: 26,
-                        division: 'ADULTO (menos de 30)',
-                        notes: '',
-                        registeredAt: new Date(now + 300).toISOString()
-                    },
-                    {
-                        name: 'Jason Duval',
-                        team: 'Leonida Grappling',
-                        level: 'AVANZADOS (AZUL Y ROXA)',
-                        weightKg: '87.8',
-                        age: 28,
-                        division: 'ADULTO (menos de 30)',
-                        notes: '',
-                        registeredAt: new Date(now + 200).toISOString()
-                    },
-                    {
-                        name: 'Lance Vance',
-                        team: 'Ocean Drive BJJ',
-                        level: 'INICIANTES (BLANCO)',
-                        weightKg: '75.4',
-                        age: 23,
-                        division: 'ADULTO (menos de 30)',
-                        notes: 'Primer torneo No-Gi',
-                        registeredAt: new Date(now + 100).toISOString()
-                    }
-                ];
+        // Show inline confirmation bar to clear all entries
+        document.getElementById('btn-clear-all').addEventListener('click', () => {
+            if (athletes.length === 0) {
+                showToast('La lista ya está vacía.', true);
+                return;
+            }
+            confirmClearBar.classList.remove('hidden');
+        });
 
-                try {
-                    if (isCloudActive && db && currentUser) {
-                        const batch = writeBatch(db);
-                        const colRef = getPublicCollectionRef();
-                        demoAthletes.forEach((item) => {
-                            const newDocRef = doc(colRef);
-                            batch.set(newDocRef, item);
-                        });
-                        await batch.commit();
-                        showToast('4 atletas de ejemplo cargados a la nube en vivo.', 'success');
-                    } else {
-                        const localDemos = demoAthletes.map((item, idx) => ({
-                            id: `local-demo-${idx}-${Date.now()}`,
-                            ...item
-                        }));
-                        athletes = [...localDemos, ...athletes];
-                        saveLocalBackup();
-                        renderTable();
-                        showToast('4 atletas de ejemplo cargados localmente.', 'success');
-                    }
-                } catch (err) {
-                    console.error('Error cargando ejemplos:', err);
-                    showToast('No se pudieron cargar los ejemplos.', 'error');
-                }
-            });
-        }
+        document.getElementById('btn-cancel-clear').addEventListener('click', () => {
+            confirmClearBar.classList.add('hidden');
+        });
 
-        // ==========================================
-        // 4. BÚSQUEDA Y BOTONES DE FILTRO
-        // ==========================================
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                renderTable();
-            });
-        }
+        document.getElementById('btn-confirm-clear').addEventListener('click', () => {
+            athletes = [];
+            saveToStorage();
+            renderList();
+            confirmClearBar.classList.add('hidden');
+            showToast('Lista vaciada.');
+        });
 
-        filterButtons.forEach((btn) => {
+        // Level filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                filterButtons.forEach(b => {
-                    b.classList.remove('active', 'bg-cyan-500/25', 'border-cyan-400', 'text-white');
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-cyan-500/25', 'border-cyan-400', 'text-white');
+                    b.classList.add('bg-slate-900/80');
                 });
-                btn.classList.add('active', 'bg-cyan-500/25', 'border-cyan-400', 'text-white');
-                activeFilter = btn.getAttribute('data-filter') || 'ALL';
-                renderTable();
+                btn.classList.remove('bg-slate-900/80');
+                btn.classList.add('bg-cyan-500/25', 'border-cyan-400', 'text-white');
+
+                currentFilter = btn.dataset.filter;
+                renderList();
             });
         });
 
-        // ==========================================
-        // 5. EXPORTACIÓN A CSV Y JSON
-        // ==========================================
-        function triggerDownload(content, filename, mimeType) {
-            const blob = new Blob([content], { type: mimeType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        if (btnExportCsv) {
-            btnExportCsv.addEventListener('click', () => {
+        // Export athletes to CSV
+        document.getElementById('btn-export-csv').addEventListener('click', () => {
+            try {
                 if (athletes.length === 0) {
-                    showToast('No hay atletas para exportar.', 'info');
+                    showToast('No hay datos para exportar.', true);
                     return;
                 }
-                const headers = ['Nombre', 'Academia', 'Categoria', 'Peso_kg', 'Edad', 'Categoria_Edad', 'Notas', 'Fecha_Registro'];
-                const rows = athletes.map(a => [
-                    `"${(a.name || '').replace(/"/g, '""')}"`,
-                    `"${(a.team || '').replace(/"/g, '""')}"`,
-                    `"${(a.level || '').replace(/"/g, '""')}"`,
-                    `"${a.weightKg || ''}"`,
-                    `"${a.age || ''}"`,
-                    `"${(a.division || '').replace(/"/g, '""')}"`,
-                    `"${(a.notes || '').replace(/"/g, '""')}"`,
-                    `"${a.registeredAt || ''}"`
-                ].join(','));
-
-                const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-                triggerDownload(csvContent, 'EJJ4_Invitational_PreInscriptos_2027.csv', 'text/csv;charset=utf-8;');
-                showToast('Archivo CSV descargado.', 'success');
-            });
-        }
-
-        if (btnExportJson) {
-            btnExportJson.addEventListener('click', () => {
-                if (athletes.length === 0) {
-                    showToast('No hay atletas para exportar.', 'info');
-                    return;
-                }
-                const jsonContent = JSON.stringify(athletes, null, 2);
-                triggerDownload(jsonContent, 'EJJ4_Invitational_PreInscriptos_2027.json', 'application/json');
-                showToast('Archivo JSON descargado.', 'success');
-            });
-        }
-
-        // ==========================================
-        // 6. INICIALIZACIÓN DE FIREBASE, STATS Y HELPERS
-        // ==========================================
-        function getPublicCollectionRef() {
-            return collection(db, 'artifacts', appId, 'public', 'data', 'ejj4_inscriptos');
-        }
-
-        function saveLocalBackup() {
-            try {
-                localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(athletes));
-            } catch (e) {
-                console.warn('No se pudo guardar respaldo local:', e);
-            }
-        }
-
-        function loadLocalBackup() {
-            try {
-                const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        athletes = parsed;
-                    }
-                }
-            } catch (e) {
-                console.warn('Error leyendo respaldo local:', e);
-            }
-        }
-
-        function updateStats() {
-            const totalEl = document.getElementById('stat-total');
-            const incEl = document.getElementById('stat-iniciantes');
-            const avaEl = document.getElementById('stat-avanzados');
-
-            if (totalEl) totalEl.textContent = athletes.length;
-            if (incEl) incEl.textContent = athletes.filter(a => (a.level || '').toUpperCase().includes('INICIANTE')).length;
-            if (avaEl) avaEl.textContent = athletes.filter(a => (a.level || '').toUpperCase().includes('AVANZADO')).length;
-        }
-
-        // Auto-sugerencia de categoría de peso y división según edad/peso
-        if (weightKgInput && weightCatInput) {
-            weightKgInput.addEventListener('input', () => {
-                const kg = parseFloat(weightKgInput.value);
-                if (isNaN(kg)) return;
-                if (kg <= 57.5) weightCatInput.value = 'Gallo (-57.5 kg)';
-                else if (kg <= 64.0) weightCatInput.value = 'Pluma (-64 kg)';
-                else if (kg <= 70.0) weightCatInput.value = 'Pena (-70 kg)';
-                else if (kg <= 76.0) weightCatInput.value = 'Ligero (-76 kg)';
-                else if (kg <= 82.3) weightCatInput.value = 'Medio (-82.3 kg)';
-                else if (kg <= 88.3) weightCatInput.value = 'Medio-Pesado (-88.3 kg)';
-                else if (kg <= 94.3) weightCatInput.value = 'Pesado (-94.3 kg)';
-                else if (kg <= 100.5) weightCatInput.value = 'Super-Pesado (-100.5 kg)';
-                else weightCatInput.value = 'Pesadísimo (+100.5 kg)';
-            });
-        }
-
-        if (ageInput && divisionInput) {
-            ageInput.addEventListener('input', () => {
-        // Auto-selección de categoría de edad según la edad ingresada
-        if (ageInput && divisionInput) {
-            ageInput.addEventListener('input', () => {
-                const age = parseInt(ageInput.value, 10);
-                if (isNaN(age)) return;
-                if (age >= 30) divisionInput.value = 'MASTER (mas de 30)';
-                else divisionInput.value = 'ADULTO (menos de 30)';
-            });
-        }
-
-        async function initCloudSync() {
-            if (typeof unsubscribeSnapshot === 'function') {
-                unsubscribeSnapshot();
-                unsubscribeSnapshot = null;
-            }
-
-            let firebaseConfig = null;
-            try {
-                const manualCfg = localStorage.getItem(CUSTOM_CLOUD_CFG_KEY);
-                if (manualCfg) {
-                    firebaseConfig = JSON.parse(manualCfg);
-                } else if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
-                    firebaseConfig = typeof window.__firebase_config === 'string'
-                        ? JSON.parse(window.__firebase_config)
-                        : window.__firebase_config;
-                }
-            } catch (e) {
-                console.warn('Configuración Firebase inválida:', e);
-            }
-
-            if (!firebaseConfig || !firebaseConfig.projectId) {
-                setConnectionUI('local', 'MODO LOCAL (CONFIGURA NUBE)');
-                return;
-            }
-
-            setConnectionUI('connecting', 'CONECTANDO A LA NUBE...');
-
-            try {
-                const app = initializeApp(firebaseConfig, 'ejj4-app-' + Date.now());
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
-                    await signInWithCustomToken(auth, window.__initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    if (!user) return;
-                    currentUser = user;
-                    setConnectionUI('cloud', 'NUBE SINCRONIZADA EN VIVO');
-
-                    const colRef = getPublicCollectionRef();
-                    unsubscribeSnapshot = onSnapshot(colRef, (snapshot) => {
-                        const cloudList = [];
-                        snapshot.forEach((docSnap) => {
-                            cloudList.push({ id: docSnap.id, ...docSnap.data() });
-                        });
-                        cloudList.sort((a, b) => {
-                            const tA = a.registeredAt ? new Date(a.registeredAt).getTime() : 0;
-                            const tB = b.registeredAt ? new Date(b.registeredAt).getTime() : 0;
-                            return tB - tA;
-                        });
-                        athletes = cloudList;
-                        saveLocalBackup();
-                        renderTable();
-                    }, (err) => {
-                        console.error('Error en snapshot Firestore:', err);
-                        setConnectionUI('local', 'ERROR DE SINCRONIZACIÓN');
-                    });
-                });
+                const headers = ['Nombre,Academia,Peso (kg),Edad,Nivel'];
+                const rows = athletes.map(a =>
+                    `"${String(a.name).replace(/"/g, '""')}","${String(a.team).replace(/"/g, '""')}",${a.weight},${a.age},"${a.level}"`
+                );
+                const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent([headers, ...rows].join('\n'));
+                const link = document.createElement('a');
+                link.setAttribute('href', csvContent);
+                link.setAttribute('download', 'EJJ4_Inscriptos.csv');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast('Archivo CSV descargado.');
             } catch (err) {
-                console.error('Error iniciando Firebase:', err);
-                setConnectionUI('local', 'MODO LOCAL DE RESPALDO');
+                console.error('Error exporting CSV:', err);
+                showToast('Error al generar el CSV.', true);
             }
+        });
+
+        // =========================================================
+        // 2. ANIMACIÓN DE FONDO MIAMI 90s / OUTRUN (SOL + GRILLA NEÓN)
+        // =========================================================
+        const canvas = document.getElementById('miami-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let gridOffset = 0;
+
+        /**
+         * Keeps canvas resolution synchronized with the viewport size.
+         */
+        function resizeCanvas() {
+            if (!canvas) return;
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         }
 
-        // Iniciar aplicación y conexión en la nube al cargar
-        loadLocalBackup();
-        renderTable();
-        initCloudSync();
+        /**
+         * Draws the retro Outrun sky, striped sunset orb, and moving perspective grid.
+         */
+        function drawMiamiScene() {
+            if (!ctx) return;
+            try {
+                ctx.clearRect(0, 0, width, height);
 
-        // ==========================================
-        // 7. MOTOR GRÁFICO MIAMI 90s / OUTRUN (CANVAS)
-        // ==========================================
-        (function initMiamiRetroScene() {
-            const canvas = document.getElementById('miami-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            let width = 0;
-            let height = 0;
-            let dpr = 1;
-
-            // Estrellas del cielo nocturno
-            const stars = Array.from({ length: 140 }, () => ({
-                x: Math.random(),
-                y: Math.random() * 0.56,
-                r: Math.random() * 1.6 + 0.4,
-                phase: Math.random() * Math.PI * 2,
-                speed: Math.random() * 1.8 + 0.7,
-                sparkle: Math.random() > 0.88
-            }));
-
-            function resizeCanvas() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                width = window.innerWidth;
-                height = window.innerHeight;
-                canvas.width = Math.floor(width * dpr);
-                canvas.height = Math.floor(height * dpr);
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            }
-
-            window.addEventListener('resize', resizeCanvas);
-            resizeCanvas();
-
-            // Dibuja una palmera detallada con tronco curvo y frondas con foliolos neón
-            function drawDetailedPalm(baseX, baseY, scale, leanAngle, sway, time, flipX = false) {
-                ctx.save();
-                ctx.translate(baseX, baseY);
-                if (flipX) ctx.scale(-1, 1);
-
-                const trunkH = 260 * scale;
-                const topX = Math.sin(leanAngle + sway * 0.35) * 65 * scale;
-                const topY = -trunkH;
-
-                // Tronco segmentado oscuro con borde luminoso cian/magenta
-                const segments = 14;
-                for (let i = 0; i < segments; i++) {
-                    const t0 = i / segments;
-                    const t1 = (i + 1) / segments;
-                    const x0 = Math.pow(t0, 1.35) * topX;
-                    const y0 = t0 * topY;
-                    const x1 = Math.pow(t1, 1.35) * topX;
-                    const y1 = t1 * topY;
-                    const w0 = (13 - t0 * 7) * scale;
-                    const w1 = (13 - t1 * 7) * scale;
-
-                    ctx.beginPath();
-                    ctx.moveTo(x0 - w0 * 0.5, y0);
-                    ctx.lineTo(x1 - w1 * 0.5, y1);
-                    ctx.lineTo(x1 + w1 * 0.5, y1);
-                    ctx.lineTo(x0 + w0 * 0.5, y0);
-                    ctx.closePath();
-
-                    ctx.fillStyle = '#070214';
-                    ctx.fill();
-                    ctx.strokeStyle = i % 2 === 0 ? 'rgba(0, 243, 255, 0.38)' : 'rgba(255, 0, 127, 0.38)';
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-                }
-
-                // Frondas (hojas de palmera con foliolos colgantes)
-                ctx.translate(topX, topY);
-                const fronds = [
-                    { angle: -2.65, len: 135, droop: 52, rim: '#00f3ff' },
-                    { angle: -2.15, len: 150, droop: 44, rim: '#ff007f' },
-                    { angle: -1.65, len: 138, droop: 36, rim: '#00f3ff' },
-                    { angle: -1.10, len: 145, droop: 42, rim: '#b537f2' },
-                    { angle: -0.55, len: 155, droop: 48, rim: '#ff007f' },
-                    { angle: -0.05, len: 140, droop: 56, rim: '#00f3ff' },
-                    { angle: 0.42, len: 120, droop: 62, rim: '#ff007f' }
-                ];
-
-                fronds.forEach((f, idx) => {
-                    const fSway = Math.sin(time * 1.4 + idx * 0.7) * 0.045;
-                    const a = f.angle + fSway;
-                    const len = f.len * scale;
-                    const endX = Math.cos(a) * len;
-                    const endY = Math.sin(a) * len + f.droop * scale;
-                    const ctrlX = Math.cos(a) * (len * 0.55);
-                    const ctrlY = Math.sin(a) * (len * 0.55) - 18 * scale;
-
-                    // Tallo central de la fronda
-                    ctx.beginPath();
-                    ctx.moveTo(0, 0);
-                    ctx.quadraticCurveTo(ctrlX, ctrlY, endX, endY);
-                    ctx.strokeStyle = '#060212';
-                    ctx.lineWidth = 3.2 * scale;
-                    ctx.stroke();
-
-                    // Foliolos (hojitas individuales colgando)
-                    const leaflets = 18;
-                    for (let j = 2; j <= leaflets; j++) {
-                        const u = j / leaflets;
-                        const bx = (1 - u) * (1 - u) * 0 + 2 * (1 - u) * u * ctrlX + u * u * endX;
-                        const by = (1 - u) * (1 - u) * 0 + 2 * (1 - u) * u * ctrlY + u * u * endY;
-                        const leafLen = Math.sin(u * Math.PI) * 34 * scale;
-                        const dirX = Math.cos(a + 0.9) * leafLen * 0.45;
-                        const dirY = Math.abs(Math.sin(a + 0.9)) * leafLen + 8 * scale;
-
-                        ctx.beginPath();
-                        ctx.moveTo(bx, by);
-                        ctx.quadraticCurveTo(bx + dirX * 0.5, by + dirY * 0.3, bx + dirX, by + dirY);
-                        ctx.strokeStyle = '#060212';
-                        ctx.lineWidth = 2.4 * scale;
-                        ctx.stroke();
-
-                        // Destello neón en el borde de la hoja
-                        if (j % 2 === 0) {
-                            ctx.strokeStyle = f.rim;
-                            ctx.globalAlpha = 0.55;
-                            ctx.lineWidth = 0.9 * scale;
-                            ctx.stroke();
-                            ctx.globalAlpha = 1;
-                        }
-                    }
-                });
-
-                ctx.restore();
-            }
-
-            let gridOffset = 0;
-            let lastTime = performance.now();
-
-            function renderScene(now) {
-                const dt = Math.min((now - lastTime) / 1000, 0.1);
-                lastTime = now;
-                const time = now * 0.001;
+                // Sky gradient
+                const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
+                skyGrad.addColorStop(0, '#05010d');
+                skyGrad.addColorStop(0.55, '#190636');
+                skyGrad.addColorStop(1, '#4a0852');
+                ctx.fillStyle = skyGrad;
+                ctx.fillRect(0, 0, width, height * 0.62);
 
                 const horizonY = height * 0.62;
-                const centerX = width * 0.5;
+                const centerX = width / 2;
 
-                // 1. CIELO DEGRADADO RETRO MIAMI
-                const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-                skyGrad.addColorStop(0.0, '#070214');
-                skyGrad.addColorStop(0.32, '#1d073d');
-                skyGrad.addColorStop(0.68, '#5b126e');
-                skyGrad.addColorStop(0.90, '#c81d77');
-                skyGrad.addColorStop(1.0, '#ff4d94');
-                ctx.fillStyle = skyGrad;
-                ctx.fillRect(0, 0, width, horizonY + 2);
-
-                // 2. ESTRELLAS PARPADEANTES Y DESTELLOS CRUZADOS
-                stars.forEach((s) => {
-                    const sx = s.x * width;
-                    const sy = s.y * height;
-                    const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * s.speed + s.phase));
-                    ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
-                    ctx.beginPath();
-                    ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-                    ctx.fill();
-
-                    if (s.sparkle && alpha > 0.78) {
-                        ctx.strokeStyle = `rgba(0, 243, 255, ${(alpha * 0.8).toFixed(2)})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(sx - 6, sy);
-                        ctx.lineTo(sx + 6, sy);
-                        ctx.moveTo(sx, sy - 6);
-                        ctx.lineTo(sx, sy + 6);
-                        ctx.stroke();
-                    }
-                });
-
-                // 3. NUBES SILUETA PÚRPURA RETRO A LOS COSTADOS
-                ctx.fillStyle = 'rgba(42, 10, 74, 0.68)';
-                const drawCloudCluster = (cx, cy, rBase) => {
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, rBase, 0, Math.PI * 2);
-                    ctx.arc(cx + rBase * 0.8, cy - rBase * 0.25, rBase * 0.85, 0, Math.PI * 2);
-                    ctx.arc(cx + rBase * 1.6, cy + rBase * 0.1, rBase * 0.75, 0, Math.PI * 2);
-                    ctx.arc(cx - rBase * 0.7, cy + rBase * 0.15, rBase * 0.7, 0, Math.PI * 2);
-                    ctx.fill();
-                };
-                drawCloudCluster(width * 0.14, horizonY - 95, Math.min(width, height) * 0.075);
-                drawCloudCluster(width * 0.84, horizonY - 105, Math.min(width, height) * 0.08);
-
-                // 4. SOL GIGANTE OUTRUN CON BANDAS HORIZONTALES RECORTADAS
-                const sunRadius = Math.min(width * 0.24, height * 0.27, 235);
-                const sunY = horizonY - sunRadius * 0.22;
+                // Striped Outrun Sun
+                const sunRadius = Math.min(width, height) * 0.19;
+                const sunY = horizonY - sunRadius * 0.25;
+                const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
+                sunGrad.addColorStop(0, '#ffe600');
+                sunGrad.addColorStop(0.5, '#ff4d94');
+                sunGrad.addColorStop(1, '#ff007f');
 
                 ctx.save();
-                // Halo exterior luminoso
-                const sunHalo = ctx.createRadialGradient(centerX, sunY, sunRadius * 0.4, centerX, sunY, sunRadius * 1.65);
-                sunHalo.addColorStop(0, 'rgba(255, 210, 0, 0.55)');
-                sunHalo.addColorStop(0.5, 'rgba(255, 0, 127, 0.28)');
-                sunHalo.addColorStop(1, 'rgba(255, 0, 127, 0)');
-                ctx.fillStyle = sunHalo;
-                ctx.beginPath();
-                ctx.arc(centerX, sunY, sunRadius * 1.65, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Disco solar con clip y franjas estilo imagen de referencia
                 ctx.beginPath();
                 ctx.arc(centerX, sunY, sunRadius, 0, Math.PI * 2);
+                ctx.fillStyle = sunGrad;
+                ctx.shadowColor = '#ff007f';
+                ctx.shadowBlur = 40;
+                ctx.fill();
                 ctx.clip();
 
-                const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
-                sunGrad.addColorStop(0.0, '#fff9a6');
-                sunGrad.addColorStop(0.32, '#ffe600');
-                sunGrad.addColorStop(0.62, '#ff6a00');
-                sunGrad.addColorStop(0.88, '#ff007f');
-                sunGrad.addColorStop(1.0, '#9d174d');
-                ctx.fillStyle = sunGrad;
-                ctx.fillRect(centerX - sunRadius, sunY - sunRadius, sunRadius * 2, sunRadius * 2);
-
-                // Franjas oscuras horizontales en la mitad inferior del sol
-                const stripeStart = sunY - sunRadius * 0.05;
-                const stripeCount = 11;
-                for (let i = 0; i < stripeCount; i++) {
-                    const prog = i / stripeCount;
-                    const yPos = stripeStart + prog * (sunRadius * 1.05);
-                    const gapH = (1.5 + prog * 6.5);
-                    ctx.fillStyle = '#2d0845';
-                    ctx.fillRect(centerX - sunRadius, yPos, sunRadius * 2, gapH);
+                ctx.fillStyle = '#190636';
+                for (let i = 0; i < 6; i++) {
+                    const stripeY = sunY + (i * sunRadius * 0.16);
+                    const stripeH = 2 + i * 2.2;
+                    ctx.fillRect(centerX - sunRadius, stripeY, sunRadius * 2, stripeH);
                 }
                 ctx.restore();
 
-                // 5. CORDILLERA DE MONTAÑAS NEÓN EN EL HORIZONTE
-                const drawMountains = (peaks, fillCol, strokeCol) => {
+                // Ground fill
+                ctx.fillStyle = '#070214';
+                ctx.fillRect(0, horizonY, width, height - horizonY);
+
+                // Perspective grid lines
+                ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
+                ctx.lineWidth = 1.5;
+
+                const numVLines = 22;
+                for (let i = -numVLines; i <= numVLines; i++) {
                     ctx.beginPath();
-                    ctx.moveTo(0, horizonY);
-                    peaks.forEach(([px, py]) => {
-                        ctx.lineTo(px * width, horizonY - py * Math.min(height * 0.22, 160));
-                    });
-                    ctx.lineTo(width, horizonY);
-                    ctx.closePath();
-                    ctx.fillStyle = fillCol;
-                    ctx.fill();
-                    ctx.strokeStyle = strokeCol;
-                    ctx.lineWidth = 1.6;
+                    ctx.moveTo(centerX + i * 28, horizonY);
+                    ctx.lineTo(centerX + i * 160, height);
                     ctx.stroke();
-                };
+                }
 
-                drawMountains(
-                    [[0.0, 0.75], [0.08, 0.98], [0.16, 0.55], [0.24, 0.85], [0.33, 0.35], [0.42, 0.12],
-                     [0.58, 0.12], [0.67, 0.38], [0.76, 0.88], [0.84, 0.52], [0.92, 0.96], [1.0, 0.72]],
-                    '#12062b',
-                    'rgba(0, 243, 255, 0.55)'
-                );
+                gridOffset = (gridOffset + 0.6) % 40;
+                for (let y = 0; y < height - horizonY; y += 40) {
+                    const progress = (y + gridOffset) / (height - horizonY);
+                    const screenY = horizonY + Math.pow(progress, 1.7) * (height - horizonY);
+                    ctx.strokeStyle = `rgba(255, 0, 127, ${0.15 + progress * 0.45})`;
+                    ctx.beginPath();
+                    ctx.moveTo(0, screenY);
+                    ctx.lineTo(width, screenY);
+                    ctx.stroke();
+                }
 
-                // 6. SUELO DE AUTOPISTA LÁSER EN PERSPECTIVA 3D (COMO LA IMAGEN)
-                const floorGrad = ctx.createLinearGradient(0, horizonY, 0, height);
-                floorGrad.addColorStop(0, '#14052e');
-                floorGrad.addColorStop(0.35, '#09031c');
-                floorGrad.addColorStop(1, '#04010d');
-                ctx.fillStyle = floorGrad;
-                ctx.fillRect(0, horizonY, width, height - horizonY);
-
-                // Resplandor magenta central en el punto de fuga
-                const vanishGlow = ctx.createRadialGradient(centerX, horizonY, 4, centerX, horizonY, width * 0.38);
-                vanishGlow.addColorStop(0, 'rgba(255, 40, 170, 0.95)');
-                vanishGlow.addColorStop(0.28, 'rgba(255, 0, 127, 0.35)');
-                vanishGlow.addColorStop(0.7, 'rgba(0, 243, 255, 0.12)');
-                vanishGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = vanishGlow;
-                ctx.fillRect(0, horizonY, width, height - horizonY);
-
-                // Línea de horizonte cian brillante
-                ctx.save();
+                // Glowing horizon line
                 ctx.strokeStyle = '#00f3ff';
-                ctx.lineWidth = 2.4;
+                ctx.lineWidth = 2.5;
                 ctx.shadowColor = '#00f3ff';
-                ctx.shadowBlur = 16;
+                ctx.shadowBlur = 15;
                 ctx.beginPath();
                 ctx.moveTo(0, horizonY);
                 ctx.lineTo(width, horizonY);
                 ctx.stroke();
-                ctx.restore();
+                ctx.shadowBlur = 0;
 
-                // Líneas horizontales de la grilla avanzando hacia el espectador
-                gridOffset = (gridOffset + dt * 0.75) % 1;
-                const hLines = 18;
-                for (let i = 0; i < hLines; i++) {
-                    const t = (i + gridOffset) / hLines;
-                    const persp = Math.pow(t, 2.35);
-                    const y = horizonY + persp * (height - horizonY);
-                    ctx.strokeStyle = `rgba(0, 243, 255, ${(0.12 + persp * 0.65).toFixed(2)})`;
-                    ctx.lineWidth = 0.8 + persp * 1.4;
-                    ctx.beginPath();
-                    ctx.moveTo(0, y);
-                    ctx.lineTo(width, y);
-                    ctx.stroke();
-                }
-
-                // Líneas verticales radiales desde el punto de fuga
-                const vCols = 22;
-                for (let c = -vCols; c <= vCols; c++) {
-                    const spreadTop = c * (width * 0.018);
-                    const spreadBot = c * (width * 0.115);
-                    const isCenterBeam = (c === 0);
-
-                    ctx.save();
-                    if (isCenterBeam) {
-                        ctx.strokeStyle = '#ff4da6';
-                        ctx.lineWidth = 3.5;
-                        ctx.shadowColor = '#ff007f';
-                        ctx.shadowBlur = 22;
-                    } else {
-                        ctx.strokeStyle = Math.abs(c) <= 2 ? 'rgba(255, 0, 127, 0.55)' : 'rgba(0, 243, 255, 0.45)';
-                        ctx.lineWidth = 1.25;
-                    }
-                    ctx.beginPath();
-                    ctx.moveTo(centerX + spreadTop, horizonY);
-                    ctx.lineTo(centerX + spreadBot, height);
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                // 7. BOSQUE DE PALMERAS EN PERSPECTIVA A AMBOS LADOS (COMO EN LA IMAGEN)
-                const baseScale = Math.min(width / 1280, height / 760);
-                const palmScale = Math.max(baseScale, 0.58);
-                const sway = Math.sin(time * 1.15) * 0.06;
-
-                // Lado izquierdo (de fondo a primer plano)
-                drawDetailedPalm(width * 0.34, horizonY + 34 * palmScale, 0.46 * palmScale, -0.18, sway, time, false);
-                drawDetailedPalm(width * 0.25, horizonY + 68 * palmScale, 0.68 * palmScale, -0.22, sway, time + 0.5, false);
-                drawDetailedPalm(width * 0.15, horizonY + 115 * palmScale, 0.92 * palmScale, -0.16, sway, time + 1.0, false);
-                drawDetailedPalm(width * 0.04, horizonY + 175 * palmScale, 1.24 * palmScale, -0.10, sway, time + 1.5, false);
-
-                // Lado derecho (de fondo a primer plano)
-                drawDetailedPalm(width * 0.66, horizonY + 34 * palmScale, 0.46 * palmScale, -0.18, sway, time + 0.3, true);
-                drawDetailedPalm(width * 0.75, horizonY + 68 * palmScale, 0.68 * palmScale, -0.22, sway, time + 0.8, true);
-                drawDetailedPalm(width * 0.85, horizonY + 115 * palmScale, 0.92 * palmScale, -0.16, sway, time + 1.3, true);
-                drawDetailedPalm(width * 0.96, horizonY + 175 * palmScale, 1.24 * palmScale, -0.10, sway, time + 1.8, true);
-
-                requestAnimationFrame(renderScene);
+                requestAnimationFrame(drawMiamiScene);
+            } catch (err) {
+                console.error('Error rendering Miami canvas scene:', err);
             }
+        }
 
-            requestAnimationFrame(renderScene);
-        })();
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            loadFromStorage();
+            renderList();
+            drawMiamiScene();
+        });
     </script>
 </body>
 </html>
