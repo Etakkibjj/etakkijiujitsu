@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
-        // Configure Tailwind custom font families and Miami/Outrun neon palette
         tailwind.config = {
             theme: {
                 extend: {
@@ -345,7 +344,7 @@
         </header>
 
         <!-- =========================================================
-             GRID PRINCIPAL: FORMULARIO SIMPLE + LISTA GUARDADA
+             GRID PRINCIPAL: FORMULARIO SIMPLE + LISTA GOOGLE SHEETS
         ========================================================= -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
 
@@ -356,7 +355,7 @@
                         <h2 class="font-orbitron font-bold text-lg sm:text-xl text-neon-cyan tracking-wide">
                             <i class="fa-solid fa-user-plus mr-2 text-pink-500"></i>INSCRIPCIÓN
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Completa tus datos para anotarte</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Se guarda directo en Google Sheets</p>
                     </div>
 
                     <form id="registration-form" class="space-y-4">
@@ -404,30 +403,15 @@
                         </div>
 
                         <!-- Botón Guardar -->
-                        <button type="submit" class="w-full mt-2 py-3.5 px-6 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(255,0,127,0.5)] hover:shadow-[0_0_28px_rgba(0,243,255,0.75)] transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+                        <button type="submit" id="btn-submit" class="w-full mt-2 py-3.5 px-6 rounded-xl font-orbitron font-bold text-sm sm:text-base tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_20px_rgba(255,0,127,0.5)] hover:shadow-[0_0_28px_rgba(0,243,255,0.75)] transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-bolt text-yellow-300"></i>
                             <span>GUARDAR INSCRIPCIÓN</span>
                         </button>
                     </form>
 
-                    <!-- Mensaje de confirmación / aviso en UI (sin alert/confirm) -->
-                    <div id="toast-msg" role="status" aria-live="polite" class="hidden mt-4 p-3 rounded-xl bg-emerald-950/90 border border-emerald-400 text-emerald-300 text-center text-sm font-orbitron">
-                        <i class="fa-solid fa-circle-check mr-1.5"></i> <span id="toast-text">¡Inscripción guardada con éxito!</span>
-                    </div>
-
-                    <!-- Barra de confirmación inline para vaciar lista -->
-                    <div id="confirm-clear-bar" class="hidden mt-4 p-3.5 rounded-xl bg-red-950/90 border border-red-500/70 text-red-100 text-sm">
-                        <p class="font-orbitron text-xs uppercase tracking-wider text-red-300 mb-2.5">
-                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>¿Borrar toda la lista de inscriptos?
-                        </p>
-                        <div class="flex items-center justify-end gap-2">
-                            <button id="btn-cancel-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-                                CANCELAR
-                            </button>
-                            <button id="btn-confirm-clear" type="button" class="px-3 py-1.5 rounded-lg text-xs font-orbitron font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">
-                                SÍ, BORRAR
-                            </button>
-                        </div>
+                    <!-- Mensaje de estado -->
+                    <div id="toast-msg" class="hidden mt-4 p-3 rounded-xl bg-emerald-950/90 border border-emerald-400 text-emerald-300 text-center text-sm font-orbitron">
+                        <i class="fa-solid fa-circle-check mr-1.5"></i> ¡Guardado en Google Sheets!
                     </div>
                 </div>
             </div>
@@ -441,18 +425,18 @@
                             <h2 class="font-orbitron font-bold text-lg sm:text-xl text-neon-pink tracking-wide">
                                 <i class="fa-solid fa-list-check mr-2 text-cyan-400"></i>INSCRIPTOS (<span id="count-total">0</span>)
                             </h2>
-                            <p class="text-xs text-slate-300 mt-0.5">
-                                Iniciantes: <span id="count-iniciante" class="text-emerald-400 font-bold">0</span> •
+                            <p id="status-subtext" class="text-xs text-slate-300 mt-0.5">
+                                Iniciantes: <span id="count-iniciante" class="text-emerald-400 font-bold">0</span> • 
                                 Avanzados: <span id="count-avanzado" class="text-pink-400 font-bold">0</span>
                             </p>
                         </div>
 
                         <div class="flex items-center gap-2">
+                            <button id="btn-refresh" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-purple-900/70 hover:bg-purple-800 border border-purple-400/50 text-purple-200 transition cursor-pointer" title="Actualizar desde Google Sheets">
+                                <i class="fa-solid fa-rotate mr-1"></i>Actualizar
+                            </button>
                             <button id="btn-export-csv" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/50 text-cyan-300 transition cursor-pointer" title="Descargar en Excel / CSV">
                                 <i class="fa-solid fa-file-csv mr-1"></i>CSV
-                            </button>
-                            <button id="btn-clear-all" type="button" class="px-3 py-2 rounded-lg text-xs font-orbitron font-bold bg-red-950/70 hover:bg-red-900/90 border border-red-500/50 text-red-300 transition cursor-pointer" title="Borrar todos">
-                                <i class="fa-solid fa-trash-can"></i>
                             </button>
                         </div>
                     </div>
@@ -480,7 +464,6 @@
                                     <th class="py-3 px-3 text-center">Peso</th>
                                     <th class="py-3 px-3 text-center">Edad</th>
                                     <th class="py-3 px-4">Nivel</th>
-                                    <th class="py-3 px-3 text-center"></th>
                                 </tr>
                             </thead>
                             <tbody id="athletes-tbody" class="divide-y divide-cyan-500/15 text-base">
@@ -488,10 +471,10 @@
                             </tbody>
                         </table>
 
-                        <!-- Estado vacío -->
+                        <!-- Estado vacío / cargando -->
                         <div id="empty-state" class="py-10 text-center text-slate-400">
-                            <i class="fa-solid fa-user-ninja text-3xl text-cyan-500/40 mb-2"></i>
-                            <p class="font-orbitron text-sm">Aún no hay atletas inscriptos</p>
+                            <i class="fa-solid fa-spinner fa-spin text-2xl text-cyan-400 mb-2"></i>
+                            <p id="empty-text" class="font-orbitron text-sm">Cargando inscriptos...</p>
                         </div>
                     </div>
                 </div>
@@ -501,72 +484,23 @@
     </div>
 
     <!-- =========================================================
-         JAVASCRIPT: GUARDADO EN EL SITIO + CANVAS RETRO MIAMI
+         JAVASCRIPT: GOOGLE SHEETS + CANVAS RETRO MIAMI
     ========================================================= -->
     <script>
-        // =========================================================
-        // 1. GESTIÓN DE INSCRIPCIONES (LOCALSTORAGE)
-        // =========================================================
-        const STORAGE_KEY = 'ejj4_inscriptos_v1';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzc_NUSPWpe7gnlhvnDof-cEhPt-a1psighAQhsEmSni2phB2NAjRr0O7l1vJetXBy4cg/exec';
+
         let athletes = [];
         let currentFilter = 'ALL';
-        let toastTimeout = null;
 
         const form = document.getElementById('registration-form');
+        const submitBtn = document.getElementById('btn-submit');
         const tbody = document.getElementById('athletes-tbody');
         const emptyState = document.getElementById('empty-state');
+        const emptyText = document.getElementById('empty-text');
         const toastMsg = document.getElementById('toast-msg');
-        const toastText = document.getElementById('toast-text');
-        const confirmClearBar = document.getElementById('confirm-clear-bar');
 
-        /**
-         * Displays a non-blocking UI status message instead of native alert().
-         */
-        function showToast(message, isError = false) {
-            if (!toastMsg || !toastText) return;
-            toastText.textContent = message;
-            toastMsg.className = isError
-                ? 'mt-4 p-3 rounded-xl bg-amber-950/90 border border-amber-400 text-amber-200 text-center text-sm font-orbitron'
-                : 'mt-4 p-3 rounded-xl bg-emerald-950/90 border border-emerald-400 text-emerald-300 text-center text-sm font-orbitron';
-            toastMsg.classList.remove('hidden');
-
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toastMsg.classList.add('hidden');
-            }, 2800);
-        }
-
-        /**
-         * Safely loads athletes from localStorage with fallback handling.
-         */
-        function loadFromStorage() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : [];
-                athletes = Array.isArray(parsed) ? parsed : [];
-            } catch (err) {
-                console.error('Error reading registrations from localStorage:', err);
-                athletes = [];
-            }
-        }
-
-        /**
-         * Persists the current athletes array to localStorage.
-         */
-        function saveToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(athletes));
-            } catch (err) {
-                console.error('Error saving registrations to localStorage:', err);
-                showToast('No se pudo guardar en el almacenamiento local.', true);
-            }
-        }
-
-        /**
-         * Escapes HTML special characters to prevent XSS in dynamic table rows.
-         */
         function escapeHTML(str) {
-            return String(str).replace(/[&<>'"]/g, tag => ({
+            return String(str || '').replace(/[&<>'"]/g, tag => ({
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;',
@@ -575,129 +509,115 @@
             }[tag]));
         }
 
-        /**
-         * Renders counters and filtered rows into the registration table.
-         */
         function renderList() {
-            try {
-                const totalEl = document.getElementById('count-total');
-                const inicianteEl = document.getElementById('count-iniciante');
-                const avanzadoEl = document.getElementById('count-avanzado');
+            const iniciantesCount = athletes.filter(a => String(a.level).toUpperCase() === 'INICIANTE').length;
+            const avanzadosCount = athletes.filter(a => String(a.level).toUpperCase() === 'AVANZADO').length;
 
-                totalEl.textContent = athletes.length;
-                inicianteEl.textContent = athletes.filter(a => a.level === 'INICIANTE').length;
-                avanzadoEl.textContent = athletes.filter(a => a.level === 'AVANZADO').length;
+            document.getElementById('count-total').textContent = athletes.length;
+            document.getElementById('count-iniciante').textContent = iniciantesCount;
+            document.getElementById('count-avanzado').textContent = avanzadosCount;
 
-                const filtered = currentFilter === 'ALL'
-                    ? athletes
-                    : athletes.filter(a => a.level === currentFilter);
+            const filtered = currentFilter === 'ALL'
+                ? athletes
+                : athletes.filter(a => String(a.level).toUpperCase() === currentFilter);
 
-                tbody.innerHTML = '';
+            tbody.innerHTML = '';
 
-                if (filtered.length === 0) {
-                    emptyState.classList.remove('hidden');
-                } else {
-                    emptyState.classList.add('hidden');
-                    filtered.forEach(athlete => {
-                        const isAvanzado = athlete.level === 'AVANZADO';
-                        const badgeClass = isAvanzado ? 'badge-avanzado' : 'badge-iniciante';
+            if (filtered.length === 0) {
+                emptyState.innerHTML = `
+                    <i class="fa-solid fa-user-ninja text-3xl text-cyan-500/40 mb-2"></i>
+                    <p class="font-orbitron text-sm">No hay atletas inscriptos en esta vista</p>
+                `;
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(athlete => {
+                    const levelUpper = String(athlete.level).toUpperCase();
+                    const isAvanzado = levelUpper === 'AVANZADO';
+                    const badgeClass = isAvanzado ? 'badge-avanzado' : 'badge-iniciante';
 
-                        const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-purple-900/20 transition';
-                        tr.innerHTML = `
-                            <td class="py-3 px-4 font-bold text-white">${escapeHTML(athlete.name)}</td>
-                            <td class="py-3 px-4 text-cyan-200">${escapeHTML(athlete.team)}</td>
-                            <td class="py-3 px-3 text-center font-orbitron text-sm text-yellow-300">${escapeHTML(athlete.weight)} kg</td>
-                            <td class="py-3 px-3 text-center font-orbitron text-sm text-slate-200">${escapeHTML(athlete.age)}</td>
-                            <td class="py-3 px-4">
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold ${badgeClass}">
-                                    ${escapeHTML(athlete.level)}
-                                </span>
-                            </td>
-                            <td class="py-3 px-3 text-center">
-                                <button type="button" data-delete-id="${escapeHTML(athlete.id)}" class="delete-athlete-btn text-slate-500 hover:text-red-400 transition p-1 cursor-pointer" title="Eliminar">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-            } catch (err) {
-                console.error('Error rendering athletes list:', err);
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-purple-900/20 transition';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 font-bold text-white">${escapeHTML(athlete.name)}</td>
+                        <td class="py-3 px-4 text-cyan-200">${escapeHTML(athlete.team)}</td>
+                        <td class="py-3 px-3 text-center font-orbitron text-sm text-yellow-300">${escapeHTML(athlete.weight)} kg</td>
+                        <td class="py-3 px-3 text-center font-orbitron text-sm text-slate-200">${escapeHTML(athlete.age)}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-orbitron font-bold ${badgeClass}">
+                                ${escapeHTML(levelUpper)}
+                            </span>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
             }
         }
 
-        // Handle new athlete form submission
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+        async function loadAthletes() {
             try {
-                const nameVal = document.getElementById('athlete-name').value.trim();
-                const teamVal = document.getElementById('athlete-team').value.trim();
-                const weightVal = parseFloat(document.getElementById('athlete-weight').value);
-                const ageVal = parseInt(document.getElementById('athlete-age').value, 10);
-                const levelVal = document.getElementById('athlete-level').value;
+                emptyState.innerHTML = `
+                    <i class="fa-solid fa-spinner fa-spin text-2xl text-cyan-400 mb-2"></i>
+                    <p class="font-orbitron text-sm">Sincronizando con Google Sheets...</p>
+                `;
+                emptyState.classList.remove('hidden');
 
-                if (!nameVal || !teamVal || Number.isNaN(weightVal) || Number.isNaN(ageVal)) {
-                    showToast('Completa todos los campos obligatorios.', true);
-                    return;
-                }
-
-                const newAthlete = {
-                    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-                    name: nameVal,
-                    team: teamVal,
-                    weight: weightVal.toFixed(1),
-                    age: ageVal,
-                    level: levelVal === 'AVANZADO' ? 'AVANZADO' : 'INICIANTE'
-                };
-
-                athletes.unshift(newAthlete);
-                saveToStorage();
+                const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
+                const data = await res.json();
+                athletes = Array.isArray(data) ? data.reverse() : [];
                 renderList();
-                form.reset();
-                showToast('¡Inscripción guardada con éxito!');
             } catch (err) {
-                console.error('Error submitting athlete form:', err);
-                showToast('Ocurrió un error al guardar la inscripción.', true);
+                console.error(err);
+                emptyState.innerHTML = `
+                    <i class="fa-solid fa-triangle-exclamation text-2xl text-pink-400 mb-2"></i>
+                    <p class="font-orbitron text-sm text-pink-300">No se pudo leer la planilla. Verifica permisos de la Web App.</p>
+                `;
+                emptyState.classList.remove('hidden');
+            }
+        }
+
+        // Guardar nuevo inscripto en Google Sheets
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const newAthlete = {
+                name: document.getElementById('athlete-name').value.trim(),
+                team: document.getElementById('athlete-team').value.trim(),
+                weight: parseFloat(document.getElementById('athlete-weight').value).toFixed(1),
+                age: parseInt(document.getElementById('athlete-age').value, 10),
+                level: document.getElementById('athlete-level').value
+            };
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>GUARDANDO...</span>`;
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newAthlete)
+                });
+
+                form.reset();
+                toastMsg.classList.remove('hidden');
+                setTimeout(() => toastMsg.classList.add('hidden'), 2800);
+
+                // Esperar breve instante para que Google Sheets registre la fila y refrescar
+                setTimeout(loadAthletes, 900);
+            } catch (err) {
+                console.error(err);
+                alert('Error al enviar la inscripción.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-bolt text-yellow-300"></i><span>GUARDAR INSCRIPCIÓN</span>`;
             }
         });
 
-        // Event delegation for individual delete buttons
-        tbody.addEventListener('click', (e) => {
-            const btn = e.target.closest('.delete-athlete-btn');
-            if (!btn) return;
-            const id = btn.getAttribute('data-delete-id');
-            if (!id) return;
+        // Botón actualizar manual
+        document.getElementById('btn-refresh').addEventListener('click', loadAthletes);
 
-            athletes = athletes.filter(a => a.id !== id);
-            saveToStorage();
-            renderList();
-            showToast('Atleta eliminado de la lista.');
-        });
-
-        // Show inline confirmation bar to clear all entries
-        document.getElementById('btn-clear-all').addEventListener('click', () => {
-            if (athletes.length === 0) {
-                showToast('La lista ya está vacía.', true);
-                return;
-            }
-            confirmClearBar.classList.remove('hidden');
-        });
-
-        document.getElementById('btn-cancel-clear').addEventListener('click', () => {
-            confirmClearBar.classList.add('hidden');
-        });
-
-        document.getElementById('btn-confirm-clear').addEventListener('click', () => {
-            athletes = [];
-            saveToStorage();
-            renderList();
-            confirmClearBar.classList.add('hidden');
-            showToast('Lista vaciada.');
-        });
-
-        // Level filter buttons
+        // Filtros
         document.querySelectorAll('.filter-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.filter-btn').forEach(b => {
@@ -712,144 +632,114 @@
             });
         });
 
-        // Export athletes to CSV
+        // Exportar CSV
         document.getElementById('btn-export-csv').addEventListener('click', () => {
-            try {
-                if (athletes.length === 0) {
-                    showToast('No hay datos para exportar.', true);
-                    return;
-                }
-                const headers = ['Nombre,Academia,Peso (kg),Edad,Nivel'];
-                const rows = athletes.map(a =>
-                    `"${String(a.name).replace(/"/g, '""')}","${String(a.team).replace(/"/g, '""')}",${a.weight},${a.age},"${a.level}"`
-                );
-                const csvContent = 'data:text/csv;charset=utf-8,' + encodeURIComponent([headers, ...rows].join('\n'));
-                const link = document.createElement('a');
-                link.setAttribute('href', csvContent);
-                link.setAttribute('download', 'EJJ4_Inscriptos.csv');
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast('Archivo CSV descargado.');
-            } catch (err) {
-                console.error('Error exporting CSV:', err);
-                showToast('Error al generar el CSV.', true);
-            }
+            if (athletes.length === 0) return alert('No hay datos para exportar.');
+            const headers = ['Nombre,Academia,Peso (kg),Edad,Nivel'];
+            const rows = athletes.map(a =>
+                `"${String(a.name).replace(/"/g, '""')}","${String(a.team).replace(/"/g, '""')}",${a.weight},${a.age},"${a.level}"`
+            );
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'EJJ4_Inscriptos.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         });
 
-        // =========================================================
-        // 2. ANIMACIÓN DE FONDO MIAMI 90s / OUTRUN (SOL + GRILLA NEÓN)
-        // =========================================================
+        // Cargar al iniciar
+        loadAthletes();
+
+        // ANIMACIÓN DE FONDO MIAMI 90s / OUTRUN
         const canvas = document.getElementById('miami-canvas');
         const ctx = canvas.getContext('2d');
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-        let gridOffset = 0;
+        let width, height, gridOffset = 0;
 
-        /**
-         * Keeps canvas resolution synchronized with the viewport size.
-         */
         function resizeCanvas() {
-            if (!canvas) return;
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
         }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
 
-        /**
-         * Draws the retro Outrun sky, striped sunset orb, and moving perspective grid.
-         */
         function drawMiamiScene() {
-            if (!ctx) return;
-            try {
-                ctx.clearRect(0, 0, width, height);
+            ctx.clearRect(0, 0, width, height);
 
-                // Sky gradient
-                const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
-                skyGrad.addColorStop(0, '#05010d');
-                skyGrad.addColorStop(0.55, '#190636');
-                skyGrad.addColorStop(1, '#4a0852');
-                ctx.fillStyle = skyGrad;
-                ctx.fillRect(0, 0, width, height * 0.62);
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
+            skyGrad.addColorStop(0, '#05010d');
+            skyGrad.addColorStop(0.55, '#190636');
+            skyGrad.addColorStop(1, '#4a0852');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height * 0.62);
 
-                const horizonY = height * 0.62;
-                const centerX = width / 2;
+            const horizonY = height * 0.62;
+            const centerX = width / 2;
 
-                // Striped Outrun Sun
-                const sunRadius = Math.min(width, height) * 0.19;
-                const sunY = horizonY - sunRadius * 0.25;
-                const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
-                sunGrad.addColorStop(0, '#ffe600');
-                sunGrad.addColorStop(0.5, '#ff4d94');
-                sunGrad.addColorStop(1, '#ff007f');
+            const sunRadius = Math.min(width, height) * 0.19;
+            const sunY = horizonY - sunRadius * 0.25;
+            const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
+            sunGrad.addColorStop(0, '#ffe600');
+            sunGrad.addColorStop(0.5, '#ff4d94');
+            sunGrad.addColorStop(1, '#ff007f');
 
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(centerX, sunY, sunRadius, 0, Math.PI * 2);
-                ctx.fillStyle = sunGrad;
-                ctx.shadowColor = '#ff007f';
-                ctx.shadowBlur = 40;
-                ctx.fill();
-                ctx.clip();
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(centerX, sunY, sunRadius, 0, Math.PI * 2);
+            ctx.fillStyle = sunGrad;
+            ctx.shadowColor = '#ff007f';
+            ctx.shadowBlur = 40;
+            ctx.fill();
+            ctx.clip();
 
-                ctx.fillStyle = '#190636';
-                for (let i = 0; i < 6; i++) {
-                    const stripeY = sunY + (i * sunRadius * 0.16);
-                    const stripeH = 2 + i * 2.2;
-                    ctx.fillRect(centerX - sunRadius, stripeY, sunRadius * 2, stripeH);
-                }
-                ctx.restore();
-
-                // Ground fill
-                ctx.fillStyle = '#070214';
-                ctx.fillRect(0, horizonY, width, height - horizonY);
-
-                // Perspective grid lines
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
-                ctx.lineWidth = 1.5;
-
-                const numVLines = 22;
-                for (let i = -numVLines; i <= numVLines; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(centerX + i * 28, horizonY);
-                    ctx.lineTo(centerX + i * 160, height);
-                    ctx.stroke();
-                }
-
-                gridOffset = (gridOffset + 0.6) % 40;
-                for (let y = 0; y < height - horizonY; y += 40) {
-                    const progress = (y + gridOffset) / (height - horizonY);
-                    const screenY = horizonY + Math.pow(progress, 1.7) * (height - horizonY);
-                    ctx.strokeStyle = `rgba(255, 0, 127, ${0.15 + progress * 0.45})`;
-                    ctx.beginPath();
-                    ctx.moveTo(0, screenY);
-                    ctx.lineTo(width, screenY);
-                    ctx.stroke();
-                }
-
-                // Glowing horizon line
-                ctx.strokeStyle = '#00f3ff';
-                ctx.lineWidth = 2.5;
-                ctx.shadowColor = '#00f3ff';
-                ctx.shadowBlur = 15;
-                ctx.beginPath();
-                ctx.moveTo(0, horizonY);
-                ctx.lineTo(width, horizonY);
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-
-                requestAnimationFrame(drawMiamiScene);
-            } catch (err) {
-                console.error('Error rendering Miami canvas scene:', err);
+            ctx.fillStyle = '#190636';
+            for (let i = 0; i < 6; i++) {
+                const stripeY = sunY + (i * sunRadius * 0.16);
+                const stripeH = 2 + i * 2.2;
+                ctx.fillRect(centerX - sunRadius, stripeY, sunRadius * 2, stripeH);
             }
+            ctx.restore();
+
+            ctx.fillStyle = '#070214';
+            ctx.fillRect(0, horizonY, width, height - horizonY);
+
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
+            ctx.lineWidth = 1.5;
+
+            const numVLines = 22;
+            for (let i = -numVLines; i <= numVLines; i++) {
+                ctx.beginPath();
+                ctx.moveTo(centerX + i * 28, horizonY);
+                ctx.lineTo(centerX + i * 160, height);
+                ctx.stroke();
+            }
+
+            gridOffset = (gridOffset + 0.6) % 40;
+            for (let y = 0; y < height - horizonY; y += 40) {
+                const progress = (y + gridOffset) / (height - horizonY);
+                const screenY = horizonY + Math.pow(progress, 1.7) * (height - horizonY);
+                ctx.strokeStyle = `rgba(255, 0, 127, ${0.15 + progress * 0.45})`;
+                ctx.beginPath();
+                ctx.moveTo(0, screenY);
+                ctx.lineTo(width, screenY);
+                ctx.stroke();
+            }
+
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = '#00f3ff';
+            ctx.shadowBlur = 15;
+            ctx.beginPath();
+            ctx.moveTo(0, horizonY);
+            ctx.lineTo(width, horizonY);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(drawMiamiScene);
         }
 
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('load', () => {
-            resizeCanvas();
-            loadFromStorage();
-            renderList();
-            drawMiamiScene();
-        });
+        drawMiamiScene();
     </script>
 </body>
 </html>
