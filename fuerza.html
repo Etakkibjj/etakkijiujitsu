@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EJJ TRAINING PROGRAM | Planificación 12 Días</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -347,6 +347,11 @@
             </div>
         </header>
 
+        <!-- Notificación / Banner no intrusivo -->
+        <div id="ui-banner" role="status" aria-live="polite" class="hidden mb-4 p-3 rounded-xl border text-center font-orbitron text-xs tracking-wide">
+            <span id="ui-banner-text"></span>
+        </div>
+
         <!-- =========================================================
              SELECTOR DE 12 DÍAS (TÁCTIL MÓVIL + DESPLEGABLE)
         ========================================================= -->
@@ -500,7 +505,7 @@
          JAVASCRIPT: LÓGICA 12 DÍAS + GOOGLE SHEETS + CANVAS MIAMI
     ========================================================= -->
     <script>
-        // URL DE TU GOOGLE APPS SCRIPT INTEGRADA
+        // URL DE TU GOOGLE APPS SCRIPT INTEGRADA POR DEFECTO
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBRNI0_vZJTxP3Rl70B4od-DtR31izPvTC3xDdNPfFo4kOmCT2V7IobwNYXrlxF5woDg/exec';
         const STORAGE_KEY = 'ejj_training_program_12d_v1';
 
@@ -557,8 +562,18 @@
             { id: 'd12-3', day: 12, name: 'Movilidad Cadera & Columna Torácica', sets: '1', reps: '15 min', weight: 'Libre' }
         ];
 
-        let exercises = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [...DEFAULT_PROGRAM];
+        let exercises = [];
+        try {
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            exercises = Array.isArray(stored) && stored.length > 0 ? stored : [...DEFAULT_PROGRAM];
+        } catch (err) {
+            exercises = [...DEFAULT_PROGRAM];
+        }
+
         let activeDay = 1;
+        let pendingDeleteId = null;
+        let deleteConfirmTimer = null;
+        let bannerTimer = null;
 
         // Referencias DOM
         const daysTabs = document.getElementById('days-tabs');
@@ -567,6 +582,24 @@
         const desktopTbody = document.getElementById('desktop-tbody');
         const mobileCardsList = document.getElementById('mobile-cards-list');
         const emptyDayState = document.getElementById('empty-day-state');
+
+        function showBanner(msg, type = 'info') {
+            const banner = document.getElementById('ui-banner');
+            const text = document.getElementById('ui-banner-text');
+            if (!banner || !text) return;
+
+            text.textContent = msg;
+            const styles = {
+                success: 'mb-4 p-3 rounded-xl border text-center font-orbitron text-xs tracking-wide bg-emerald-950/90 border-emerald-400 text-emerald-200',
+                error: 'mb-4 p-3 rounded-xl border text-center font-orbitron text-xs tracking-wide bg-red-950/90 border-red-400 text-red-200',
+                info: 'mb-4 p-3 rounded-xl border text-center font-orbitron text-xs tracking-wide bg-cyan-950/90 border-cyan-400 text-cyan-200'
+            };
+            banner.className = styles[type] || styles.info;
+            banner.classList.remove('hidden');
+
+            if (bannerTimer) clearTimeout(bannerTimer);
+            bannerTimer = setTimeout(() => banner.classList.add('hidden'), 3000);
+        }
 
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>'"]/g, tag => ({
@@ -632,6 +665,7 @@
 
         function selectDay(dayNum) {
             activeDay = dayNum;
+            pendingDeleteId = null;
             initDayControls();
             renderExercises();
 
@@ -661,6 +695,14 @@
             emptyDayState.classList.add('hidden');
 
             dayExercises.forEach(ex => {
+                const isConfirming = pendingDeleteId === ex.id;
+                const delBtnDesktopClass = isConfirming
+                    ? 'px-2.5 py-1.5 rounded-lg bg-red-600 border border-red-300 text-white text-xs font-orbitron transition cursor-pointer'
+                    : 'px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/40 text-red-300 text-xs font-orbitron transition cursor-pointer';
+                const delBtnDesktopContent = isConfirming
+                    ? 'Confirmar'
+                    : '<i class="fa-solid fa-trash"></i>';
+
                 // Fila Desktop
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-purple-900/25 transition';
@@ -674,28 +716,35 @@
                         </span>
                     </td>
                     <td class="py-3.5 px-4 text-right space-x-2">
-                        <button onclick="openEditModal('${ex.id}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-400/40 text-cyan-300 text-xs font-orbitron transition cursor-pointer" title="Editar">
+                        <button type="button" onclick="openEditModal('${ex.id}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-950/90 hover:bg-cyan-900 border border-cyan-400/40 text-cyan-300 text-xs font-orbitron transition cursor-pointer" title="Editar">
                             <i class="fa-solid fa-pen"></i>
                         </button>
-                        <button onclick="deleteExercise('${ex.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/40 text-red-300 text-xs font-orbitron transition cursor-pointer" title="Eliminar">
-                            <i class="fa-solid fa-trash"></i>
+                        <button type="button" onclick="deleteExercise('${ex.id}')" class="${delBtnDesktopClass}" title="Eliminar">
+                            ${delBtnDesktopContent}
                         </button>
                     </td>
                 `;
                 desktopTbody.appendChild(tr);
 
                 // Tarjeta Móvil
+                const delBtnMobileClass = isConfirming
+                    ? 'px-2.5 h-8 rounded-lg bg-red-600 border border-red-300 text-white flex items-center justify-center text-[10px] font-orbitron cursor-pointer'
+                    : 'w-8 h-8 rounded-lg bg-red-950 border border-red-500/50 text-red-300 flex items-center justify-center text-xs cursor-pointer';
+                const delBtnMobileContent = isConfirming
+                    ? 'Borrar'
+                    : '<i class="fa-solid fa-trash"></i>';
+
                 const card = document.createElement('div');
                 card.className = 'p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30 shadow-md';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2 mb-3">
                         <h3 class="font-bold text-white text-lg leading-tight">${escapeHTML(ex.name)}</h3>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="openEditModal('${ex.id}')" class="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-400/50 text-cyan-300 flex items-center justify-center text-xs cursor-pointer" title="Editar">
+                            <button type="button" onclick="openEditModal('${ex.id}')" class="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-400/50 text-cyan-300 flex items-center justify-center text-xs cursor-pointer" title="Editar">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
-                            <button onclick="deleteExercise('${ex.id}')" class="w-8 h-8 rounded-lg bg-red-950 border border-red-500/50 text-red-300 flex items-center justify-center text-xs cursor-pointer" title="Eliminar">
-                                <i class="fa-solid fa-trash"></i>
+                            <button type="button" onclick="deleteExercise('${ex.id}')" class="${delBtnMobileClass}" title="Eliminar">
+                                ${delBtnMobileContent}
                             </button>
                         </div>
                     </div>
@@ -720,7 +769,11 @@
 
         // Guardar en localStorage y sincronizar con Google Sheets
         async function saveAndSync() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises));
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises));
+            } catch (e) {
+                console.error(e);
+            }
             initDayControls();
             renderExercises();
 
@@ -755,7 +808,6 @@
                     renderExercises();
                     setSyncStatus('ok', 'CONECTADO A GOOGLE SHEETS');
                 } else {
-                    // Si la hoja está vacía, sube automáticamente la plantilla inicial de 12 días
                     await saveAndSync();
                 }
             } catch (err) {
@@ -816,6 +868,7 @@
                 if (idx !== -1) {
                     exercises[idx] = { id: editId, day: dayVal, name: nameVal, sets: setsVal, reps: repsVal, weight: weightVal };
                 }
+                showBanner('Ejercicio actualizado y sincronizado.', 'success');
             } else {
                 exercises.push({
                     id: 'ex-' + Date.now(),
@@ -825,6 +878,7 @@
                     reps: repsVal,
                     weight: weightVal
                 });
+                showBanner(`Ejercicio agregado al DÍA ${dayVal}.`, 'success');
             }
 
             activeDay = dayVal;
@@ -832,9 +886,24 @@
             await saveAndSync();
         });
 
+        // Eliminación en 2 pasos (sin alert/confirm nativos)
         window.deleteExercise = async function(id) {
-            if (!confirm('¿Eliminar este ejercicio del día?')) return;
+            if (pendingDeleteId !== id) {
+                pendingDeleteId = id;
+                renderExercises();
+                showBanner('Toca de nuevo para confirmar eliminación.', 'info');
+                if (deleteConfirmTimer) clearTimeout(deleteConfirmTimer);
+                deleteConfirmTimer = setTimeout(() => {
+                    pendingDeleteId = null;
+                    renderExercises();
+                }, 3500);
+                return;
+            }
+
+            pendingDeleteId = null;
+            if (deleteConfirmTimer) clearTimeout(deleteConfirmTimer);
             exercises = exercises.filter(ex => ex.id !== id);
+            showBanner('Ejercicio eliminado.', 'info');
             await saveAndSync();
         };
 
@@ -856,24 +925,21 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            showBanner('Archivo CSV descargado.', 'success');
         });
-
-        // Inicializar vista y leer desde Google Sheets
-        initDayControls();
-        renderExercises();
-        fetchFromGoogleSheets();
 
         // ANIMACIÓN DE FONDO MIAMI 90s / OUTRUN
         const canvas = document.getElementById('miami-canvas');
         const ctx = canvas.getContext('2d');
-        let width, height, gridOffset = 0;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let gridOffset = 0;
 
         function resizeCanvas() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
         }
         window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
 
         function drawMiamiScene() {
             ctx.clearRect(0, 0, width, height);
@@ -950,7 +1016,13 @@
             requestAnimationFrame(drawMiamiScene);
         }
 
-        drawMiamiScene();
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            initDayControls();
+            renderExercises();
+            drawMiamiScene();
+            fetchFromGoogleSheets();
+        });
     </script>
 </body>
 </html>
