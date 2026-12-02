@@ -341,11 +341,71 @@
                     <i class="fa-solid fa-rotate mr-1"></i>Actualizar
                 </button>
 
+                <button id="btn-toggle-calendar" type="button" class="px-3 py-1.5 rounded-full text-xs font-orbitron font-bold bg-pink-950/90 hover:bg-pink-900 border border-pink-500/60 text-pink-200 transition cursor-pointer">
+                    <i class="fa-solid fa-calendar-check mr-1 text-yellow-300"></i>Calendario Dic-Mar
+                </button>
+
                 <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-full text-xs font-orbitron font-bold bg-slate-900/90 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 transition cursor-pointer">
                     <i class="fa-solid fa-file-csv mr-1"></i>CSV
                 </button>
             </div>
         </header>
+
+        <!-- =========================================================
+             BANNER HOY / PRÓXIMA SESIÓN PROGRAMADA
+        ========================================================= -->
+        <section id="today-session-card" class="mb-5 neon-border-runner">
+            <div class="neon-card-inner p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div id="today-icon-box" class="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-500/60 flex items-center justify-center text-pink-400 text-xl shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="today-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-orbitron font-bold uppercase tracking-wider bg-emerald-500/20 border border-emerald-400/60 text-emerald-300">
+                                HOY TOCA ENTRENAR
+                            </span>
+                            <span id="today-date-label" class="text-xs sm:text-sm font-orbitron text-cyan-300 font-bold">
+                                --/--/----
+                            </span>
+                        </div>
+                        <p id="today-session-headline" class="font-orbitron font-black text-base sm:text-lg text-white mt-1">
+                            Cargando sesión del calendario...
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-center">
+                    <button id="btn-jump-today" type="button" class="px-4 py-2.5 rounded-xl font-orbitron font-bold text-xs tracking-wider text-white bg-gradient-to-r from-cyan-500 to-pink-600 hover:from-cyan-400 hover:to-pink-500 shadow-[0_0_16px_rgba(0,243,255,0.45)] transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-crosshairs"></i>
+                        <span id="btn-jump-today-text">IR A SESIÓN DE HOY</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             CALENDARIO INTERACTIVO DIC 2026 - MAR 2027 (COLAPSABLE)
+        ========================================================= -->
+        <section id="calendar-drawer" class="hidden mb-5 neon-border-runner">
+            <div class="neon-card-inner p-4 sm:p-6">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-cyan-500/25">
+                    <div>
+                        <h2 class="font-orbitron font-bold text-sm sm:text-lg text-neon-cyan">
+                            <i class="fa-solid fa-calendar-days mr-2 text-pink-500"></i>CALENDARIO OFICIAL (DIC 2026 – MAR 2027)
+                        </h2>
+                        <p class="text-xs text-slate-300 mt-0.5">Toca cualquier fecha (Lun / Mié / Vie) para abrir su rutina correspondiente</p>
+                    </div>
+                    <button id="btn-close-calendar" type="button" class="p-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 hover:text-white cursor-pointer" title="Cerrar calendario">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="calendar-months-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Meses y fechas generados por JS -->
+                </div>
+            </div>
+        </section>
 
         <!-- Notificación / Banner no intrusivo -->
         <div id="ui-banner" role="status" aria-live="polite" class="hidden mb-4 p-3 rounded-xl border text-center font-orbitron text-xs tracking-wide">
@@ -391,6 +451,10 @@
                         <p id="current-day-summary" class="text-xs sm:text-sm text-cyan-300 mt-1 font-semibold">
                             0 ejercicios cargados en este día
                         </p>
+                        <!-- Fechas asignadas a este Día de entrenamiento -->
+                        <div id="current-day-dates" class="mt-2 flex flex-wrap items-center gap-1.5">
+                            <!-- Badges de fechas generados por JS -->
+                        </div>
                     </div>
 
                     <button id="btn-open-add" type="button" class="w-full sm:w-auto px-4 py-3 rounded-xl font-orbitron font-bold text-xs sm:text-sm tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_18px_rgba(255,0,127,0.5)] transition flex items-center justify-center gap-2 cursor-pointer">
@@ -509,6 +573,102 @@
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzBRNI0_vZJTxP3Rl70B4od-DtR31izPvTC3xDdNPfFo4kOmCT2V7IobwNYXrlxF5woDg/exec';
         const STORAGE_KEY = 'ejj_training_program_12d_v1';
 
+        // RELACIÓN EXACTA DE FECHAS (DIC 2026 - MAR 2027) -> DÍA DE ENTRENAMIENTO (1 AL 12)
+        const TRAINING_SCHEDULE = [
+            // DICIEMBRE 2026
+            { iso: '2026-12-02', label: '2/12', weekday: 'Miércoles', shortDay: 'Mié', month: 'DICIEMBRE 2026', day: 8 },
+            { iso: '2026-12-04', label: '4/12', weekday: 'Viernes',   shortDay: 'Vie', month: 'DICIEMBRE 2026', day: 9 },
+            { iso: '2026-12-07', label: '7/12', weekday: 'Lunes',     shortDay: 'Lun', month: 'DICIEMBRE 2026', day: 10 },
+            { iso: '2026-12-09', label: '9/12', weekday: 'Miércoles', shortDay: 'Mié', month: 'DICIEMBRE 2026', day: 11 },
+            { iso: '2026-12-11', label: '11/12', weekday: 'Viernes',  shortDay: 'Vie', month: 'DICIEMBRE 2026', day: 12 },
+            { iso: '2026-12-14', label: '14/12', weekday: 'Lunes',    shortDay: 'Lun', month: 'DICIEMBRE 2026', day: 1 },
+            { iso: '2026-12-16', label: '16/12', weekday: 'Miércoles',shortDay: 'Mié', month: 'DICIEMBRE 2026', day: 2 },
+            { iso: '2026-12-18', label: '18/12', weekday: 'Viernes',  shortDay: 'Vie', month: 'DICIEMBRE 2026', day: 3 },
+            { iso: '2026-12-21', label: '21/12', weekday: 'Lunes',    shortDay: 'Lun', month: 'DICIEMBRE 2026', day: 4 },
+            { iso: '2026-12-23', label: '23/12', weekday: 'Miércoles',shortDay: 'Mié', month: 'DICIEMBRE 2026', day: 5 },
+            { iso: '2026-12-25', label: '25/12', weekday: 'Viernes',  shortDay: 'Vie', month: 'DICIEMBRE 2026', day: 6 },
+            { iso: '2026-12-28', label: '28/12', weekday: 'Lunes',    shortDay: 'Lun', month: 'DICIEMBRE 2026', day: 7 },
+            { iso: '2026-12-30', label: '30/12', weekday: 'Miércoles',shortDay: 'Mié', month: 'DICIEMBRE 2026', day: 8 },
+
+            // ENERO 2027
+            { iso: '2027-01-01', label: '1/1',  weekday: 'Viernes',   shortDay: 'Vie', month: 'ENERO 2027', day: 9 },
+            { iso: '2027-01-04', label: '4/1',  weekday: 'Lunes',     shortDay: 'Lun', month: 'ENERO 2027', day: 10 },
+            { iso: '2027-01-06', label: '6/1',  weekday: 'Miércoles', shortDay: 'Mié', month: 'ENERO 2027', day: 11 },
+            { iso: '2027-01-08', label: '8/1',  weekday: 'Viernes',   shortDay: 'Vie', month: 'ENERO 2027', day: 12 },
+            { iso: '2027-01-11', label: '11/1', weekday: 'Lunes',     shortDay: 'Lun', month: 'ENERO 2027', day: 1 },
+            { iso: '2027-01-13', label: '13/1', weekday: 'Miércoles', shortDay: 'Mié', month: 'ENERO 2027', day: 2 },
+            { iso: '2027-01-15', label: '15/1', weekday: 'Viernes',   shortDay: 'Vie', month: 'ENERO 2027', day: 3 },
+            { iso: '2027-01-18', label: '18/1', weekday: 'Lunes',     shortDay: 'Lun', month: 'ENERO 2027', day: 4 },
+            { iso: '2027-01-20', label: '20/1', weekday: 'Miércoles', shortDay: 'Mié', month: 'ENERO 2027', day: 5 },
+            { iso: '2027-01-22', label: '22/1', weekday: 'Viernes',   shortDay: 'Vie', month: 'ENERO 2027', day: 6 },
+            { iso: '2027-01-25', label: '25/1', weekday: 'Lunes',     shortDay: 'Lun', month: 'ENERO 2027', day: 7 },
+            { iso: '2027-01-27', label: '27/1', weekday: 'Miércoles', shortDay: 'Mié', month: 'ENERO 2027', day: 8 },
+            { iso: '2027-01-29', label: '29/1', weekday: 'Viernes',   shortDay: 'Vie', month: 'ENERO 2027', day: 9 },
+
+            // FEBRERO 2027
+            { iso: '2027-02-01', label: '1/2',  weekday: 'Lunes',     shortDay: 'Lun', month: 'FEBRERO 2027', day: 10 },
+            { iso: '2027-02-03', label: '3/2',  weekday: 'Miércoles', shortDay: 'Mié', month: 'FEBRERO 2027', day: 11 },
+            { iso: '2027-02-05', label: '5/2',  weekday: 'Viernes',   shortDay: 'Vie', month: 'FEBRERO 2027', day: 12 },
+            { iso: '2027-02-08', label: '8/2',  weekday: 'Lunes',     shortDay: 'Lun', month: 'FEBRERO 2027', day: 1 },
+            { iso: '2027-02-10', label: '10/2', weekday: 'Miércoles', shortDay: 'Mié', month: 'FEBRERO 2027', day: 2 },
+            { iso: '2027-02-12', label: '12/2', weekday: 'Viernes',   shortDay: 'Vie', month: 'FEBRERO 2027', day: 3 },
+            { iso: '2027-02-15', label: '15/2', weekday: 'Lunes',     shortDay: 'Lun', month: 'FEBRERO 2027', day: 4 },
+            { iso: '2027-02-17', label: '17/2', weekday: 'Miércoles', shortDay: 'Mié', month: 'FEBRERO 2027', day: 5 },
+            { iso: '2027-02-19', label: '19/2', weekday: 'Viernes',   shortDay: 'Vie', month: 'FEBRERO 2027', day: 6 },
+            { iso: '2027-02-22', label: '22/2', weekday: 'Lunes',     shortDay: 'Lun', month: 'FEBRERO 2027', day: 7 },
+            { iso: '2027-02-24', label: '24/2', weekday: 'Miércoles', shortDay: 'Mié', month: 'FEBRERO 2027', day: 8 },
+            { iso: '2027-02-26', label: '26/2', weekday: 'Viernes',   shortDay: 'Vie', month: 'FEBRERO 2027', day: 9 },
+
+            // MARZO 2027
+            { iso: '2027-03-01', label: '1/3',  weekday: 'Lunes',     shortDay: 'Lun', month: 'MARZO 2027', day: 10 },
+            { iso: '2027-03-03', label: '3/3',  weekday: 'Miércoles', shortDay: 'Mié', month: 'MARZO 2027', day: 11 },
+            { iso: '2027-03-05', label: '5/3',  weekday: 'Viernes',   shortDay: 'Vie', month: 'MARZO 2027', day: 12 },
+            { iso: '2027-03-08', label: '8/3',  weekday: 'Lunes',     shortDay: 'Lun', month: 'MARZO 2027', day: 1 },
+            { iso: '2027-03-10', label: '10/3', weekday: 'Miércoles', shortDay: 'Mié', month: 'MARZO 2027', day: 2 },
+            { iso: '2027-03-12', label: '12/3', weekday: 'Viernes',   shortDay: 'Vie', month: 'MARZO 2027', day: 3 },
+            { iso: '2027-03-15', label: '15/3', weekday: 'Lunes',     shortDay: 'Lun', month: 'MARZO 2027', day: 4 },
+            { iso: '2027-03-17', label: '17/3', weekday: 'Miércoles', shortDay: 'Mié', month: 'MARZO 2027', day: 5 },
+            { iso: '2027-03-19', label: '19/3', weekday: 'Viernes',   shortDay: 'Vie', month: 'MARZO 2027', day: 6 },
+            { iso: '2027-03-22', label: '22/3', weekday: 'Lunes',     shortDay: 'Lun', month: 'MARZO 2027', day: 7 },
+            { iso: '2027-03-24', label: '24/3', weekday: 'Miércoles', shortDay: 'Mié', month: 'MARZO 2027', day: 8 },
+            { iso: '2027-03-26', label: '26/3', weekday: 'Viernes',   shortDay: 'Vie', month: 'MARZO 2027', day: 9 },
+            { iso: '2027-03-29', label: '29/3', weekday: 'Lunes',     shortDay: 'Lun', month: 'MARZO 2027', day: 10 },
+            { iso: '2027-03-31', label: '31/3', weekday: 'Miércoles', shortDay: 'Mié', month: 'MARZO 2027', day: 11 }
+        ];
+
+        // Obtener fecha local YYYY-MM-DD sin desfase de zona horaria
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatHumanToday() {
+            const now = new Date();
+            const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            return `${days[now.getDay()]} ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+        }
+
+        // Determinar la sesión de hoy o la próxima sesión programada
+        function resolveScheduleTarget() {
+            const todayISO = getTodayISO();
+            const exactMatch = TRAINING_SCHEDULE.find(item => item.iso === todayISO);
+            if (exactMatch) {
+                return { isToday: true, target: exactMatch, todayISO };
+            }
+            const nextMatch = TRAINING_SCHEDULE.find(item => item.iso > todayISO);
+            if (nextMatch) {
+                return { isToday: false, target: nextMatch, todayISO };
+            }
+            return { isToday: false, target: TRAINING_SCHEDULE[0], todayISO };
+        }
+
+        const initialScheduleInfo = resolveScheduleTarget();
+        let targetSessionDay = initialScheduleInfo.target.day;
+        let selectedScheduleISO = initialScheduleInfo.target.iso;
+
         // Plantilla inicial de los 12 días (se usa si la planilla aún está vacía)
         const DEFAULT_PROGRAM = [
             { id: 'd1-1', day: 1, name: 'Sentadilla Zercher', sets: '4', reps: '6-8', weight: '60 kg' },
@@ -562,15 +722,17 @@
             { id: 'd12-3', day: 12, name: 'Movilidad Cadera & Columna Torácica', sets: '1', reps: '15 min', weight: 'Libre' }
         ];
 
-        let exercises = [];
-        try {
-            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            exercises = Array.isArray(stored) && stored.length > 0 ? stored : [...DEFAULT_PROGRAM];
-        } catch (err) {
-            exercises = [...DEFAULT_PROGRAM];
-        }
+        let exercises = (() => {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+                return Array.isArray(saved) && saved.length > 0 ? saved : [...DEFAULT_PROGRAM];
+            } catch (err) {
+                console.error(err);
+                return [...DEFAULT_PROGRAM];
+            }
+        })();
 
-        let activeDay = 1;
+        let activeDay = targetSessionDay;
         let pendingDeleteId = null;
         let deleteConfirmTimer = null;
         let bannerTimer = null;
@@ -582,6 +744,97 @@
         const desktopTbody = document.getElementById('desktop-tbody');
         const mobileCardsList = document.getElementById('mobile-cards-list');
         const emptyDayState = document.getElementById('empty-day-state');
+
+        // Configurar Banner Hoy / Próxima Sesión y Calendario Dic 2026 - Mar 2027
+        function setupScheduleUI() {
+            const { isToday, target } = initialScheduleInfo;
+            const statusPill = document.getElementById('today-status-pill');
+            const dateLabel = document.getElementById('today-date-label');
+            const headline = document.getElementById('today-session-headline');
+            const iconBox = document.getElementById('today-icon-box');
+            const jumpBtnText = document.getElementById('btn-jump-today-text');
+
+            dateLabel.textContent = formatHumanToday();
+
+            if (isToday) {
+                statusPill.textContent = 'HOY TOCA ENTRENAR';
+                statusPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-orbitron font-bold uppercase tracking-wider bg-emerald-500/20 border border-emerald-400/60 text-emerald-300';
+                iconBox.className = 'w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/60 flex items-center justify-center text-emerald-300 text-xl shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-fire-flame-curved"></i>';
+                headline.innerHTML = `HOY (${target.label} ${target.weekday}): <span class="text-neon-gold">DÍA ${target.day} DE ENTRENAMIENTO</span>`;
+                jumpBtnText.textContent = `VER DÍA ${target.day} (HOY)`;
+            } else {
+                statusPill.textContent = 'DÍA DE DESCANSO • PRÓXIMA SESIÓN';
+                statusPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-orbitron font-bold uppercase tracking-wider bg-cyan-500/20 border border-cyan-400/60 text-cyan-300';
+                iconBox.className = 'w-12 h-12 rounded-xl bg-cyan-500/20 border border-cyan-400/60 flex items-center justify-center text-cyan-300 text-xl shrink-0';
+                iconBox.innerHTML = '<i class="fa-solid fa-forward"></i>';
+                headline.innerHTML = `PRÓXIMO: <span class="text-neon-pink">${target.weekday} ${target.label}</span> → <span class="text-neon-gold">DÍA ${target.day}</span>`;
+                jumpBtnText.textContent = `IR AL DÍA ${target.day}`;
+            }
+
+            renderCalendarMonths();
+        }
+
+        function renderCalendarMonths() {
+            const container = document.getElementById('calendar-months-grid');
+            if (!container) return;
+
+            const monthsOrder = ['DICIEMBRE 2026', 'ENERO 2027', 'FEBRERO 2027', 'MARZO 2027'];
+            const todayISO = getTodayISO();
+            container.innerHTML = '';
+
+            monthsOrder.forEach(monthName => {
+                const entries = TRAINING_SCHEDULE.filter(s => s.month === monthName);
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-xl bg-slate-950/85 border border-cyan-500/30 flex flex-col';
+
+                const itemsHTML = entries.map(entry => {
+                    const isToday = entry.iso === todayISO;
+                    const isSelected = entry.iso === selectedScheduleISO;
+                    let rowClasses = 'w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-rajdhani font-bold transition cursor-pointer border ';
+                    if (isToday) {
+                        rowClasses += 'bg-emerald-500/20 border-emerald-400 text-white shadow-[0_0_10px_rgba(0,255,157,0.3)]';
+                    } else if (isSelected) {
+                        rowClasses += 'bg-pink-500/25 border-pink-400 text-white';
+                    } else {
+                        rowClasses += 'bg-purple-950/40 border-transparent hover:border-cyan-400/50 text-slate-200';
+                    }
+
+                    return `
+                        <button type="button" data-iso="${entry.iso}" data-day="${entry.day}" class="calendar-date-btn ${rowClasses}">
+                            <span class="flex items-center gap-1.5">
+                                <span class="font-orbitron text-[11px] text-cyan-300">${entry.label}</span>
+                                <span class="text-slate-300">${entry.shortDay}</span>
+                                ${isToday ? '<span class="px-1.5 py-0.2 rounded bg-emerald-400 text-slate-950 text-[9px] font-orbitron font-black">HOY</span>' : ''}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-pink-500/20 border border-pink-500/40 font-orbitron text-[10px] text-pink-300">
+                                DÍA ${entry.day}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <h3 class="font-orbitron font-bold text-xs tracking-wider text-neon-gold pb-2 mb-2 border-b border-cyan-500/20">
+                        ${monthName}
+                    </h3>
+                    <div class="space-y-1.5">
+                        ${itemsHTML}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            container.querySelectorAll('.calendar-date-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedScheduleISO = btn.dataset.iso;
+                    const d = Number(btn.dataset.day);
+                    selectDay(d);
+                    renderCalendarMonths();
+                    showBanner(`Fecha ${btn.querySelector('.font-orbitron').textContent} seleccionada → DÍA ${d}`, 'info');
+                });
+            });
+        }
 
         function showBanner(msg, type = 'info') {
             const banner = document.getElementById('ui-banner');
@@ -611,10 +864,20 @@
             }[tag]));
         }
 
+        // Evita que celdas mal interpretadas como fecha en Google Sheets (ej. "Mon Aug 10 2026") se muestren como fecha
+        function sanitizeField(val) {
+            const raw = String(val ?? '').trim();
+            if (!raw) return '';
+            const looksLikeDateText = /\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b.*\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b.*\b\d{4}\b/i.test(raw)
+                || /\bGMT\b/i.test(raw);
+            return looksLikeDateText ? '' : raw;
+        }
+
         function setSyncStatus(state, text) {
             const dot = document.getElementById('sync-dot');
             const label = document.getElementById('sync-text');
             const badge = document.getElementById('sync-badge');
+            if (!dot || !label || !badge) return;
             label.textContent = text;
 
             dot.className = 'w-2 h-2 rounded-full';
@@ -659,13 +922,14 @@
             }
         }
 
-        mobileDaySelect.addEventListener('change', (e) => {
-            selectDay(Number(e.target.value));
-        });
+        if (mobileDaySelect) {
+            mobileDaySelect.addEventListener('change', (e) => {
+                selectDay(Number(e.target.value));
+            });
+        }
 
         function selectDay(dayNum) {
             activeDay = dayNum;
-            pendingDeleteId = null;
             initDayControls();
             renderExercises();
 
@@ -675,15 +939,40 @@
             }
         }
 
+        // Renderizar fechas asignadas al Día seleccionado
+        function renderDayScheduleBadges() {
+            const datesContainer = document.getElementById('current-day-dates');
+            if (!datesContainer) return;
+
+            const matchingDates = TRAINING_SCHEDULE.filter(item => Number(item.day) === Number(activeDay));
+            if (matchingDates.length === 0) {
+                datesContainer.innerHTML = '';
+                return;
+            }
+
+            datesContainer.innerHTML = matchingDates.map(item => {
+                const isSelectedDate = item.iso === selectedScheduleISO;
+                const activeClass = isSelectedDate
+                    ? 'bg-cyan-500/25 border-cyan-400 text-white'
+                    : 'bg-purple-950/60 border-purple-500/40 text-cyan-200';
+                return `
+                    <span class="px-2 py-0.5 rounded-md border text-[11px] font-orbitron font-bold ${activeClass}">
+                        ${escapeHTML(item.label)} (${escapeHTML(item.shortDay)})
+                    </span>
+                `;
+            }).join('');
+        }
+
         // Renderizar ejercicios del día seleccionado
         function renderExercises() {
-            const dayExercises = exercises.filter(ex => Number(ex.day) === activeDay);
+            const dayExercises = exercises.filter(ex => Number(ex.day) === Number(activeDay));
 
             document.getElementById('current-day-badge').textContent = `DÍA ${activeDay}`;
             document.getElementById('current-day-summary').textContent =
                 dayExercises.length === 1
                     ? '1 ejercicio programado'
                     : `${dayExercises.length} ejercicios programados`;
+            renderDayScheduleBadges();
 
             desktopTbody.innerHTML = '';
             mobileCardsList.innerHTML = '';
@@ -697,7 +986,7 @@
             dayExercises.forEach(ex => {
                 const isConfirming = pendingDeleteId === ex.id;
                 const delBtnDesktopClass = isConfirming
-                    ? 'px-2.5 py-1.5 rounded-lg bg-red-600 border border-red-300 text-white text-xs font-orbitron transition cursor-pointer'
+                    ? 'px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 border border-red-300 text-white text-xs font-orbitron transition cursor-pointer'
                     : 'px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-500/40 text-red-300 text-xs font-orbitron transition cursor-pointer';
                 const delBtnDesktopContent = isConfirming
                     ? 'Confirmar'
@@ -707,12 +996,12 @@
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-purple-900/25 transition';
                 tr.innerHTML = `
-                    <td class="py-3.5 px-4 font-bold text-white text-lg">${escapeHTML(ex.name)}</td>
-                    <td class="py-3.5 px-4 text-center font-orbitron text-sm text-cyan-300">${escapeHTML(ex.sets)}</td>
-                    <td class="py-3.5 px-4 text-center font-orbitron text-sm text-pink-300">${escapeHTML(ex.reps)}</td>
+                    <td class="py-3.5 px-4 font-bold text-white text-lg">${escapeHTML(sanitizeField(ex.name))}</td>
+                    <td class="py-3.5 px-4 text-center font-orbitron text-sm text-cyan-300">${escapeHTML(sanitizeField(ex.sets))}</td>
+                    <td class="py-3.5 px-4 text-center font-orbitron text-sm text-pink-300">${escapeHTML(sanitizeField(ex.reps))}</td>
                     <td class="py-3.5 px-4 text-center">
                         <span class="px-3 py-1 rounded-full text-xs font-orbitron font-bold bg-yellow-400/15 border border-yellow-400/50 text-neon-gold">
-                            ${escapeHTML(ex.weight)}
+                            ${escapeHTML(sanitizeField(ex.weight))}
                         </span>
                     </td>
                     <td class="py-3.5 px-4 text-right space-x-2">
@@ -738,7 +1027,7 @@
                 card.className = 'p-4 rounded-xl bg-slate-950/80 border border-cyan-500/30 shadow-md';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2 mb-3">
-                        <h3 class="font-bold text-white text-lg leading-tight">${escapeHTML(ex.name)}</h3>
+                        <h3 class="font-bold text-white text-lg leading-tight">${escapeHTML(sanitizeField(ex.name))}</h3>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" onclick="openEditModal('${ex.id}')" class="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-400/50 text-cyan-300 flex items-center justify-center text-xs cursor-pointer" title="Editar">
                                 <i class="fa-solid fa-pen"></i>
@@ -751,15 +1040,15 @@
                     <div class="grid grid-cols-3 gap-2 text-center">
                         <div class="p-2 rounded-lg bg-purple-950/50 border border-cyan-500/20">
                             <span class="block text-[10px] font-orbitron text-slate-400">SERIES</span>
-                            <span class="font-orbitron font-bold text-sm text-cyan-300">${escapeHTML(ex.sets)}</span>
+                            <span class="font-orbitron font-bold text-sm text-cyan-300">${escapeHTML(sanitizeField(ex.sets))}</span>
                         </div>
                         <div class="p-2 rounded-lg bg-purple-950/50 border border-pink-500/20">
                             <span class="block text-[10px] font-orbitron text-slate-400">REPS</span>
-                            <span class="font-orbitron font-bold text-sm text-pink-300">${escapeHTML(ex.reps)}</span>
+                            <span class="font-orbitron font-bold text-sm text-pink-300">${escapeHTML(sanitizeField(ex.reps))}</span>
                         </div>
                         <div class="p-2 rounded-lg bg-yellow-500/10 border border-yellow-400/30">
                             <span class="block text-[10px] font-orbitron text-yellow-200/80">PESO</span>
-                            <span class="font-orbitron font-bold text-sm text-neon-gold">${escapeHTML(ex.weight)}</span>
+                            <span class="font-orbitron font-bold text-sm text-neon-gold">${escapeHTML(sanitizeField(ex.weight))}</span>
                         </div>
                     </div>
                 `;
@@ -769,6 +1058,16 @@
 
         // Guardar en localStorage y sincronizar con Google Sheets
         async function saveAndSync() {
+            const cleanExercises = exercises.map(ex => ({
+                id: ex.id,
+                day: Number(ex.day) || 1,
+                name: sanitizeField(ex.name),
+                sets: sanitizeField(ex.sets),
+                reps: sanitizeField(ex.reps),
+                weight: sanitizeField(ex.weight)
+            }));
+            exercises = cleanExercises;
+
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises));
             } catch (e) {
@@ -792,27 +1091,6 @@
             } catch (err) {
                 console.error(err);
                 setSyncStatus('local', 'GUARDADO LOCAL (SIN CONEXIÓN)');
-            }
-        }
-
-        // Cargar datos desde Google Sheets
-        async function fetchFromGoogleSheets() {
-            setSyncStatus('syncing', 'SINCRONIZANDO CON GOOGLE SHEETS...');
-            try {
-                const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
-                const data = await res.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    exercises = data;
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(exercises));
-                    initDayControls();
-                    renderExercises();
-                    setSyncStatus('ok', 'CONECTADO A GOOGLE SHEETS');
-                } else {
-                    await saveAndSync();
-                }
-            } catch (err) {
-                console.error(err);
-                setSyncStatus('local', 'MODO LOCAL (REVISA CONEXIÓN)');
             }
         }
 
@@ -909,6 +1187,22 @@
 
         // Botón sincronizar manual
         document.getElementById('btn-sync-now').addEventListener('click', fetchFromGoogleSheets);
+
+        // Botón saltar a la sesión de hoy / próxima
+        document.getElementById('btn-jump-today').addEventListener('click', () => {
+            selectedScheduleISO = initialScheduleInfo.target.iso;
+            selectDay(targetSessionDay);
+            renderCalendarMonths();
+        });
+
+        // Abrir / cerrar calendario mensual Dic 2026 - Mar 2027
+        const calendarDrawer = document.getElementById('calendar-drawer');
+        document.getElementById('btn-toggle-calendar').addEventListener('click', () => {
+            calendarDrawer.classList.toggle('hidden');
+        });
+        document.getElementById('btn-close-calendar').addEventListener('click', () => {
+            calendarDrawer.classList.add('hidden');
+        });
 
         // Exportar CSV
         document.getElementById('btn-export-csv').addEventListener('click', () => {
@@ -1018,6 +1312,7 @@
 
         window.addEventListener('load', () => {
             resizeCanvas();
+            setupScheduleUI();
             initDayControls();
             renderExercises();
             drawMiamiScene();
