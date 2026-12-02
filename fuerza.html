@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EJJ TRAINING PROGRAM - Planificación 12 Días</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EJJ TRAINING PROGRAM | Planificación 12 Días</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Orbitron (Sci-Fi/Retro), Rajdhani (Tech), Yellowtail (Miami Script) -->
@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
-        // Configure custom typography and Miami Vice / Outrun neon theme tokens
         tailwind.config = {
             theme: {
                 extend: {
@@ -48,6 +47,7 @@
 
         * {
             box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -78,7 +78,7 @@
             inset: 0;
             z-index: -2;
             pointer-events: none;
-            background: radial-gradient(circle at 50% 42%, rgba(6, 2, 17, 0.14) 0%, rgba(6, 2, 17, 0.68) 100%);
+            background: radial-gradient(circle at 50% 38%, rgba(6, 2, 17, 0.14) 0%, rgba(6, 2, 17, 0.72) 100%);
         }
 
         /* =========================================================
@@ -150,7 +150,7 @@
                 #ff007f 100%
             );
             animation: spinNeonTube 5.5s linear infinite;
-            box-shadow: 0 0 26px rgba(255, 0, 127, 0.3), 0 0 38px rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 26px rgba(255, 0, 127, 0.28), 0 0 38px rgba(0, 243, 255, 0.18);
         }
 
         @keyframes spinNeonTube {
@@ -159,7 +159,7 @@
         }
 
         .neon-card-inner {
-            background: rgba(11, 5, 26, 0.9);
+            background: rgba(11, 5, 26, 0.90);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-radius: calc(1.25rem - 2px);
@@ -189,7 +189,7 @@
             border: 1.5px solid rgba(0, 243, 255, 0.38);
             color: #ffffff;
             border-radius: 0.75rem;
-            padding: 0.65rem 0.9rem;
+            padding: 0.72rem 0.95rem;
             width: 100%;
             font-family: 'Rajdhani', sans-serif;
             font-size: 1.05rem;
@@ -203,31 +203,54 @@
             box-shadow: 0 0 16px rgba(255, 0, 127, 0.55);
         }
 
-        /* Pestañas de 12 días */
-        .day-tab {
-            transition: all 0.2s ease;
-            border: 1.5px solid rgba(0, 243, 255, 0.28);
-            background: rgba(12, 6, 28, 0.85);
-            color: #cbd5e1;
-        }
-
-        .day-tab:hover {
-            border-color: #ff007f;
+        .vice-input option {
+            background-color: #110826;
             color: #ffffff;
-            box-shadow: 0 0 14px rgba(255, 0, 127, 0.35);
         }
 
-        .day-tab.active {
-            background: linear-gradient(135deg, rgba(255, 0, 127, 0.35), rgba(0, 243, 255, 0.32));
+        /* Navegación de 12 días horizontal táctil */
+        .days-scroller {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: #ff007f #070312;
+        }
+
+        .day-pill {
+            flex: 0 0 auto;
+            min-width: 78px;
+            padding: 0.6rem 0.85rem;
+            border-radius: 0.85rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-align: center;
+            background: rgba(15, 7, 36, 0.85);
+            border: 1.5px solid rgba(0, 243, 255, 0.3);
+            color: #94a3b8;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .day-pill:hover {
             border-color: #00f3ff;
             color: #ffffff;
-            box-shadow: 0 0 18px rgba(0, 243, 255, 0.65), inset 0 0 10px rgba(255, 0, 127, 0.45);
+        }
+
+        .day-pill.active {
+            background: linear-gradient(135deg, rgba(255, 0, 127, 0.35), rgba(0, 243, 255, 0.28));
+            border-color: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 16px rgba(255, 0, 127, 0.6), inset 0 0 10px rgba(0, 243, 255, 0.35);
+            transform: translateY(-1px);
         }
 
         /* Scrollbar personalizada */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
         }
         ::-webkit-scrollbar-track {
             background: #070312;
@@ -238,7 +261,7 @@
         }
     </style>
 </head>
-<body class="antialiased selection:bg-pink-500 selection:text-white">
+<body class="antialiased selection:bg-pink-500 selection:text-white pb-12">
 
     <!-- ESCENARIO RETRO MIAMI 90s -->
     <canvas id="miami-canvas" aria-hidden="true"></canvas>
@@ -250,922 +273,30 @@
     <div class="neon-side-tube-right hidden sm:block"></div>
 
     <!-- CONTENEDOR PRINCIPAL -->
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 relative z-10">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 relative z-10">
 
-        <!-- HEADER Y EMBLEMA SVG -->
+        <!-- HEADER Y LOGOTIPO CUSTOM SVG: EJJ TRAINING PROGRAM -->
         <header class="text-center mb-6 sm:mb-8">
-            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/75 border border-cyan-400/50 text-xs sm:text-sm font-orbitron tracking-widest text-cyan-300 mb-3 shadow-lg">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/80 border border-cyan-400/50 text-[11px] sm:text-xs font-orbitron tracking-widest text-cyan-300 mb-2 shadow-lg">
                 <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
-                <span>CICLO DE 12 DÍAS • FUERZA & ACONDICIONAMIENTO GRAPPLING</span>
+                <span>CICLO DE FUERZA & GRAPPLING • 12 DÍAS</span>
             </div>
 
-            <!-- Logotipo Custom SVG: EJJ TRAINING PROGRAM -->
+            <!-- Logotipo Oficial SVG -->
             <div class="flex justify-center my-1">
-                <svg class="w-full max-w-[600px] h-auto drop-shadow-[0_0_24px_rgba(255,0,127,0.55)]" viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="w-full max-w-[460px] h-auto drop-shadow-[0_0_24px_rgba(255,0,127,0.55)]" viewBox="0 0 640 250" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
-                        <linearGradient id="ejjChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                             <stop offset="0%" stop-color="#ffffff"/>
                             <stop offset="45%" stop-color="#a5f3fc"/>
-                            <stop offset="53%" stop-color="#1e1b4b"/>
-                            <stop offset="76%" stop-color="#f472b6"/>
+                            <stop offset="52%" stop-color="#1e1b4b"/>
+                            <stop offset="75%" stop-color="#f472b6"/>
                             <stop offset="100%" stop-color="#fde047"/>
                         </linearGradient>
-                        <linearGradient id="frameNeon" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <linearGradient id="triNeon" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#00f3ff"/>
                             <stop offset="50%" stop-color="#b537f2"/>
                             <stop offset="100%" stop-color="#ff007f"/>
                         </linearGradient>
-                        <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                        <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
                             <feGaussianBlur stdDeviation="4" result="blur"/>
-                            <feMerge>
-                                <feMergeNode in="blur"/>
-                                <feMergeNode in="SourceGraphic"/>
-                            </feMerge>
-                        </filter>
-                    </defs>
-
-                    <rect x="28" y="18" width="704" height="184" rx="26" fill="rgba(12, 5, 28, 0.78)" stroke="url(#frameNeon)" stroke-width="3.5" filter="url(#glowFilter)"/>
-                    <rect x="40" y="30" width="680" height="160" rx="18" fill="none" stroke="#00f3ff" stroke-width="1" stroke-dasharray="8 6" opacity="0.65"/>
-
-                    <text x="380" y="102" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="900" font-size="64" letter-spacing="5" fill="url(#ejjChrome)" stroke="#ff007f" stroke-width="2" filter="url(#glowFilter)">
-                        EJJ TRAINING
-                    </text>
-
-                    <text x="380" y="156" text-anchor="middle" font-family="'Yellowtail', cursive" font-size="48" fill="#ff4da6" stroke="#ffffff" stroke-width="0.8" filter="url(#glowFilter)">
-                        Program
-                    </text>
-
-                    <rect x="225" y="168" width="310" height="24" rx="12" fill="#070314" stroke="#ffe600" stroke-width="1.6"/>
-                    <text x="380" y="184" text-anchor="middle" font-family="'Orbitron', sans-serif" font-weight="700" font-size="11.5" letter-spacing="3" fill="#fff066">
-                        12 DÍAS • SERIES • REPS • PESO
-                    </text>
-                </svg>
-            </div>
-
-            <!-- Barra de conexión Google Sheets & Estado -->
-            <div class="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                <button id="btn-open-sheet-modal" type="button" class="px-4 py-2 rounded-full font-orbitron font-bold text-xs tracking-wider bg-cyan-950/85 hover:bg-cyan-900 border border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(0,243,255,0.4)] transition cursor-pointer flex items-center gap-2">
-                    <i class="fa-solid fa-table text-emerald-400"></i>
-                    <span>CONFIGURAR GOOGLE SHEETS</span>
-                </button>
-
-                <button id="btn-sync-sheet" type="button" class="px-4 py-2 rounded-full font-orbitron font-bold text-xs tracking-wider bg-pink-950/85 hover:bg-pink-900 border border-pink-400 text-pink-200 shadow-[0_0_15px_rgba(255,0,127,0.4)] transition cursor-pointer flex items-center gap-2">
-                    <i class="fa-solid fa-cloud-arrow-up text-yellow-300"></i>
-                    <span id="sync-btn-label">SINCRONIZAR AHORA</span>
-                </button>
-
-                <span id="connection-pill" class="px-3.5 py-2 rounded-full font-orbitron font-bold text-[11px] bg-purple-950/80 border border-purple-400/40 text-purple-200 flex items-center gap-1.5">
-                    <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="connection-text">MODO LOCAL + DEMO</span>
-                </span>
-            </div>
-        </header>
-
-        <!-- Notificación / Aviso UI -->
-        <div id="ui-banner" role="status" aria-live="polite" class="hidden mb-5 p-3.5 rounded-xl border text-center font-orbitron text-xs sm:text-sm tracking-wide">
-            <span id="ui-banner-text"></span>
-        </div>
-
-        <!-- =========================================================
-             SELECTOR DE 12 DÍAS (RESPONSIVE MÓVIL & ESCRITORIO)
-        ========================================================= -->
-        <section class="neon-border-runner mb-6">
-            <div class="neon-card-inner p-4 sm:p-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                    <div>
-                        <h2 class="font-orbitron font-bold text-sm sm:text-base text-neon-cyan tracking-wider">
-                            <i class="fa-solid fa-calendar-days mr-2 text-pink-500"></i>SELECCIONA EL DÍA DE ENTRENO (1 AL 12)
-                        </h2>
-                        <p id="active-day-focus" class="text-xs sm:text-sm text-slate-300 mt-0.5">
-                            Enfoque del día: <span class="text-neon-gold font-bold">Cargando...</span>
-                        </p>
-                    </div>
-                    <div class="text-xs font-orbitron text-cyan-200">
-                        EJERCICIOS DEL DÍA: <span id="day-exercise-count" class="text-pink-400 font-bold text-sm">0</span>
-                    </div>
-                </div>
-
-                <!-- Grid de 12 botones de días -->
-                <div id="days-selector" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-12 gap-2">
-                    <!-- Generado dinámicamente con JS (DÍA 1 a DÍA 12) -->
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             PANEL PRINCIPAL: AGREGAR EJERCICIO + TABLA DEL DÍA
-        ========================================================= -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-            <!-- COLUMNA IZQUIERDA: AGREGAR NUEVO EJERCICIO AL DÍA -->
-            <div class="lg:col-span-4 neon-border-runner">
-                <div class="neon-card-inner p-5 sm:p-6">
-                    <div class="pb-3 mb-4 border-b border-cyan-500/25">
-                        <h3 class="font-orbitron font-bold text-base sm:text-lg text-neon-pink tracking-wide">
-                            <i class="fa-solid fa-plus-circle mr-2 text-cyan-400"></i>AGREGAR EJERCICIO
-                        </h3>
-                        <p class="text-xs text-slate-300 mt-0.5">
-                            Añade movimientos a <span id="form-day-label" class="text-cyan-300 font-bold">DÍA 1</span>
-                        </p>
-                    </div>
-
-                    <form id="add-exercise-form" class="space-y-3.5">
-                        <div>
-                            <label for="ex-name" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Ejercicio <span class="text-pink-500">*</span>
-                            </label>
-                            <input type="text" id="ex-name" required placeholder="Ej: Peso Muerto Rumano" class="vice-input">
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label for="ex-sets" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Series <span class="text-pink-500">*</span>
-                                </label>
-                                <input type="text" id="ex-sets" required placeholder="Ej: 4" class="vice-input">
-                            </div>
-                            <div>
-                                <label for="ex-reps" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                    Repeticiones <span class="text-pink-500">*</span>
-                                </label>
-                                <input type="text" id="ex-reps" required placeholder="Ej: 8-10" class="vice-input">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="ex-weight" class="block text-xs font-orbitron uppercase tracking-wider text-cyan-200 mb-1">
-                                Peso <span class="text-pink-500">*</span>
-                            </label>
-                            <input type="text" id="ex-weight" required placeholder="Ej: 90 kg o BW" class="vice-input">
-                        </div>
-
-                        <button type="submit" class="w-full py-3 px-5 rounded-xl font-orbitron font-bold text-xs sm:text-sm tracking-wider text-white bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-500 hover:from-pink-500 hover:to-cyan-400 shadow-[0_0_18px_rgba(255,0,127,0.45)] transition-all transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-dumbbell text-yellow-300"></i>
-                            <span>AÑADIR AL DÍA</span>
-                        </button>
-                    </form>
-
-                    <!-- Acciones extra de respaldo -->
-                    <div class="mt-5 pt-4 border-t border-cyan-500/20 flex flex-wrap gap-2">
-                        <button id="btn-export-csv" type="button" class="flex-1 py-2 px-3 rounded-lg text-xs font-orbitron font-bold bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/45 text-cyan-300 transition cursor-pointer">
-                            <i class="fa-solid fa-file-csv mr-1"></i>CSV
-                        </button>
-                        <button id="btn-reset-demo" type="button" class="flex-1 py-2 px-3 rounded-lg text-xs font-orbitron font-bold bg-purple-950/80 hover:bg-purple-900 border border-purple-400/45 text-purple-200 transition cursor-pointer">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>DEMO 12D
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- COLUMNA DERECHA: PLANILLA DEL DÍA SELECCIONADO -->
-            <div class="lg:col-span-8 neon-border-runner">
-                <div class="neon-card-inner p-5 sm:p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-pink-500/25">
-                        <div>
-                            <h3 id="table-day-title" class="font-orbitron font-black text-xl sm:text-2xl text-neon-pink tracking-wide">
-                                DÍA 1
-                            </h3>
-                            <p class="text-xs text-slate-300 mt-0.5">
-                                Toca <span class="text-cyan-300 font-bold">Editar</span> para modificar peso, series, reps o ejercicio desde tu celular o PC
-                            </p>
-                        </div>
-
-                        <!-- Selector rápido de día en móvil -->
-                        <div class="sm:hidden">
-                            <label for="mobile-day-select" class="sr-only">Seleccionar día</label>
-                            <select id="mobile-day-select" class="vice-input py-2 text-sm font-orbitron">
-                                <!-- Opciones DÍA 1 a DÍA 12 -->
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Tabla Responsiva -->
-                    <div class="overflow-x-auto rounded-xl border border-cyan-500/25 bg-slate-950/65">
-                        <table class="w-full text-left border-collapse min-w-[540px]">
-                            <thead>
-                                <tr class="border-b border-cyan-500/30 bg-purple-950/60 text-xs font-orbitron uppercase text-cyan-300">
-                                    <th class="py-3 px-4">Ejercicio</th>
-                                    <th class="py-3 px-3 text-center">Series</th>
-                                    <th class="py-3 px-3 text-center">Repeticiones</th>
-                                    <th class="py-3 px-3 text-center">Peso</th>
-                                    <th class="py-3 px-3 text-right">Acciones</th>
-                                </tr>
-                            </thead>
-                            <tbody id="exercises-tbody" class="divide-y divide-cyan-500/15 text-base">
-                                <!-- Se renderiza dinámicamente -->
-                            </tbody>
-                        </table>
-
-                        <div id="empty-day-state" class="hidden py-10 text-center text-slate-400">
-                            <i class="fa-solid fa-fire text-3xl text-pink-500/40 mb-2"></i>
-                            <p class="font-orbitron text-sm">No hay ejercicios cargados en este día</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODAL PARA EDITAR EJERCICIO / PESO / SERIES / REPS
-    ========================================================= -->
-    <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-md neon-border-runner">
-            <div class="neon-card-inner p-6">
-                <div class="flex items-center justify-between pb-3 mb-4 border-b border-cyan-500/30">
-                    <h4 class="font-orbitron font-bold text-base sm:text-lg text-neon-cyan">
-                        <i class="fa-solid fa-pen-to-square mr-2 text-pink-500"></i>EDITAR EJERCICIO
-                    </h4>
-                    <button id="btn-close-edit-modal" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-
-                <form id="edit-exercise-form" class="space-y-3.5">
-                    <input type="hidden" id="edit-ex-id">
-                    <div>
-                        <label for="edit-ex-name" class="block text-xs font-orbitron uppercase text-cyan-200 mb-1">Ejercicio</label>
-                        <input type="text" id="edit-ex-name" required class="vice-input">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="edit-ex-sets" class="block text-xs font-orbitron uppercase text-cyan-200 mb-1">Series</label>
-                            <input type="text" id="edit-ex-sets" required class="vice-input">
-                        </div>
-                        <div>
-                            <label for="edit-ex-reps" class="block text-xs font-orbitron uppercase text-cyan-200 mb-1">Repeticiones</label>
-                            <input type="text" id="edit-ex-reps" required class="vice-input">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="edit-ex-weight" class="block text-xs font-orbitron uppercase text-cyan-200 mb-1">Peso</label>
-                        <input type="text" id="edit-ex-weight" required class="vice-input">
-                    </div>
-
-                    <div class="pt-2 flex items-center justify-end gap-2">
-                        <button id="btn-cancel-edit" type="button" class="px-4 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-                            CANCELAR
-                        </button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-pink-600 to-cyan-500 text-white cursor-pointer">
-                            GUARDAR CAMBIOS
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODAL DE CONFIGURACIÓN GOOGLE SHEETS (APPS SCRIPT)
-    ========================================================= -->
-    <div id="sheet-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="w-full max-w-lg neon-border-runner">
-            <div class="neon-card-inner p-6">
-                <div class="flex items-center justify-between pb-3 mb-4 border-b border-cyan-500/30">
-                    <h4 class="font-orbitron font-bold text-base sm:text-lg text-neon-pink">
-                        <i class="fa-solid fa-table mr-2 text-emerald-400"></i>GOOGLE SHEETS SYNC
-                    </h4>
-                    <button id="btn-close-sheet-modal" type="button" class="text-slate-400 hover:text-white p-1 cursor-pointer">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-300 mb-3 leading-relaxed">
-                    Pega aquí la URL de tu <span class="text-cyan-300 font-bold">Web App de Google Apps Script</span> para sincronizar los 12 días con tu Google Sheet desde cualquier dispositivo. Si la dejas vacía, la app funciona en modo local con la rutina demo cargada.
-                </p>
-
-                <div class="mb-4">
-                    <label for="sheet-webapp-url" class="block text-xs font-orbitron uppercase text-cyan-200 mb-1">
-                        URL Web App (Google Apps Script)
-                    </label>
-                    <input type="url" id="sheet-webapp-url" placeholder="https://script.google.com/macros/s/.../exec" class="vice-input text-sm">
-                </div>
-
-                <div class="p-3 rounded-xl bg-slate-950/90 border border-purple-500/30 text-[11px] text-slate-300 mb-4 space-y-1">
-                    <p class="font-orbitron text-neon-gold">HOJA ESPERADA EN GOOGLE SHEETS:</p>
-                    <p>Pestaña: <code class="text-cyan-300">Entrenamiento</code> • Columnas fila 1: <code class="text-pink-300">Dia | Ejercicio | Series | Repeticiones | Peso</code></p>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <button id="btn-pull-from-sheet" type="button" class="px-3.5 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-purple-900/80 hover:bg-purple-800 border border-purple-400/50 text-purple-100 cursor-pointer">
-                        <i class="fa-solid fa-cloud-arrow-down mr-1"></i>LEER DESDE SHEET
-                    </button>
-                    <div class="flex items-center gap-2">
-                        <button id="btn-cancel-sheet" type="button" class="px-3.5 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">
-                            CERRAR
-                        </button>
-                        <button id="btn-save-sheet-url" type="button" class="px-4 py-2.5 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-pink-600 to-cyan-500 text-white cursor-pointer">
-                            GUARDAR URL
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         JAVASCRIPT: 12 DÍAS + LOCALSTORAGE + GOOGLE SHEETS + CANVAS
-    ========================================================= -->
-    <script>
-        const STORAGE_PLAN_KEY = 'ejj_training_program_12d_v1';
-        const STORAGE_SHEET_URL_KEY = 'ejj_training_sheet_url_v1';
-
-        const DAY_FOCUSES = {
-            1: 'Fuerza Tren Superior - Empuje & Estabilidad',
-            2: 'Fuerza Tren Inferior - Cadena Posterior',
-            3: 'Acondicionamiento Grappling - Potencia & Scrambles',
-            4: 'Hipertrofia & Agarre - Tirón y Tracción',
-            5: 'Piernas Explosivas & Core Anti-Rotación',
-            6: 'Resistencia Anaeróbica & Rounds de Alta Intensidad',
-            7: 'Presses, Hombros y Movilidad Escapular',
-            8: 'Sentadillas, Unilateral & Equilibrio',
-            9: 'Velocidad, Kettlebells & Transiciones en Suelo',
-            10: 'Espalda, Bíceps, Antebrazos & Grip',
-            11: 'Fuerza Total & Trabajo de Zona Media',
-            12: 'Descarga Activa, Movilidad & Ritmo Competitivo'
-        };
-
-        // Preloaded demo exercises across all 12 days so preview works immediately
-        const DEFAULT_EXERCISES = [
-            // DÍA 1
-            { id: 'd1-1', day: 1, name: 'Press Banca con Barra', sets: '4', reps: '6-8', weight: '75 kg' },
-            { id: 'd1-2', day: 1, name: 'Press Militar de Pie', sets: '3', reps: '8-10', weight: '45 kg' },
-            { id: 'd1-3', day: 1, name: 'Fondos en Paralelas', sets: '3', reps: '10-12', weight: 'BW + 5 kg' },
-            { id: 'd1-4', day: 1, name: 'Plancha RKC con Tensión', sets: '3', reps: '30 seg', weight: 'BW' },
-            // DÍA 2
-            { id: 'd2-1', day: 2, name: 'Peso Muerto Rumano (RDL)', sets: '4', reps: '8', weight: '95 kg' },
-            { id: 'd2-2', day: 2, name: 'Zancadas Caminando con Mancuernas', sets: '3', reps: '10 / pierna', weight: '22 kg' },
-            { id: 'd2-3', day: 2, name: 'Curl Femoral en Máquina', sets: '3', reps: '12', weight: '40 kg' },
-            { id: 'd2-4', day: 2, name: 'Elevación de Talones de Pie', sets: '4', reps: '15', weight: '60 kg' },
-            // DÍA 3
-            { id: 'd3-1', day: 3, name: 'Swing con Kettlebell Explosivo', sets: '5', reps: '15', weight: '24 kg' },
-            { id: 'd3-2', day: 3, name: 'Sled Push / Empuje Trineo', sets: '4', reps: '20 m', weight: '70 kg' },
-            { id: 'd3-3', day: 3, name: 'Sprawl + Tiro de Piernas (Shot)', sets: '4', reps: '10', weight: 'BW' },
-            { id: 'd3-4', day: 3, name: 'Battle Ropes Alternos', sets: '4', reps: '25 seg', weight: 'Cuerda 50mm' },
-            // DÍA 4
-            { id: 'd4-1', day: 4, name: 'Dominadas Estrictas / Con Lastre', sets: '4', reps: '6-8', weight: 'BW + 7.5 kg' },
-            { id: 'd4-2', day: 4, name: 'Remo con Barra Inclinado', sets: '4', reps: '8-10', weight: '70 kg' },
-            { id: 'd4-3', day: 4, name: 'Farmer Walk (Caminata del Granjero)', sets: '3', reps: '30 m', weight: '32 kg c/u' },
-            { id: 'd4-4', day: 4, name: 'Curl de Bíceps con Barra Z', sets: '3', reps: '10-12', weight: '32.5 kg' },
-            // DÍA 5
-            { id: 'd5-1', day: 5, name: 'Sentadilla Trasera con Barra', sets: '4', reps: '6', weight: '90 kg' },
-            { id: 'd5-2', day: 5, name: 'Box Jump (Salto al Cajón)', sets: '4', reps: '5', weight: '60 cm' },
-            { id: 'd5-3', day: 5, name: 'Press Pallof en Polea / Banda', sets: '3', reps: '12 / lado', weight: '15 kg' },
-            { id: 'd5-4', day: 5, name: 'Elevación de Piernas Colgado', sets: '3', reps: '12', weight: 'BW' },
-            // DÍA 6
-            { id: 'd6-1', day: 6, name: 'Burpees con Salto', sets: '5', reps: '12', weight: 'BW' },
-            { id: 'd6-2', day: 6, name: 'Clean & Jerk con Kettlebell', sets: '4', reps: '8 / brazo', weight: '20 kg' },
-            { id: 'd6-3', day: 6, name: 'Remo Ergómetro / Assault Bike', sets: '4', reps: '40 seg', weight: 'Ritmo 90%' },
-            { id: 'd6-4', day: 6, name: 'Puente de Cadera / Turkish Get-Up', sets: '3', reps: '3 / lado', weight: '16 kg' },
-            // DÍA 7
-            { id: 'd7-1', day: 7, name: 'Press Inclinado con Mancuernas', sets: '4', reps: '8-10', weight: '28 kg c/u' },
-            { id: 'd7-2', day: 7, name: 'Landmine Press Unilateral', sets: '3', reps: '10 / brazo', weight: '25 kg' },
-            { id: 'd7-3', day: 7, name: 'Face Pull en Polea', sets: '4', reps: '15', weight: '20 kg' },
-            { id: 'd7-4', day: 7, name: 'Extensión de Tríceps en Polea', sets: '3', reps: '12-15', weight: '25 kg' },
-            // DÍA 8
-            { id: 'd8-1', day: 8, name: 'Sentadilla Frontal con Barra', sets: '4', reps: '6-8', weight: '72.5 kg' },
-            { id: 'd8-2', day: 8, name: 'Sentadilla Búlgara con Mancuernas', sets: '3', reps: '8 / pierna', weight: '18 kg c/u' },
-            { id: 'd8-3', day: 8, name: 'Hip Thrust con Barra', sets: '3', reps: '10', weight: '100 kg' },
-            { id: 'd8-4', day: 8, name: 'Ab Wheel Rollout', sets: '3', reps: '10', weight: 'BW' },
-            // DÍA 9
-            { id: 'd9-1', day: 9, name: 'Snatch con Kettlebell', sets: '4', reps: '10 / brazo', weight: '16 kg' },
-            { id: 'd9-2', day: 9, name: 'Sled Pull (Arrastre de Trineo)', sets: '4', reps: '20 m', weight: '60 kg' },
-            { id: 'd9-3', day: 9, name: 'Desplazamientos Laterales en Guardia', sets: '4', reps: '30 seg', weight: 'BW' },
-            { id: 'd9-4', day: 9, name: 'Lanzamiento de Balón Medicinal al Suelo', sets: '4', reps: '10', weight: '10 kg' },
-            // DÍA 10
-            { id: 'd10-1', day: 10, name: 'Remo en Polea Baja / Máquina', sets: '4', reps: '10', weight: '65 kg' },
-            { id: 'd10-2', day: 10, name: 'Jalón al Pecho Agarre Neutro', sets: '3', reps: '10-12', weight: '60 kg' },
-            { id: 'd10-3', day: 10, name: 'Colgado en Barra (Dead / Towel Hang)', sets: '3', reps: '35 seg', weight: 'Toalla / BW' },
-            { id: 'd10-4', day: 10, name: 'Curl Martillo con Mancuernas', sets: '3', reps: '12', weight: '16 kg c/u' },
-            // DÍA 11
-            { id: 'd11-1', day: 11, name: 'Peso Muerto Convencional', sets: '3', reps: '5', weight: '110 kg' },
-            { id: 'd11-2', day: 11, name: 'Press Banca con Pausa de 2 seg', sets: '3', reps: '6', weight: '70 kg' },
-            { id: 'd11-3', day: 11, name: 'Remo Renegado con Mancuernas', sets: '3', reps: '8 / lado', weight: '22 kg c/u' },
-            { id: 'd11-4', day: 11, name: 'Russian Twist / Cable Woodchop', sets: '3', reps: '12 / lado', weight: '15 kg' },
-            // DÍA 12
-            { id: 'd12-1', day: 12, name: 'Flujo de Movilidad Cadera & Torácica', sets: '2', reps: '8 min', weight: 'Movilidad' },
-            { id: 'd12-2', day: 12, name: 'Sentadilla Copa con Pausa (Goblet)', sets: '3', reps: '8', weight: '20 kg' },
-            { id: 'd12-3', day: 12, name: 'Flexiones Escapulares & T-Spine', sets: '3', reps: '12', weight: 'BW' },
-            { id: 'd12-4', day: 12, name: 'Trote Suave / Respiración Nasal', sets: '1', reps: '10 min', weight: 'Zona 2' }
-        ];
-
-        let exercises = [];
-        let selectedDay = 1;
-        let sheetUrl = '';
-        let bannerTimeout = null;
-
-        // DOM references
-        const daysSelector = document.getElementById('days-selector');
-        const mobileDaySelect = document.getElementById('mobile-day-select');
-        const tbody = document.getElementById('exercises-tbody');
-        const emptyDayState = document.getElementById('empty-day-state');
-        const addForm = document.getElementById('add-exercise-form');
-        const editModal = document.getElementById('edit-modal');
-        const editForm = document.getElementById('edit-exercise-form');
-        const sheetModal = document.getElementById('sheet-modal');
-        const sheetUrlInput = document.getElementById('sheet-webapp-url');
-        const banner = document.getElementById('ui-banner');
-        const bannerText = document.getElementById('ui-banner-text');
-
-        /**
-         * Shows a non-blocking notification banner in the UI.
-         */
-        function showBanner(msg, type = 'info') {
-            if (!banner || !bannerText) return;
-            bannerText.textContent = msg;
-            const styles = {
-                success: 'mb-5 p-3.5 rounded-xl border text-center font-orbitron text-xs sm:text-sm tracking-wide bg-emerald-950/90 border-emerald-400 text-emerald-200',
-                error: 'mb-5 p-3.5 rounded-xl border text-center font-orbitron text-xs sm:text-sm tracking-wide bg-red-950/90 border-red-400 text-red-200',
-                info: 'mb-5 p-3.5 rounded-xl border text-center font-orbitron text-xs sm:text-sm tracking-wide bg-cyan-950/90 border-cyan-400 text-cyan-200'
-            };
-            banner.className = styles[type] || styles.info;
-            banner.classList.remove('hidden');
-
-            if (bannerTimeout) clearTimeout(bannerTimeout);
-            bannerTimeout = setTimeout(() => {
-                banner.classList.add('hidden');
-            }, 3400);
-        }
-
-        /**
-         * Escapes strings before inserting into HTML.
-         */
-        function escapeHTML(str) {
-            return String(str ?? '').replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                "'": '&#39;',
-                '"': '&quot;'
-            }[tag]));
-        }
-
-        /**
-         * Loads saved exercises and Google Sheets Web App URL from localStorage.
-         */
-        function loadLocalState() {
-            try {
-                const savedUrl = localStorage.getItem(STORAGE_SHEET_URL_KEY);
-                sheetUrl = savedUrl ? savedUrl.trim() : '';
-                if (sheetUrlInput) sheetUrlInput.value = sheetUrl;
-
-                const rawPlan = localStorage.getItem(STORAGE_PLAN_KEY);
-                if (rawPlan) {
-                    const parsed = JSON.parse(rawPlan);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        exercises = parsed;
-                        updateConnectionBadge();
-                        return;
-                    }
-                }
-                exercises = JSON.parse(JSON.stringify(DEFAULT_EXERCISES));
-                saveLocalState();
-                updateConnectionBadge();
-            } catch (err) {
-                console.error('Error loading local training plan:', err);
-                exercises = JSON.parse(JSON.stringify(DEFAULT_EXERCISES));
-                updateConnectionBadge();
-            }
-        }
-
-        /**
-         * Saves current exercises to localStorage.
-         */
-        function saveLocalState() {
-            try {
-                localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(exercises));
-            } catch (err) {
-                console.error('Error saving training plan to localStorage:', err);
-            }
-        }
-
-        /**
-         * Updates the connection status badge based on whether a Google Sheets URL is set.
-         */
-        function updateConnectionBadge() {
-            const dot = document.getElementById('connection-dot');
-            const text = document.getElementById('connection-text');
-            if (!dot || !text) return;
-
-            if (sheetUrl) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-                text.textContent = 'GOOGLE SHEETS CONECTADO';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = 'MODO LOCAL + DEMO';
-            }
-        }
-
-        /**
-         * Builds the 12 day buttons and mobile day selector dropdown.
-         */
-        function renderDayTabs() {
-            daysSelector.innerHTML = '';
-            mobileDaySelect.innerHTML = '';
-
-            for (let d = 1; d <= 12; d++) {
-                const countForDay = exercises.filter(ex => Number(ex.day) === d).length;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.day = d;
-                btn.className = `day-tab py-2.5 px-2 rounded-xl font-orbitron text-xs font-bold flex flex-col items-center justify-center cursor-pointer ${d === selectedDay ? 'active' : ''}`;
-                btn.innerHTML = `
-                    <span>DÍA ${d}</span>
-                    <span class="text-[10px] opacity-80 mt-0.5">${countForDay} ej.</span>
-                `;
-                btn.addEventListener('click', () => selectDay(d));
-                daysSelector.appendChild(btn);
-
-                const opt = document.createElement('option');
-                opt.value = d;
-                opt.textContent = `DÍA ${d} (${countForDay} ejercicios)`;
-                if (d === selectedDay) opt.selected = true;
-                mobileDaySelect.appendChild(opt);
-            }
-        }
-
-        /**
-         * Switches active training day and refreshes UI.
-         */
-        function selectDay(dayNum) {
-            selectedDay = Number(dayNum);
-            renderDayTabs();
-            renderDayExercises();
-        }
-
-        /**
-         * Renders exercises for the selected day into the table.
-         */
-        function renderDayExercises() {
-            const dayItems = exercises.filter(ex => Number(ex.day) === selectedDay);
-
-            document.getElementById('table-day-title').textContent = `DÍA ${selectedDay}`;
-            document.getElementById('form-day-label').textContent = `DÍA ${selectedDay}`;
-            document.getElementById('day-exercise-count').textContent = dayItems.length;
-            document.getElementById('active-day-focus').innerHTML =
-                `Enfoque del día: <span class="text-neon-gold font-bold">${escapeHTML(DAY_FOCUSES[selectedDay] || 'Entrenamiento General')}</span>`;
-
-            tbody.innerHTML = '';
-
-            if (dayItems.length === 0) {
-                emptyDayState.classList.remove('hidden');
-            } else {
-                emptyDayState.classList.add('hidden');
-                dayItems.forEach(item => {
-                    const tr = document.createElement('tr');
-                    tr.className = 'hover:bg-purple-900/20 transition';
-                    tr.innerHTML = `
-                        <td class="py-3.5 px-4 font-bold text-white">${escapeHTML(item.name)}</td>
-                        <td class="py-3.5 px-3 text-center font-orbitron text-sm text-cyan-300">${escapeHTML(item.sets)}</td>
-                        <td class="py-3.5 px-3 text-center font-orbitron text-sm text-pink-300">${escapeHTML(item.reps)}</td>
-                        <td class="py-3.5 px-3 text-center font-orbitron text-sm text-yellow-300 font-bold">${escapeHTML(item.weight)}</td>
-                        <td class="py-3.5 px-3 text-right whitespace-nowrap">
-                            <button type="button" data-edit-id="${escapeHTML(item.id)}" class="edit-ex-btn px-2.5 py-1.5 rounded-lg bg-cyan-950/90 hover:bg-cyan-800 border border-cyan-400/40 text-cyan-200 text-xs font-orbitron mr-1 cursor-pointer" title="Editar">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button type="button" data-del-id="${escapeHTML(item.id)}" class="del-ex-btn px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-800 border border-red-500/40 text-red-200 text-xs font-orbitron cursor-pointer" title="Eliminar">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-        }
-
-        /**
-         * Pushes the full 12-day plan to the configured Google Apps Script Web App.
-         */
-        async function syncToGoogleSheet(silent = false) {
-            if (!sheetUrl) {
-                if (!silent) {
-                    showBanner('Configura primero la URL de tu Web App de Google Sheets. Guardado en local.', 'info');
-                }
-                return;
-            }
-
-            const syncBtnLabel = document.getElementById('sync-btn-label');
-            try {
-                if (syncBtnLabel) syncBtnLabel.textContent = 'SINCRONIZANDO...';
-                await fetch(sheetUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'syncAll',
-                        program: 'EJJ TRAINING PROGRAM',
-                        exercises: exercises
-                    })
-                });
-                if (!silent) {
-                    showBanner('Planificación sincronizada con Google Sheets.', 'success');
-                }
-            } catch (err) {
-                console.error('Error syncing to Google Sheet:', err);
-                if (!silent) {
-                    showBanner('No se pudo enviar a Google Sheets. Revisa la URL y permisos.', 'error');
-                }
-            } finally {
-                if (syncBtnLabel) syncBtnLabel.textContent = 'SINCRONIZAR AHORA';
-            }
-        }
-
-        /**
-         * Reads exercises from the configured Google Apps Script Web App.
-         */
-        async function pullFromGoogleSheet() {
-            if (!sheetUrl) {
-                showBanner('Ingresa primero una URL válida de Google Apps Script.', 'error');
-                return;
-            }
-
-            try {
-                showBanner('Leyendo planificación desde Google Sheets...', 'info');
-                const res = await fetch(sheetUrl, { cache: 'no-store' });
-                const data = await res.json();
-
-                if (Array.isArray(data) && data.length > 0) {
-                    exercises = data.map((row, idx) => ({
-                        id: row.id || `gs-${idx}-${Date.now()}`,
-                        day: Math.min(12, Math.max(1, Number(row.day || row.Dia || 1))),
-                        name: row.name || row.Ejercicio || 'Ejercicio',
-                        sets: String(row.sets || row.Series || '3'),
-                        reps: String(row.reps || row.Repeticiones || '10'),
-                        weight: String(row.weight || row.Peso || 'BW')
-                    }));
-                    saveLocalState();
-                    renderDayTabs();
-                    renderDayExercises();
-                    showBanner('Datos cargados desde Google Sheets.', 'success');
-                } else {
-                    showBanner('La hoja respondió vacía; se mantiene el plan actual.', 'info');
-                }
-            } catch (err) {
-                console.error('Error reading from Google Sheet:', err);
-                showBanner('Error al leer desde Google Sheets. Verifica el acceso público del script.', 'error');
-            }
-        }
-
-        // Add new exercise form handler
-        addForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            try {
-                const name = document.getElementById('ex-name').value.trim();
-                const sets = document.getElementById('ex-sets').value.trim();
-                const reps = document.getElementById('ex-reps').value.trim();
-                const weight = document.getElementById('ex-weight').value.trim();
-
-                if (!name || !sets || !reps || !weight) return;
-
-                const newEx = {
-                    id: `ex-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                    day: selectedDay,
-                    name,
-                    sets,
-                    reps,
-                    weight
-                };
-
-                exercises.push(newEx);
-                saveLocalState();
-                renderDayTabs();
-                renderDayExercises();
-                addForm.reset();
-
-                showBanner(`Ejercicio agregado al DÍA ${selectedDay}.`, 'success');
-                if (sheetUrl) await syncToGoogleSheet(true);
-            } catch (err) {
-                console.error('Error adding exercise:', err);
-                showBanner('Error al agregar el ejercicio.', 'error');
-            }
-        });
-
-        // Table click delegation for edit and delete
-        tbody.addEventListener('click', async (e) => {
-            const editBtn = e.target.closest('.edit-ex-btn');
-            if (editBtn) {
-                const id = editBtn.getAttribute('data-edit-id');
-                const target = exercises.find(item => item.id === id);
-                if (!target) return;
-
-                document.getElementById('edit-ex-id').value = target.id;
-                document.getElementById('edit-ex-name').value = target.name;
-                document.getElementById('edit-ex-sets').value = target.sets;
-                document.getElementById('edit-ex-reps').value = target.reps;
-                document.getElementById('edit-ex-weight').value = target.weight;
-                editModal.classList.remove('hidden');
-                return;
-            }
-
-            const delBtn = e.target.closest('.del-ex-btn');
-            if (delBtn) {
-                const id = delBtn.getAttribute('data-del-id');
-                exercises = exercises.filter(item => item.id !== id);
-                saveLocalState();
-                renderDayTabs();
-                renderDayExercises();
-                showBanner('Ejercicio eliminado del día.', 'info');
-                if (sheetUrl) await syncToGoogleSheet(true);
-            }
-        });
-
-        // Save changes in edit modal
-        editForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-ex-id').value;
-            const idx = exercises.findIndex(item => item.id === id);
-            if (idx === -1) return;
-
-            exercises[idx] = {
-                ...exercises[idx],
-                name: document.getElementById('edit-ex-name').value.trim(),
-                sets: document.getElementById('edit-ex-sets').value.trim(),
-                reps: document.getElementById('edit-ex-reps').value.trim(),
-                weight: document.getElementById('edit-ex-weight').value.trim()
-            };
-
-            saveLocalState();
-            renderDayExercises();
-            editModal.classList.add('hidden');
-            showBanner('Ejercicio actualizado.', 'success');
-            if (sheetUrl) await syncToGoogleSheet(true);
-        });
-
-        document.getElementById('btn-close-edit-modal').addEventListener('click', () => editModal.classList.add('hidden'));
-        document.getElementById('btn-cancel-edit').addEventListener('click', () => editModal.classList.add('hidden'));
-
-        // Mobile day selector change
-        mobileDaySelect.addEventListener('change', (e) => {
-            selectDay(Number(e.target.value));
-        });
-
-        // Sync button & Google Sheets modal events
-        document.getElementById('btn-sync-sheet').addEventListener('click', () => syncToGoogleSheet(false));
-        document.getElementById('btn-open-sheet-modal').addEventListener('click', () => {
-            sheetUrlInput.value = sheetUrl;
-            sheetModal.classList.remove('hidden');
-        });
-        document.getElementById('btn-close-sheet-modal').addEventListener('click', () => sheetModal.classList.add('hidden'));
-        document.getElementById('btn-cancel-sheet').addEventListener('click', () => sheetModal.classList.add('hidden'));
-
-        document.getElementById('btn-save-sheet-url').addEventListener('click', () => {
-            sheetUrl = sheetUrlInput.value.trim();
-            localStorage.setItem(STORAGE_SHEET_URL_KEY, sheetUrl);
-            updateConnectionBadge();
-            sheetModal.classList.add('hidden');
-            showBanner(sheetUrl ? 'URL de Google Sheets guardada.' : 'Modo local activado.', 'success');
-        });
-
-        document.getElementById('btn-pull-from-sheet').addEventListener('click', async () => {
-            sheetUrl = sheetUrlInput.value.trim();
-            localStorage.setItem(STORAGE_SHEET_URL_KEY, sheetUrl);
-            updateConnectionBadge();
-            sheetModal.classList.add('hidden');
-            await pullFromGoogleSheet();
-        });
-
-        // Reset to preloaded 12-day demo routine
-        document.getElementById('btn-reset-demo').addEventListener('click', () => {
-            exercises = JSON.parse(JSON.stringify(DEFAULT_EXERCISES));
-            saveLocalState();
-            renderDayTabs();
-            renderDayExercises();
-            showBanner('Planificación demo de 12 días restaurada.', 'info');
-        });
-
-        // Export all 12 days to CSV
-        document.getElementById('btn-export-csv').addEventListener('click', () => {
-            try {
-                const headers = ['Dia,Ejercicio,Series,Repeticiones,Peso'];
-                const rows = exercises.map(ex =>
-                    `${ex.day},"${String(ex.name).replace(/"/g, '""')}","${String(ex.sets).replace(/"/g, '""')}","${String(ex.reps).replace(/"/g, '""')}","${String(ex.weight).replace(/"/g, '""')}"`
-                );
-                const csvUri = 'data:text/csv;charset=utf-8,' + encodeURIComponent([headers, ...rows].join('\n'));
-                const link = document.createElement('a');
-                link.setAttribute('href', csvUri);
-                link.setAttribute('download', 'EJJ_Training_Program_12_Dias.csv');
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showBanner('CSV de los 12 días descargado.', 'success');
-            } catch (err) {
-                console.error('Error exporting CSV:', err);
-                showBanner('Error al exportar CSV.', 'error');
-            }
-        });
-
-        // =========================================================
-        // FONDO ANIMADO MIAMI 90s / OUTRUN (SOL + GRILLA NEÓN)
-        // =========================================================
-        const canvas = document.getElementById('miami-canvas');
-        const ctx = canvas.getContext('2d');
-        let width = window.innerWidth;
-        let height = window.innerHeight;
-        let gridOffset = 0;
-
-        /**
-         * Resizes the background canvas to match the viewport.
-         */
-        function resizeCanvas() {
-            if (!canvas) return;
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-
-        /**
-         * Renders the retro Outrun sunset and animated perspective grid.
-         */
-        function drawMiamiScene() {
-            if (!ctx) return;
-            try {
-                ctx.clearRect(0, 0, width, height);
-
-                const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.62);
-                skyGrad.addColorStop(0, '#05010d');
-                skyGrad.addColorStop(0.55, '#190636');
-                skyGrad.addColorStop(1, '#4a0852');
-                ctx.fillStyle = skyGrad;
-                ctx.fillRect(0, 0, width, height * 0.62);
-
-                const horizonY = height * 0.62;
-                const centerX = width / 2;
-
-                const sunRadius = Math.min(width, height) * 0.19;
-                const sunY = horizonY - sunRadius * 0.25;
-                const sunGrad = ctx.createLinearGradient(0, sunY - sunRadius, 0, sunY + sunRadius);
-                sunGrad.addColorStop(0, '#ffe600');
-                sunGrad.addColorStop(0.5, '#ff4d94');
-                sunGrad.addColorStop(1, '#ff007f');
-
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(centerX, sunY, sunRadius, 0, Math.PI * 2);
-                ctx.fillStyle = sunGrad;
-                ctx.shadowColor = '#ff007f';
-                ctx.shadowBlur = 40;
-                ctx.fill();
-                ctx.clip();
-
-                ctx.fillStyle = '#190636';
-                for (let i = 0; i < 6; i++) {
-                    const stripeY = sunY + (i * sunRadius * 0.16);
-                    const stripeH = 2 + i * 2.2;
-                    ctx.fillRect(centerX - sunRadius, stripeY, sunRadius * 2, stripeH);
-                }
-                ctx.restore();
-
-                ctx.fillStyle = '#070214';
-                ctx.fillRect(0, horizonY, width, height - horizonY);
-
-                ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)';
-                ctx.lineWidth = 1.5;
-
-                const numVLines = 22;
-                for (let i = -numVLines; i <= numVLines; i++) {
-                    ctx.beginPath();
-                    ctx.moveTo(centerX + i * 28, horizonY);
-                    ctx.lineTo(centerX + i * 160, height);
-                    ctx.stroke();
-                }
-
-                gridOffset = (gridOffset + 0.6) % 40;
-                for (let y = 0; y < height - horizonY; y += 40) {
-                    const progress = (y + gridOffset) / (height - horizonY);
-                    const screenY = horizonY + Math.pow(progress, 1.7) * (height - horizonY);
-                    ctx.strokeStyle = `rgba(255, 0, 127, ${0.15 + progress * 0.45})`;
-                    ctx.beginPath();
-                    ctx.moveTo(0, screenY);
-                    ctx.lineTo(width, screenY);
-                    ctx.stroke();
-                }
-
-                ctx.strokeStyle = '#00f3ff';
-                ctx.lineWidth = 2.5;
-                ctx.shadowColor = '#00f3ff';
-                ctx.shadowBlur = 15;
-                ctx.beginPath();
-                ctx.moveTo(0, horizonY);
-                ctx.lineTo(width, horizonY);
-                ctx.stroke();
-                ctx.shadowBlur = 0;
-
-                requestAnimationFrame(drawMiamiScene);
-            } catch (err) {
-                console.error('Error rendering Miami background:', err);
-            }
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('load', () => {
-            resizeCanvas();
-            loadLocalState();
-            renderDayTabs();
-            renderDayExercises();
-            drawMiamiScene();
-            if (sheetUrl) {
-                pullFromGoogleSheet();
-            }
-        });
-    </script>
-</body>
-</html>
