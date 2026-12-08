@@ -89,8 +89,8 @@
             CUOTAS<span class="text-vice-pink">.</span>PRO
           </h1>
           <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-            <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
-            <span id="connectionLabel">Modo Demo (Local)</span>
+            <span id="connectionDot" class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            <span id="connectionLabel">Conectando a Google Sheets...</span>
           </div>
         </div>
       </div>
@@ -416,7 +416,7 @@
 
       <div class="space-y-4 mt-4 text-sm text-slate-300">
         <p class="text-xs text-slate-400 leading-relaxed">
-          Pega aquí la <strong class="text-white">URL de la Aplicación Web</strong> generada desde Google Apps Script en tu hoja de cálculo. Mientras esté vacío, la app funciona en <strong class="text-amber-400">Modo Demo Local</strong>.
+          Tu <strong class="text-white">URL de Google Apps Script</strong> ya viene preconfigurada por defecto. Puedes probar la conexión o actualizarla aquí cuando lo necesites.
         </p>
 
         <div>
@@ -430,25 +430,28 @@
         <div class="flex flex-wrap gap-2">
           <button onclick="saveScriptUrl()"
             class="flex-1 bg-vice-cyan text-[#0b0e17] font-bold py-2.5 px-4 rounded-xl text-xs hover:brightness-110 transition">
-            Guardar y Conectar
+            Guardar y Probar Conexión
           </button>
-          <button onclick="resetToDemo()"
+          <button onclick="restoreDefaultUrl()"
             class="bg-[#0b0e17] border border-vice-border text-slate-300 font-semibold py-2.5 px-4 rounded-xl text-xs hover:text-white transition">
-            Usar Modo Demo
+            Restaurar URL por defecto
           </button>
         </div>
 
         <!-- Sección desplegable con el Código Apps Script listo para copiar -->
-        <div class="border-t border-vice-border pt-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-bold text-vice-pink uppercase tracking-wider">Código para Google Apps Script</span>
-            <button onclick="copyAppsScript()"
+        <details class="border-t border-vice-border pt-4 group">
+          <summary class="flex items-center justify-between cursor-pointer list-none select-none">
+            <span class="text-xs font-bold text-vice-pink uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-chevron-right text-[10px] transition-transform group-open:rotate-90"></i>
+              Ver / Copiar Código Google Apps Script
+            </span>
+            <button type="button" onclick="copyAppsScript()"
               class="px-3 py-1.5 rounded-lg bg-vice-pink/20 border border-vice-pink/50 text-vice-pink text-xs font-semibold hover:bg-vice-pink/30 transition flex items-center gap-1.5">
               <i class="fa-regular fa-copy"></i>
               <span>Copiar Código</span>
             </button>
-          </div>
-          <pre id="appsScriptCode" class="bg-[#0b0e17] border border-vice-border rounded-xl p-3 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-48 leading-relaxed">function doGet(e) {
+          </summary>
+          <pre id="appsScriptCode" class="mt-3 bg-[#0b0e17] border border-vice-border rounded-xl p-3 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-48 leading-relaxed">function doGet(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Pagos") || SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   const data = sheet.getDataRange().getValues();
   if (data.length <= 1) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
@@ -498,7 +501,7 @@ function doPost(e) {
   }
   return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
 }</pre>
-        </div>
+        </details>
       </div>
     </div>
   </div>
@@ -511,8 +514,10 @@ function doPost(e) {
 
   <script>
     // =========================================================================
-    // ESTADO GLOBAL Y DATOS DE EJEMPLO (MODO DEMO)
+    // ESTADO GLOBAL Y URL PRECONFIGURADA DE GOOGLE APPS SCRIPT
     // =========================================================================
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEVuvZSnPlmU5Kn_Q86Nc0-1whqw-dh4yY85Yx-WPLsDhu9_FsQXQGiWuTh4Vf8BPT/exec";
+
     const MONTHS = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
@@ -528,7 +533,11 @@ function doPost(e) {
 
     let payments = [];
     let statusFilter = "ALL";
-    let scriptUrl = localStorage.getItem("cuotas_script_url") || "";
+    let pendingDeleteId = null;
+    let scriptUrl = localStorage.getItem("cuotas_script_url") || DEFAULT_SCRIPT_URL;
+    if (!localStorage.getItem("cuotas_script_url")) {
+      localStorage.setItem("cuotas_script_url", DEFAULT_SCRIPT_URL);
+    }
 
     // =========================================================================
     // LÓGICA DE VENCIMIENTO (DÍAS 1 AL 10 DE CADA MES)
@@ -554,7 +563,7 @@ function doPost(e) {
           return {
             isLate: true,
             type: "PAID_LATE",
-            label: `Pago tardío (+${delay}d)`,
+            label: `Fuera de término (+${delay}d)`,
             detail: `Abonó fuera de término (Día ${String(dayNum).padStart(2, "0")})`
           };
         }
@@ -603,32 +612,43 @@ function doPost(e) {
       }
       document.getElementById("filterMonth").value = currentMonthName;
 
-      updateConnectionUI();
+      updateConnectionUI("connecting");
       loadInitialData();
     });
 
-    function updateConnectionUI() {
+    function updateConnectionUI(state = "connected") {
       const dot = document.getElementById("connectionDot");
       const label = document.getElementById("connectionLabel");
       const badge = document.getElementById("configBadge");
       document.getElementById("scriptUrlInput").value = scriptUrl;
 
-      if (scriptUrl) {
-        dot.className = "w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-[0_0_8px_#34d399]";
-        label.textContent = "Conectado a Google Sheets";
-        label.className = "text-emerald-400 font-medium";
-        badge.classList.add("hidden");
-      } else {
+      if (!scriptUrl) {
         dot.className = "w-2 h-2 rounded-full bg-amber-400 inline-block";
         label.textContent = "Modo Demo (Datos Locales)";
         label.className = "text-slate-400";
         badge.classList.remove("hidden");
+        return;
+      }
+
+      badge.classList.add("hidden");
+      if (state === "connecting") {
+        dot.className = "w-2 h-2 rounded-full bg-vice-cyan inline-block animate-ping";
+        label.textContent = "Sincronizando con Google Sheets...";
+        label.className = "text-vice-cyan font-medium";
+      } else if (state === "error") {
+        dot.className = "w-2 h-2 rounded-full bg-vice-pink inline-block shadow-[0_0_8px_#ff2a85]";
+        label.textContent = "Error de conexión (Reintentar)";
+        label.className = "text-vice-pink font-medium";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-[0_0_8px_#34d399]";
+        label.textContent = "Conectado a Google Sheets";
+        label.className = "text-emerald-400 font-medium";
       }
     }
 
     async function loadInitialData() {
       if (scriptUrl) {
-        await syncWithSheets();
+        await syncWithSheets(true);
       } else {
         const saved = localStorage.getItem("cuotas_demo_data");
         payments = saved ? JSON.parse(saved) : [...DEMO_DATA];
@@ -644,7 +664,7 @@ function doPost(e) {
     // =========================================================================
     // SINCRONIZACIÓN CON GOOGLE SHEETS (APPS SCRIPT)
     // =========================================================================
-    async function syncWithSheets() {
+    async function syncWithSheets(silent = false) {
       if (!scriptUrl) {
         showToast("Configura tu URL de Google Sheets primero", "warning");
         openConfigModal();
@@ -653,14 +673,15 @@ function doPost(e) {
 
       const icon = document.getElementById("syncIcon");
       icon.classList.add("fa-spin");
+      updateConnectionUI("connecting");
 
       try {
-        const res = await fetch(scriptUrl);
+        const res = await fetch(scriptUrl, { method: "GET", redirect: "follow" });
         if (!res.ok) throw new Error("Error de red");
         const data = await res.json();
 
         // Normalizar datos recibidos desde la hoja
-        payments = data.map(item => ({
+        payments = Array.isArray(data) ? data.map(item => ({
           id: String(item.id || Date.now()),
           alumno: String(item.alumno || ""),
           anio: String(item.anio || "2026"),
@@ -669,13 +690,16 @@ function doPost(e) {
           monto: Number(item.monto || 0),
           estado: String(item.estado || "Pendiente"),
           metodo: String(item.metodo || "Transferencia"),
-          notas: String(item.notas || "")
-        }));
+          notas: String(item.notas || ""),
+          condicion: String(item.condicion || "")
+        })) : [];
 
         renderPayments();
-        showToast("Sincronizado con Google Sheets");
+        updateConnectionUI("connected");
+        if (!silent) showToast("Sincronizado con Google Sheets");
       } catch (err) {
         console.error(err);
+        updateConnectionUI("error");
         showToast("Error al conectar con Google Sheets", "error");
       } finally {
         icon.classList.remove("fa-spin");
@@ -684,15 +708,21 @@ function doPost(e) {
 
     async function sendToSheets(action, record) {
       if (!scriptUrl) return;
+      updateConnectionUI("connecting");
       try {
+        // Se usa text/plain para evitar preflight OPTIONS y manejar redirecciones de Apps Script
         await fetch(scriptUrl, {
           method: "POST",
-          mode: "no-cors", // Evita bloqueos CORS en Apps Script
-          headers: { "Content-Type": "application/json" },
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({ action, record })
         });
+        updateConnectionUI("connected");
+        // Recarga automática en segundo plano para confirmar datos desde la hoja
+        setTimeout(() => syncWithSheets(true), 900);
       } catch (err) {
         console.error("Error enviando a Sheets:", err);
+        updateConnectionUI("error");
         showToast("No se pudo actualizar en la nube", "error");
       }
     }
@@ -941,6 +971,8 @@ function doPost(e) {
       const form = document.getElementById("paymentForm");
       const deleteBtn = document.getElementById("deleteRecordBtn");
       form.reset();
+      pendingDeleteId = null;
+      deleteBtn.innerHTML = `<i class="fa-solid fa-trash"></i>`;
 
       if (id) {
         const record = payments.find(p => String(p.id) === String(id));
@@ -1023,16 +1055,25 @@ function doPost(e) {
       const updated = { ...payments[idx] };
       updated.estado = updated.estado === "Pagado" ? "Pendiente" : "Pagado";
 
-      // Si se marca como pagado hoy, actualizamos el día de pago al día actual
+      // Si se marca como pagado hoy y no tenía día o estaba pendiente, asignamos el día actual
       if (updated.estado === "Pagado") {
-        const today = String(new Date().getDate()).padStart(2, "0");
-        updated.diaPago = `Día ${today}`;
+        const todayNum = new Date().getDate();
+        const todayStr = String(todayNum).padStart(2, "0");
+        if (!updated.diaPago || payments[idx].estado === "Pendiente") {
+          updated.diaPago = `Día ${todayStr}`;
+        }
       }
 
       payments[idx] = updated;
       if (!scriptUrl) saveDemoData();
       renderPayments();
-      showToast(updated.estado === "Pagado" ? `Pago registrado: ${updated.alumno}` : "Marcado como pendiente");
+
+      const timing = evaluatePaymentTiming(updated);
+      if (updated.estado === "Pagado" && timing.isLate) {
+        showToast(`⚠️ Cobrado fuera de término: ${updated.alumno} (${timing.label})`, "warning");
+      } else {
+        showToast(updated.estado === "Pagado" ? `✅ Pago registrado: ${updated.alumno}` : "Marcado como pendiente");
+      }
 
       if (scriptUrl) {
         await sendToSheets("update", updated);
@@ -1043,6 +1084,22 @@ function doPost(e) {
       const id = document.getElementById("recordId").value;
       if (!id) return;
 
+      const deleteBtn = document.getElementById("deleteRecordBtn");
+      // Confirmación táctil en dos pasos sin usar alert() ni confirm()
+      if (pendingDeleteId !== id) {
+        pendingDeleteId = id;
+        deleteBtn.innerHTML = `<span class="text-xs font-bold">¿Eliminar?</span>`;
+        showToast("Toca de nuevo el botón rojo para confirmar", "warning");
+        setTimeout(() => {
+          if (pendingDeleteId === id) {
+            pendingDeleteId = null;
+            deleteBtn.innerHTML = `<i class="fa-solid fa-trash"></i>`;
+          }
+        }, 3500);
+        return;
+      }
+
+      pendingDeleteId = null;
       payments = payments.filter(p => String(p.id) !== String(id));
       if (!scriptUrl) saveDemoData();
       renderPayments();
@@ -1077,7 +1134,16 @@ function doPost(e) {
       }
       scriptUrl = val;
       localStorage.setItem("cuotas_script_url", scriptUrl);
-      updateConnectionUI();
+      updateConnectionUI("connecting");
+      closeConfigModal();
+      syncWithSheets();
+    }
+
+    function restoreDefaultUrl() {
+      scriptUrl = DEFAULT_SCRIPT_URL;
+      localStorage.setItem("cuotas_script_url", DEFAULT_SCRIPT_URL);
+      document.getElementById("scriptUrlInput").value = DEFAULT_SCRIPT_URL;
+      updateConnectionUI("connecting");
       closeConfigModal();
       syncWithSheets();
     }
