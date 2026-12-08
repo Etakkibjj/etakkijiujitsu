@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Cuotas Neon • Control de Pagos</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Orbitron para detalles retro-modernos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconografía clara en móviles -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            vice: {
+              bg: '#0b0e17',
+              card: '#151a2b',
+              cardHover: '#1c2338',
+              cyan: '#00f0ff',
+              pink: '#ff2a85',
+              purple: '#9d4edd',
+              border: '#252d47'
+            }
+          },
+          boxShadow: {
+            'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.35)',
+            'neon-pink': '0 0 15px rgba(255, 42, 133, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0b0e17;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0e17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252d47;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00f0ff;
+    }
+    /* Ocultar barra de scroll en filtros horizontales táctiles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-vice-pink selection:text-white">
+
+  <!-- Barra Superior Fija (Sticky Header) -->
+  <header class="sticky top-0 z-30 bg-[#0b0e17]/90 backdrop-blur-md border-b border-vice-border px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-vice-pink to-vice-cyan p-[2px] shadow-neon-pink">
+          <div class="w-full h-full bg-vice-bg rounded-[10px] flex items-center justify-center">
+            <i class="fa-solid fa-bolt text-vice-cyan text-sm"></i>
+          </div>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-lg tracking-wider bg-gradient-to-r from-vice-cyan via-white to-vice-pink bg-clip-text text-transparent">
+            CUOTAS<span class="text-vice-pink">.</span>PRO
+          </h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span id="connectionDot" class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+            <span id="connectionLabel">Modo Demo (Local)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de Acción Rápida en Header -->
+      <div class="flex items-center gap-2">
+        <button onclick="syncWithSheets()" id="syncBtn" title="Sincronizar con Google Sheets"
+          class="p-2.5 rounded-xl bg-vice-card border border-vice-border text-vice-cyan hover:border-vice-cyan/60 active:scale-95 transition flex items-center gap-1.5 text-xs font-medium">
+          <i id="syncIcon" class="fa-solid fa-rotate"></i>
+          <span class="hidden sm:inline">Sincronizar</span>
+        </button>
+
+        <button onclick="openConfigModal()" title="Conectar Google Sheets"
+          class="p-2.5 rounded-xl bg-vice-card border border-vice-border text-slate-200 hover:text-vice-pink hover:border-vice-pink/60 active:scale-95 transition relative">
+          <i class="fa-solid fa-gear"></i>
+          <span id="configBadge" class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-vice-pink animate-pulse"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 space-y-4">
+
+    <!-- Tarjetas Resumen (KPIs) -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="bg-vice-card border border-vice-border rounded-2xl p-3 sm:p-3.5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-10 h-10 bg-vice-cyan/10 rounded-bl-full"></div>
+        <p class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Recaudado</p>
+        <p id="kpiPaid" class="text-base sm:text-xl font-extrabold text-vice-cyan mt-1 truncate">$0</p>
+      </div>
+
+      <div class="bg-vice-card border border-vice-border rounded-2xl p-3 sm:p-3.5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-10 h-10 bg-vice-pink/10 rounded-bl-full"></div>
+        <p class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Pendientes</p>
+        <div class="flex items-baseline gap-1.5 mt-1">
+          <p id="kpiPendingCount" class="text-base sm:text-xl font-extrabold text-vice-pink">0</p>
+          <span id="kpiPendingAmount" class="text-[10px] sm:text-xs text-slate-400 truncate">($0)</span>
+        </div>
+      </div>
+
+      <div class="bg-vice-card border border-amber-500/30 rounded-2xl p-3 sm:p-3.5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-10 h-10 bg-amber-500/10 rounded-bl-full"></div>
+        <p class="text-[10px] sm:text-xs font-medium text-amber-400 uppercase tracking-wider flex items-center gap-1">
+          <i class="fa-solid fa-triangle-exclamation text-[10px]"></i> Fuera Término
+        </p>
+        <p id="kpiLateCount" class="text-base sm:text-xl font-extrabold text-amber-400 mt-1">0</p>
+      </div>
+
+      <div class="bg-vice-card border border-vice-border rounded-2xl p-3 sm:p-3.5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-10 h-10 bg-vice-purple/10 rounded-bl-full"></div>
+        <p class="text-[10px] sm:text-xs font-medium text-slate-400 uppercase tracking-wider">Alumnos</p>
+        <p id="kpiStudents" class="text-base sm:text-xl font-extrabold text-white mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Banner Dinámico de Alerta (Vencimientos del 1 al 10) -->
+    <div id="lateAlertBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-red-500/15 to-vice-card border border-amber-500/40 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold text-amber-300 truncate" id="lateBannerTitle">Atención: Pagos fuera de término (1 al 10)</p>
+          <p class="text-[11px] text-slate-300 truncate" id="lateBannerSubtitle">Hay alumnos con vencimiento excedido o pago tardío.</p>
+        </div>
+      </div>
+      <button onclick="setStatusFilter('LATE')"
+        class="shrink-0 px-3 py-1.5 rounded-xl bg-amber-500 text-[#0b0e17] font-extrabold text-xs hover:brightness-110 active:scale-95 transition">
+        Ver alertas
+      </button>
+    </div>
+
+    <!-- Filtros Principales: Año, Mes y Buscador -->
+    <section class="bg-vice-card/80 border border-vice-border rounded-2xl p-3.5 space-y-3">
+      <div class="grid grid-cols-12 gap-2.5">
+        <!-- Selector de Año -->
+        <div class="col-span-4 sm:col-span-3">
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Año</label>
+          <div class="relative">
+            <select id="filterYear" onchange="renderPayments()"
+              class="w-full appearance-none bg-[#0b0e17] border border-vice-border text-white text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-vice-cyan">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+              <option value="ALL">Todos</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[10px] text-vice-cyan absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Selector de Mes Correspondiente -->
+        <div class="col-span-8 sm:col-span-4">
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Mes Correspondiente</label>
+          <div class="relative">
+            <select id="filterMonth" onchange="renderPayments()"
+              class="w-full appearance-none bg-[#0b0e17] border border-vice-border text-white text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-vice-cyan">
+              <option value="ALL">Todos los meses</option>
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+              <option value="Noviembre">Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+            <i class="fa-solid fa-calendar-days text-xs text-vice-cyan absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Buscador por Nombre del Alumno -->
+        <div class="col-span-12 sm:col-span-5">
+          <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Buscar Alumno</label>
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="searchInput" oninput="renderPayments()" placeholder="Ej: Lucía Gómez..."
+              class="w-full bg-[#0b0e17] border border-vice-border text-white text-sm rounded-xl pl-9 pr-8 py-2.5 placeholder:text-slate-500 focus:outline-none focus:border-vice-pink">
+            <button onclick="clearSearch()" id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Píldoras de Filtro por Estado -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <button onclick="setStatusFilter('ALL')" data-status="ALL"
+          class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-vice-cyan/15 text-vice-cyan border-vice-cyan whitespace-nowrap">
+          Todos
+        </button>
+        <button onclick="setStatusFilter('LATE')" data-status="LATE"
+          class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-[#0b0e17] text-amber-400 border-amber-500/40 hover:bg-amber-500/10 whitespace-nowrap flex items-center gap-1.5">
+          <i class="fa-solid fa-triangle-exclamation text-[10px]"></i>
+          <span>Fuera de término / Vencidos</span>
+        </button>
+        <button onclick="setStatusFilter('Pendiente')" data-status="Pendiente"
+          class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-[#0b0e17] text-slate-400 border-vice-border hover:text-white whitespace-nowrap">
+          Pendientes
+        </button>
+        <button onclick="setStatusFilter('Pagado')" data-status="Pagado"
+          class="status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-[#0b0e17] text-slate-400 border-vice-border hover:text-white whitespace-nowrap">
+          Pagados
+        </button>
+      </div>
+    </section>
+
+    <!-- Listado de Cuotas / Alumnos -->
+    <section id="paymentsList" class="space-y-3">
+      <!-- Renderizado dinámicamente por JS -->
+    </section>
+
+  </main>
+
+  <!-- Botón Flotante (FAB) para Nuevo Pago / Alumno -->
+  <div class="fixed bottom-5 right-5 z-30 flex items-center gap-3">
+    <button onclick="openPaymentModal()"
+      class="bg-gradient-to-r from-vice-pink to-[#ff5e62] text-white font-bold text-sm px-5 py-3.5 rounded-2xl shadow-neon-pink hover:brightness-110 active:scale-95 transition flex items-center gap-2.5">
+      <i class="fa-solid fa-plus text-base"></i>
+      <span>Anotar Cuota</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: AGREGAR / EDITAR PAGO DE CUOTA                               -->
+  <!-- ===================================================================== -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-vice-card border-t sm:border border-vice-border w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto animate-fadeIn">
+      <div class="flex items-center justify-between pb-3 border-b border-vice-border">
+        <h2 id="modalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-vice-cyan"></i>
+          <span>Registrar Cuota</span>
+        </h2>
+        <button onclick="closePaymentModal()" class="w-9 h-9 rounded-xl bg-[#0b0e17] text-slate-400 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="paymentForm" onsubmit="handleSavePayment(event)" class="space-y-4 mt-4">
+        <input type="hidden" id="recordId">
+
+        <!-- Nombre del Alumno (Campo Principal) -->
+        <div>
+          <label class="block text-xs font-semibold text-vice-cyan uppercase tracking-wider mb-1.5">
+            Nombre del Alumno *
+          </label>
+          <input type="text" id="studentName" required placeholder="Nombre y Apellido"
+            class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-4 py-3 text-white text-base font-medium focus:outline-none focus:border-vice-cyan">
+        </div>
+
+        <!-- Año y Mes Correspondiente -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Año *
+            </label>
+            <select id="paymentYear" required
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-semibold focus:outline-none focus:border-vice-cyan">
+              <option value="2025">2025</option>
+              <option value="2026" selected>2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Mes Correspondiente *
+            </label>
+            <select id="paymentMonth" required
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-semibold focus:outline-none focus:border-vice-cyan">
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+              <option value="Noviembre">Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Día de Pago y Monto -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Día de Pago (1 al 10) *
+            </label>
+            <input type="text" id="paymentDay" oninput="checkLateWarningInForm()" required placeholder="Ej: Día 08 o Día 14"
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-medium focus:outline-none focus:border-vice-cyan">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Monto ($) *
+            </label>
+            <input type="number" id="paymentAmount" required min="0" step="any" placeholder="25000"
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-bold focus:outline-none focus:border-vice-cyan">
+          </div>
+        </div>
+
+        <!-- Aviso en tiempo real si el día ingresado es > 10 -->
+        <div id="formLateWarning" class="hidden bg-amber-500/15 border border-amber-500/40 rounded-xl p-3 flex items-start gap-2.5 text-xs text-amber-300">
+          <i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5 shrink-0"></i>
+          <span><strong>Atención:</strong> El día de pago ingresado es posterior al <strong>día 10</strong>. Se registrará con alerta de <strong>Pago Fuera de Término</strong>.</span>
+        </div>
+
+        <!-- Estado y Método de Pago -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Estado
+            </label>
+            <select id="paymentStatus"
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-semibold focus:outline-none focus:border-vice-cyan">
+              <option value="Pagado">✅ Pagado</option>
+              <option value="Pendiente">⏳ Pendiente</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              Método de Pago
+            </label>
+            <select id="paymentMethod"
+              class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-sm font-medium focus:outline-none focus:border-vice-cyan">
+              <option value="Transferencia">Transferencia</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="MercadoPago">MercadoPago</option>
+              <option value="Tarjeta">Tarjeta</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Notas opcionales -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+            Notas / Observaciones
+          </label>
+          <input type="text" id="paymentNotes" placeholder="Ej: Abonó con recargo, beca 50%..."
+            class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-vice-cyan">
+        </div>
+
+        <!-- Botones del Formulario -->
+        <div class="flex items-center gap-3 pt-2">
+          <button type="button" id="deleteRecordBtn" onclick="handleDeletePayment()"
+            class="hidden px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-400 hover:bg-red-500/25 font-semibold text-sm transition">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+
+          <button type="submit" id="saveBtn"
+            class="flex-1 bg-gradient-to-r from-vice-cyan to-blue-500 text-[#0b0e17] font-extrabold text-sm py-3.5 rounded-xl shadow-neon-cyan hover:brightness-110 active:scale-95 transition">
+            Guardar en Planilla
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CONFIGURACIÓN GOOGLE SHEETS Y CÓDIGO APPS SCRIPT             -->
+  <!-- ===================================================================== -->
+  <div id="configModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-vice-card border-t sm:border border-vice-border w-full max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-vice-border">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-table text-emerald-400"></i>
+          <span>Conexión Google Sheets</span>
+        </h2>
+        <button onclick="closeConfigModal()" class="w-9 h-9 rounded-xl bg-[#0b0e17] text-slate-400 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-4 text-sm text-slate-300">
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Pega aquí la <strong class="text-white">URL de la Aplicación Web</strong> generada desde Google Apps Script en tu hoja de cálculo. Mientras esté vacío, la app funciona en <strong class="text-amber-400">Modo Demo Local</strong>.
+        </p>
+
+        <div>
+          <label class="block text-xs font-semibold text-vice-cyan uppercase tracking-wider mb-1.5">
+            URL de Google Apps Script (Web App)
+          </label>
+          <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+            class="w-full bg-[#0b0e17] border border-vice-border rounded-xl px-3.5 py-3 text-white text-xs font-mono focus:outline-none focus:border-vice-cyan">
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="saveScriptUrl()"
+            class="flex-1 bg-vice-cyan text-[#0b0e17] font-bold py-2.5 px-4 rounded-xl text-xs hover:brightness-110 transition">
+            Guardar y Conectar
+          </button>
+          <button onclick="resetToDemo()"
+            class="bg-[#0b0e17] border border-vice-border text-slate-300 font-semibold py-2.5 px-4 rounded-xl text-xs hover:text-white transition">
+            Usar Modo Demo
+          </button>
+        </div>
+
+        <!-- Sección desplegable con el Código Apps Script listo para copiar -->
+        <div class="border-t border-vice-border pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-vice-pink uppercase tracking-wider">Código para Google Apps Script</span>
+            <button onclick="copyAppsScript()"
+              class="px-3 py-1.5 rounded-lg bg-vice-pink/20 border border-vice-pink/50 text-vice-pink text-xs font-semibold hover:bg-vice-pink/30 transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copiar Código</span>
+            </button>
+          </div>
+          <pre id="appsScriptCode" class="bg-[#0b0e17] border border-vice-border rounded-xl p-3 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-48 leading-relaxed">function doGet(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Pagos") || SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const data = sheet.getDataRange().getValues();
+  if (data.length <= 1) return ContentService.createTextOutput(JSON.stringify([])).setMimeType(ContentService.MimeType.JSON);
+  
+  const headers = data[0];
+  const rows = data.slice(1).map(row => {
+    let obj = {};
+    headers.forEach((h, i) => obj[h] = row[i]);
+    return obj;
+  });
+  return ContentService.createTextOutput(JSON.stringify(rows)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function evaluarCondicion(diaPago, estado) {
+  const match = String(diaPago || "").match(/\d+/);
+  const dia = match ? parseInt(match[0], 10) : 0;
+  if (estado === "Pagado") {
+    return dia > 10 ? "Fuera de término (+" + (dia - 10) + "d)" : "En término (1 al 10)";
+  }
+  return "Pendiente";
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Pagos") || SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const body = JSON.parse(e.postData.contents);
+  const action = body.action;
+  const record = body.record;
+  const data = sheet.getDataRange().getValues();
+  const condicion = evaluarCondicion(record.diaPago, record.estado);
+
+  if (action === "create") {
+    sheet.appendRow([record.id, record.alumno, record.anio, record.mes, record.diaPago, record.monto, record.estado, record.metodo, record.notas, condicion]);
+  } else if (action === "update") {
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === String(record.id)) {
+        sheet.getRange(i + 1, 1, 1, 10).setValues([[record.id, record.alumno, record.anio, record.mes, record.diaPago, record.monto, record.estado, record.metodo, record.notas, condicion]]);
+        break;
+      }
+    }
+  } else if (action === "delete") {
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === String(record.id)) {
+        sheet.deleteRow(i + 1);
+        break;
+      }
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" })).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificación (Reemplazo elegante de alert()) -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-vice-card border border-vice-cyan text-white px-4 py-2.5 rounded-2xl shadow-neon-cyan text-xs font-semibold">
+    <i id="toastIcon" class="fa-solid fa-circle-check text-vice-cyan"></i>
+    <span id="toastMsg">Guardado correctamente</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ESTADO GLOBAL Y DATOS DE EJEMPLO (MODO DEMO)
+    // =========================================================================
+    const MONTHS = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    const DEMO_DATA = [
+      { id: "101", alumno: "Valentina Ríos", anio: "2026", mes: "Diciembre", diaPago: "Día 05", monto: 32000, estado: "Pagado", metodo: "Transferencia", notas: "Cuota al día" },
+      { id: "102", alumno: "Mateo Fernández", anio: "2026", mes: "Diciembre", diaPago: "Día 10", monto: 32000, estado: "Pendiente", metodo: "MercadoPago", notas: "Vence el 10" },
+      { id: "103", alumno: "Camila Benítez", anio: "2026", mes: "Diciembre", diaPago: "Día 15", monto: 28000, estado: "Pagado", metodo: "Efectivo", notas: "Abonó el día 15" },
+      { id: "104", alumno: "Lucas Pereyra", anio: "2026", mes: "Noviembre", diaPago: "Día 10", monto: 32000, estado: "Pendiente", metodo: "Transferencia", notas: "Cuota mes anterior impaga" },
+      { id: "105", alumno: "Sofía Martínez", anio: "2026", mes: "Diciembre", diaPago: "Día 08", monto: 30000, estado: "Pagado", metodo: "MercadoPago", notas: "" }
+    ];
+
+    let payments = [];
+    let statusFilter = "ALL";
+    let scriptUrl = localStorage.getItem("cuotas_script_url") || "";
+
+    // =========================================================================
+    // LÓGICA DE VENCIMIENTO (DÍAS 1 AL 10 DE CADA MES)
+    // =========================================================================
+    function extractDayNumber(diaPagoStr) {
+      const match = String(diaPagoStr || "").match(/\d+/);
+      return match ? parseInt(match[0], 10) : null;
+    }
+
+    function evaluatePaymentTiming(p) {
+      const dayNum = extractDayNumber(p.diaPago);
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const currentMonthIdx = now.getMonth(); // 0 = Enero, 11 = Diciembre
+      const currentDay = now.getDate();
+
+      const pYear = parseInt(p.anio, 10) || currentYear;
+      const pMonthIdx = MONTHS.findIndex(m => m.toLowerCase() === String(p.mes || "").toLowerCase());
+
+      if (p.estado === "Pagado") {
+        if (dayNum !== null && dayNum > 10) {
+          const delay = dayNum - 10;
+          return {
+            isLate: true,
+            type: "PAID_LATE",
+            label: `Pago tardío (+${delay}d)`,
+            detail: `Abonó fuera de término (Día ${String(dayNum).padStart(2, "0")})`
+          };
+        }
+        return {
+          isLate: false,
+          type: "PAID_ON_TIME",
+          label: "En término (1-10)",
+          detail: "Abonado dentro del plazo"
+        };
+      }
+
+      // Estado === "Pendiente": evaluar si ya pasó el día 10 de ese mes/año
+      const isPastYear = pYear < currentYear;
+      const isSameYearPastMonth = pYear === currentYear && pMonthIdx !== -1 && pMonthIdx < currentMonthIdx;
+      const isCurrentMonthPast10 = pYear === currentYear && pMonthIdx === currentMonthIdx && currentDay > 10;
+
+      if (isPastYear || isSameYearPastMonth || isCurrentMonthPast10) {
+        return {
+          isLate: true,
+          type: "OVERDUE",
+          label: "Vencido (Fuera de término)",
+          detail: "Plazo del 1 al 10 vencido"
+        };
+      }
+
+      return {
+        isLate: false,
+        type: "PENDING_OK",
+        label: "Vence el día 10",
+        detail: "Dentro del período de pago"
+      };
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Seleccionar mes y año actual por defecto
+      const now = new Date();
+      const currentMonthName = MONTHS[now.getMonth()];
+      const currentYear = String(now.getFullYear());
+
+      const yearSelect = document.getElementById("filterYear");
+      if ([...yearSelect.options].some(o => o.value === currentYear)) {
+        yearSelect.value = currentYear;
+      }
+      document.getElementById("filterMonth").value = currentMonthName;
+
+      updateConnectionUI();
+      loadInitialData();
+    });
+
+    function updateConnectionUI() {
+      const dot = document.getElementById("connectionDot");
+      const label = document.getElementById("connectionLabel");
+      const badge = document.getElementById("configBadge");
+      document.getElementById("scriptUrlInput").value = scriptUrl;
+
+      if (scriptUrl) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 inline-block shadow-[0_0_8px_#34d399]";
+        label.textContent = "Conectado a Google Sheets";
+        label.className = "text-emerald-400 font-medium";
+        badge.classList.add("hidden");
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400 inline-block";
+        label.textContent = "Modo Demo (Datos Locales)";
+        label.className = "text-slate-400";
+        badge.classList.remove("hidden");
+      }
+    }
+
+    async function loadInitialData() {
+      if (scriptUrl) {
+        await syncWithSheets();
+      } else {
+        const saved = localStorage.getItem("cuotas_demo_data");
+        payments = saved ? JSON.parse(saved) : [...DEMO_DATA];
+        saveDemoData();
+        renderPayments();
+      }
+    }
+
+    function saveDemoData() {
+      localStorage.setItem("cuotas_demo_data", JSON.stringify(payments));
+    }
+
+    // =========================================================================
+    // SINCRONIZACIÓN CON GOOGLE SHEETS (APPS SCRIPT)
+    // =========================================================================
+    async function syncWithSheets() {
+      if (!scriptUrl) {
+        showToast("Configura tu URL de Google Sheets primero", "warning");
+        openConfigModal();
+        return;
+      }
+
+      const icon = document.getElementById("syncIcon");
+      icon.classList.add("fa-spin");
+
+      try {
+        const res = await fetch(scriptUrl);
+        if (!res.ok) throw new Error("Error de red");
+        const data = await res.json();
+
+        // Normalizar datos recibidos desde la hoja
+        payments = data.map(item => ({
+          id: String(item.id || Date.now()),
+          alumno: String(item.alumno || ""),
+          anio: String(item.anio || "2026"),
+          mes: String(item.mes || "Enero"),
+          diaPago: String(item.diaPago || ""),
+          monto: Number(item.monto || 0),
+          estado: String(item.estado || "Pendiente"),
+          metodo: String(item.metodo || "Transferencia"),
+          notas: String(item.notas || "")
+        }));
+
+        renderPayments();
+        showToast("Sincronizado con Google Sheets");
+      } catch (err) {
+        console.error(err);
+        showToast("Error al conectar con Google Sheets", "error");
+      } finally {
+        icon.classList.remove("fa-spin");
+      }
+    }
+
+    async function sendToSheets(action, record) {
+      if (!scriptUrl) return;
+      try {
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors", // Evita bloqueos CORS en Apps Script
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, record })
+        });
+      } catch (err) {
+        console.error("Error enviando a Sheets:", err);
+        showToast("No se pudo actualizar en la nube", "error");
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE TARJETAS Y KPIs
+    // =========================================================================
+    function setStatusFilter(status) {
+      statusFilter = status;
+      document.querySelectorAll(".status-pill").forEach(btn => {
+        const isSelected = btn.dataset.status === status;
+        if (btn.dataset.status === "LATE") {
+          btn.className = isSelected
+            ? "status-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition border bg-amber-500/20 text-amber-300 border-amber-400 whitespace-nowrap flex items-center gap-1.5"
+            : "status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-[#0b0e17] text-amber-400 border-amber-500/40 hover:bg-amber-500/10 whitespace-nowrap flex items-center gap-1.5";
+        } else if (isSelected) {
+          btn.className = "status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-vice-cyan/15 text-vice-cyan border-vice-cyan whitespace-nowrap";
+        } else {
+          btn.className = "status-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition border bg-[#0b0e17] text-slate-400 border-vice-border hover:text-white whitespace-nowrap";
+        }
+      });
+      renderPayments();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      renderPayments();
+    }
+
+    function formatCurrency(num) {
+      return "$" + Number(num || 0).toLocaleString("es-AR");
+    }
+
+    function renderPayments() {
+      const yearVal = document.getElementById("filterYear").value;
+      const monthVal = document.getElementById("filterMonth").value;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      // Mostrar/ocultar botón limpiar búsqueda
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !query);
+
+      // Filtrado por Año y Mes (para calcular KPIs del período)
+      const periodPayments = payments.filter(p => {
+        const matchYear = yearVal === "ALL" || String(p.anio) === yearVal;
+        const matchMonth = monthVal === "ALL" || p.mes.toLowerCase() === monthVal.toLowerCase();
+        return matchYear && matchMonth;
+      });
+
+      // Calcular KPIs y alertas fuera de término
+      let totalPaid = 0;
+      let pendingCount = 0;
+      let pendingAmount = 0;
+      let lateOrOverdueCount = 0;
+      const uniqueStudents = new Set();
+
+      periodPayments.forEach(p => {
+        uniqueStudents.add(p.alumno.trim().toLowerCase());
+        const timing = evaluatePaymentTiming(p);
+        if (timing.isLate) lateOrOverdueCount++;
+
+        if (p.estado === "Pagado") {
+          totalPaid += Number(p.monto || 0);
+        } else {
+          pendingCount++;
+          pendingAmount += Number(p.monto || 0);
+        }
+      });
+
+      document.getElementById("kpiPaid").textContent = formatCurrency(totalPaid);
+      document.getElementById("kpiPendingCount").textContent = pendingCount;
+      document.getElementById("kpiPendingAmount").textContent = `(${formatCurrency(pendingAmount)})`;
+      document.getElementById("kpiLateCount").textContent = lateOrOverdueCount;
+      document.getElementById("kpiStudents").textContent = uniqueStudents.size;
+
+      // Mostrar u ocultar Banner de Alerta
+      const banner = document.getElementById("lateAlertBanner");
+      if (lateOrOverdueCount > 0) {
+        banner.classList.remove("hidden");
+        banner.classList.add("flex");
+        document.getElementById("lateBannerTitle").textContent =
+          `${lateOrOverdueCount} ${lateOrOverdueCount === 1 ? "alumno fuera de término" : "alumnos fuera de término"}`;
+        document.getElementById("lateBannerSubtitle").textContent =
+          "Vencimiento mensual: del día 1 al 10 de cada mes.";
+      } else {
+        banner.classList.add("hidden");
+        banner.classList.remove("flex");
+      }
+
+      // Filtrado final con Buscador y Estado
+      const filtered = periodPayments.filter(p => {
+        const matchQuery = !query || p.alumno.toLowerCase().includes(query);
+        const timing = evaluatePaymentTiming(p);
+        let matchStatus = true;
+        if (statusFilter === "LATE") {
+          matchStatus = timing.isLate;
+        } else if (statusFilter !== "ALL") {
+          matchStatus = p.estado === statusFilter;
+        }
+        return matchQuery && matchStatus;
+      });
+
+      const container = document.getElementById("paymentsList");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-vice-card/50 border border-dashed border-vice-border rounded-2xl p-8 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-[#0b0e17] text-slate-500 flex items-center justify-center mx-auto text-xl">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-300">No hay cuotas registradas en este filtro</p>
+            <p class="text-xs text-slate-500">Toca el botón "Anotar Cuota" para agregar un alumno o pago.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const isPaid = p.estado === "Pagado";
+        const timing = evaluatePaymentTiming(p);
+
+        const badgeClass = isPaid
+          ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
+          : "bg-vice-pink/15 text-vice-pink border-vice-pink/40";
+
+        // Borde y etiqueta de alerta según cumplimiento del plazo (1 al 10)
+        let cardBorder = "border-vice-border";
+        let alertBadgeHtml = "";
+
+        if (timing.type === "OVERDUE") {
+          cardBorder = "border-red-500/60 shadow-[0_0_15px_rgba(239,68,68,0.12)]";
+          alertBadgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">
+              <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+              ${timing.label}
+            </span>
+          `;
+        } else if (timing.type === "PAID_LATE") {
+          cardBorder = "border-amber-500/60 shadow-[0_0_15px_rgba(245,158,11,0.12)]";
+          alertBadgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <i class="fa-solid fa-triangle-exclamation text-amber-400"></i>
+              ${timing.label}
+            </span>
+          `;
+        } else if (timing.type === "PAID_ON_TIME") {
+          alertBadgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400/90 border border-emerald-500/20">
+              <i class="fa-solid fa-check text-[9px]"></i>
+              ${timing.label}
+            </span>
+          `;
+        } else {
+          cardBorder = "border-vice-pink/40";
+          alertBadgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-vice-border">
+              <i class="fa-regular fa-hourglass-half text-[9px] text-vice-cyan"></i>
+              ${timing.label}
+            </span>
+          `;
+        }
+
+        return `
+          <div class="bg-vice-card hover:bg-vice-cardHover border ${cardBorder} rounded-2xl p-4 transition shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+              <!-- Info Principal: Alumno, Mes, Año y Día de Pago -->
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${timing.isLate ? `<i class="fa-solid fa-triangle-exclamation ${timing.type === "OVERDUE" ? "text-red-400" : "text-amber-400"} text-sm shrink-0" title="${timing.detail}"></i>` : ""}
+                  <h3 class="text-base sm:text-lg font-bold text-white truncate">${escapeHtml(p.alumno)}</h3>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                    ${isPaid ? "PAGADO" : "PENDIENTE"}
+                  </span>
+                </div>
+
+                <!-- Referencia visual de término (1 al 10) -->
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                  ${alertBadgeHtml}
+                </div>
+
+                <!-- Etiquetas de Año, Mes y Día de Pago -->
+                <div class="flex flex-wrap items-center gap-2 mt-2 text-xs">
+                  <span class="inline-flex items-center gap-1 bg-[#0b0e17] border border-vice-border px-2.5 py-1 rounded-lg text-vice-cyan font-semibold">
+                    <i class="fa-regular fa-calendar"></i>
+                    ${escapeHtml(p.mes)} ${escapeHtml(p.anio)}
+                  </span>
+
+                  <span class="inline-flex items-center gap-1 bg-[#0b0e17] border ${timing.type === "PAID_LATE" ? "border-amber-500/50 text-amber-300" : "border-vice-border text-slate-200"} px-2.5 py-1 rounded-lg font-medium">
+                    <i class="fa-regular fa-clock ${timing.type === "PAID_LATE" ? "text-amber-400" : "text-vice-pink"}"></i>
+                    ${escapeHtml(p.diaPago)}
+                  </span>
+
+                  <span class="inline-flex items-center gap-1 text-slate-400">
+                    • ${escapeHtml(p.metodo)}
+                  </span>
+                </div>
+
+                ${p.notas ? `<p class="text-xs text-slate-400 mt-2 italic">"${escapeHtml(p.notas)}"</p>` : ""}
+              </div>
+
+              <!-- Monto y Acciones Táctiles -->
+              <div class="flex flex-col items-end justify-between shrink-0 gap-2.5">
+                <span class="text-lg sm:text-xl font-extrabold ${isPaid ? "text-vice-cyan" : "text-white"}">
+                  ${formatCurrency(p.monto)}
+                </span>
+
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleQuickStatus('${p.id}')"
+                    class="px-3 py-2 rounded-xl text-xs font-bold transition active:scale-95 ${
+                      isPaid
+                        ? "bg-[#0b0e17] border border-vice-border text-slate-300 hover:text-vice-pink"
+                        : "bg-emerald-500 text-[#0b0e17] shadow-[0_0_12px_rgba(16,185,129,0.4)]"
+                    }">
+                    ${isPaid ? "Desmarcar" : "✓ Cobrar"}
+                  </button>
+
+                  <button onclick="openPaymentModal('${p.id}')" title="Editar cuota"
+                    class="w-9 h-9 rounded-xl bg-[#0b0e17] border border-vice-border text-slate-300 hover:text-vice-cyan hover:border-vice-cyan flex items-center justify-center active:scale-95 transition">
+                    <i class="fa-solid fa-pen text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // ACCIONES CRUD (CREAR, EDITAR, TOGGLE RÁPIDO, ELIMINAR)
+    // =========================================================================
+    function checkLateWarningInForm() {
+      const val = document.getElementById("paymentDay").value;
+      const dayNum = extractDayNumber(val);
+      const warnBox = document.getElementById("formLateWarning");
+      if (dayNum !== null && dayNum > 10) {
+        warnBox.classList.remove("hidden");
+        warnBox.classList.add("flex");
+      } else {
+        warnBox.classList.add("hidden");
+        warnBox.classList.remove("flex");
+      }
+    }
+
+    function openPaymentModal(id = null) {
+      const modal = document.getElementById("paymentModal");
+      const form = document.getElementById("paymentForm");
+      const deleteBtn = document.getElementById("deleteRecordBtn");
+      form.reset();
+
+      if (id) {
+        const record = payments.find(p => String(p.id) === String(id));
+        if (!record) return;
+        document.getElementById("modalTitle").innerHTML = `<i class="fa-solid fa-pen-to-square text-vice-pink"></i><span>Editar Cuota</span>`;
+        document.getElementById("recordId").value = record.id;
+        document.getElementById("studentName").value = record.alumno;
+        document.getElementById("paymentYear").value = record.anio;
+        document.getElementById("paymentMonth").value = record.mes;
+        document.getElementById("paymentDay").value = record.diaPago;
+        document.getElementById("paymentAmount").value = record.monto;
+        document.getElementById("paymentStatus").value = record.estado;
+        document.getElementById("paymentMethod").value = record.metodo;
+        document.getElementById("paymentNotes").value = record.notas || "";
+        deleteBtn.classList.remove("hidden");
+      } else {
+        document.getElementById("modalTitle").innerHTML = `<i class="fa-solid fa-receipt text-vice-cyan"></i><span>Registrar Cuota</span>`;
+        document.getElementById("recordId").value = "";
+
+        // Pre-cargar año, mes del filtro actual y día de hoy
+        const currentFilterYear = document.getElementById("filterYear").value;
+        const currentFilterMonth = document.getElementById("filterMonth").value;
+        const today = new Date().getDate();
+
+        if (currentFilterYear !== "ALL") document.getElementById("paymentYear").value = currentFilterYear;
+        if (currentFilterMonth !== "ALL") document.getElementById("paymentMonth").value = currentFilterMonth;
+        document.getElementById("paymentDay").value = `Día ${String(today).padStart(2, "0")}`;
+        deleteBtn.classList.add("hidden");
+      }
+
+      checkLateWarningInForm();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById("paymentModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function handleSavePayment(e) {
+      e.preventDefault();
+      const existingId = document.getElementById("recordId").value;
+      const isEdit = Boolean(existingId);
+
+      const record = {
+        id: isEdit ? existingId : String(Date.now()),
+        alumno: document.getElementById("studentName").value.trim(),
+        anio: document.getElementById("paymentYear").value,
+        mes: document.getElementById("paymentMonth").value,
+        diaPago: document.getElementById("paymentDay").value.trim(),
+        monto: Number(document.getElementById("paymentAmount").value),
+        estado: document.getElementById("paymentStatus").value,
+        metodo: document.getElementById("paymentMethod").value,
+        notas: document.getElementById("paymentNotes").value.trim()
+      };
+
+      if (isEdit) {
+        const idx = payments.findIndex(p => String(p.id) === String(existingId));
+        if (idx !== -1) payments[idx] = record;
+      } else {
+        payments.unshift(record);
+      }
+
+      if (!scriptUrl) saveDemoData();
+      renderPayments();
+      closePaymentModal();
+      showToast(isEdit ? "Cuota actualizada" : "Cuota registrada");
+
+      if (scriptUrl) {
+        await sendToSheets(isEdit ? "update" : "create", record);
+      }
+    }
+
+    async function toggleQuickStatus(id) {
+      const idx = payments.findIndex(p => String(p.id) === String(id));
+      if (idx === -1) return;
+
+      const updated = { ...payments[idx] };
+      updated.estado = updated.estado === "Pagado" ? "Pendiente" : "Pagado";
+
+      // Si se marca como pagado hoy, actualizamos el día de pago al día actual
+      if (updated.estado === "Pagado") {
+        const today = String(new Date().getDate()).padStart(2, "0");
+        updated.diaPago = `Día ${today}`;
+      }
+
+      payments[idx] = updated;
+      if (!scriptUrl) saveDemoData();
+      renderPayments();
+      showToast(updated.estado === "Pagado" ? `Pago registrado: ${updated.alumno}` : "Marcado como pendiente");
+
+      if (scriptUrl) {
+        await sendToSheets("update", updated);
+      }
+    }
+
+    async function handleDeletePayment() {
+      const id = document.getElementById("recordId").value;
+      if (!id) return;
+
+      payments = payments.filter(p => String(p.id) !== String(id));
+      if (!scriptUrl) saveDemoData();
+      renderPayments();
+      closePaymentModal();
+      showToast("Registro eliminado");
+
+      if (scriptUrl) {
+        await sendToSheets("delete", { id });
+      }
+    }
+
+    // =========================================================================
+    // CONFIGURACIÓN GOOGLE SHEETS Y UTILIDADES
+    // =========================================================================
+    function openConfigModal() {
+      const modal = document.getElementById("configModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfigModal() {
+      const modal = document.getElementById("configModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveScriptUrl() {
+      const val = document.getElementById("scriptUrlInput").value.trim();
+      if (!val || !val.startsWith("https://script.google.com/")) {
+        showToast("Ingresa una URL válida de Google Apps Script", "error");
+        return;
+      }
+      scriptUrl = val;
+      localStorage.setItem("cuotas_script_url", scriptUrl);
+      updateConnectionUI();
+      closeConfigModal();
+      syncWithSheets();
+    }
+
+    function resetToDemo() {
+      scriptUrl = "";
+      localStorage.removeItem("cuotas_script_url");
+      updateConnectionUI();
+      loadInitialData();
+      closeConfigModal();
+      showToast("Modo Demo activado");
+    }
+
+    function copyAppsScript() {
+      const code = document.getElementById("appsScriptCode").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = code;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      showToast("Código Apps Script copiado al portapapeles");
+    }
+
+    function showToast(msg, type = "success") {
+      const toast = document.getElementById("toast");
+      const icon = document.getElementById("toastIcon");
+      document.getElementById("toastMsg").textContent = msg;
+
+      if (type === "error") {
+        icon.className = "fa-solid fa-circle-exclamation text-vice-pink";
+      } else if (type === "warning") {
+        icon.className = "fa-solid fa-triangle-exclamation text-amber-400";
+      } else {
+        icon.className = "fa-solid fa-circle-check text-vice-cyan";
+      }
+
+      toast.classList.remove("hidden");
+      toast.classList.add("flex");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+        toast.classList.remove("flex");
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
