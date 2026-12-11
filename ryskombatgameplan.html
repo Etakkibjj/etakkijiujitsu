@@ -6,11 +6,11 @@
     <title>EJJ GAMEPLAN - RYSKOMBAT RULES | Charla Técnica</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Orbitron para títulos futuristas/combate, Rajdhani e Inter para lectura táctica -->
+    <!-- Google Fonts: Orbitron, Rajdhani e Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome para iconos de combate y UI -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
@@ -21,7 +21,7 @@
             --neon-purple: #b537f2;
             --neon-gold: #ffb703;
             --bg-dark: #070412;
-            --card-bg: rgba(16, 10, 32, 0.82);
+            --card-bg: rgba(16, 10, 32, 0.85);
         }
 
         html, body {
@@ -38,21 +38,21 @@
         .font-orbitron { font-family: 'Orbitron', sans-serif; }
         .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
 
-        /* Fondo de rejilla Vice City / Synthwave + atardecer retro */
+        /* Rejilla Vice City + Atardecer Neón */
         .cyber-grid {
             background-image: 
                 linear-gradient(to right, rgba(255, 42, 133, 0.08) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(0, 243, 255, 0.08) 1px, transparent 1px);
-            background-size: 46px 46px;
+            background-size: 42px 42px;
             background-position: center top;
         }
 
         .tatami-vignette {
             background: 
-                radial-gradient(circle at 50% 8%, rgba(255, 42, 133, 0.22) 0%, rgba(181, 55, 242, 0.14) 28%, rgba(0, 243, 255, 0.08) 52%, rgba(7, 4, 18, 0.97) 85%);
+                radial-gradient(circle at 50% 4%, rgba(255, 42, 133, 0.25) 0%, rgba(181, 55, 242, 0.14) 24%, rgba(0, 243, 255, 0.08) 46%, rgba(7, 4, 18, 0.98) 82%);
         }
 
-        /* Cuadrícula en perspectiva 3D retro en el piso del hero */
+        /* Piso en perspectiva retro 1990s Miami */
         .vice-perspective-floor {
             position: relative;
             overflow: hidden;
@@ -62,13 +62,13 @@
             position: absolute;
             left: -20%;
             right: -20%;
-            bottom: -10px;
-            height: 110px;
+            bottom: -4px;
+            height: 76px;
             background-image:
-                linear-gradient(to right, rgba(0, 243, 255, 0.25) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 42, 133, 0.3) 1px, transparent 1px);
-            background-size: 48px 24px;
-            transform: perspective(220px) rotateX(62deg);
+                linear-gradient(to right, rgba(0, 243, 255, 0.26) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 42, 133, 0.32) 1px, transparent 1px);
+            background-size: 44px 20px;
+            transform: perspective(200px) rotateX(62deg);
             transform-origin: bottom center;
             -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 95%);
             mask-image: linear-gradient(to top, rgba(0,0,0,0.85), transparent 95%);
@@ -76,51 +76,20 @@
             z-index: 0;
         }
 
-        /* TÍTULO PRINCIPAL REFLECTIVO Y NEÓN 1990s MIAMI / VICE CITY */
-        .reflective-wrapper {
-            position: relative;
-            display: inline-block;
-            padding-bottom: 1.75rem;
-            z-index: 2;
-        }
-
-        .neon-title-main {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #00f3ff 0%, #ffffff 32%, #ff2a85 68%, #ffd700 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 
-                0 0 14px rgba(0, 243, 255, 0.6),
-                0 0 30px rgba(255, 42, 133, 0.45),
-                0 0 52px rgba(181, 55, 242, 0.35);
-            animation: neonPulseTitle 3.2s ease-in-out infinite alternate;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Reflejo espejo real debajo del título */
-        .neon-title-reflection {
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 900;
-            letter-spacing: 0.06em;
-        /* TÍTULO PRINCIPAL REFLECTIVO Y NEÓN 1990s MIAMI / VICE CITY (Mobile-First clamp) */
+        /* TÍTULO PRINCIPAL REFLECTIVO ULTRA-COMPACTO ABOVE THE FOLD */
         .reflective-wrapper {
             position: relative;
             display: inline-block;
             max-width: 100%;
-            padding-bottom: clamp(1rem, 3vw, 1.75rem);
+            padding-bottom: clamp(0.65rem, 2vw, 1.15rem);
             z-index: 2;
         }
 
         .neon-title-main {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(1.55rem, 6.2vw, 3.6rem);
-            line-height: 1.12;
+            font-size: clamp(1.38rem, 5.6vw, 3.2rem);
+            line-height: 1.08;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             word-wrap: break-word;
@@ -129,10 +98,10 @@
             background-clip: text;
             color: transparent;
             text-shadow: 
-                0 0 14px rgba(0, 243, 255, 0.6),
-                0 0 30px rgba(255, 42, 133, 0.45),
-                0 0 52px rgba(181, 55, 242, 0.35);
-            animation: neonPulseTitle 3.2s ease-in-out infinite alternate;
+                0 0 14px rgba(0, 243, 255, 0.65),
+                0 0 28px rgba(255, 42, 133, 0.45),
+                0 0 46px rgba(181, 55, 242, 0.35);
+            animation: neonPulseTitle 3s ease-in-out infinite alternate;
             position: relative;
             z-index: 2;
         }
@@ -141,97 +110,74 @@
         .neon-title-reflection {
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
-            font-size: clamp(1.55rem, 6.2vw, 3.6rem);
-            line-height: 1.12;
+            font-size: clamp(1.38rem, 5.6vw, 3.2rem);
+            line-height: 1.08;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             position: absolute;
             left: 0;
             right: 0;
-            top: 74%;
-            transform: scaleY(-0.62) skewX(-5deg);
+            top: 72%;
+            transform: scaleY(-0.55) skewX(-5deg);
             transform-origin: top center;
-            background: linear-gradient(90deg, rgba(0,243,255,0.55) 0%, rgba(255,255,255,0.45) 32%, rgba(255,42,133,0.55) 68%, rgba(255,183,3,0.45) 100%);
+            background: linear-gradient(90deg, rgba(0,243,255,0.58) 0%, rgba(255,255,255,0.45) 32%, rgba(255,42,133,0.58) 68%, rgba(255,183,3,0.45) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            opacity: 0.44;
-            filter: blur(1.4px);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 84%);
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 84%);
+            opacity: 0.46;
+            filter: blur(1.2px);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 82%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 82%);
             pointer-events: none;
             user-select: none;
             z-index: 1;
-            animation: reflectionShimmer 3.2s ease-in-out infinite alternate;
+            animation: reflectionShimmer 3s ease-in-out infinite alternate;
         }
 
         /* Línea de horizonte brillante bajo el reflejo */
         .horizon-floor-glow {
             height: 2px;
-            width: 90%;
-            max-width: 820px;
+            width: 92%;
+            max-width: 780px;
             margin: 0 auto;
             background: linear-gradient(90deg, transparent, #00f3ff, #ff2a85, #ffb703, transparent);
-            box-shadow: 0 0 18px #00f3ff, 0 0 34px #ff2a85;
+            box-shadow: 0 0 16px #00f3ff, 0 0 28px #ff2a85;
             border-radius: 999px;
             position: relative;
             z-index: 2;
         }
 
         @keyframes neonPulseTitle {
-            0% {
-                filter: brightness(1) drop-shadow(0 0 8px rgba(0, 243, 255, 0.5));
-            }
-            50% {
-                filter: brightness(1.18) drop-shadow(0 0 18px rgba(0, 243, 255, 0.85));
-            }
-            100% {
-                filter: brightness(1.08) drop-shadow(0 0 16px rgba(255, 0, 85, 0.65));
-            }
+            0% { filter: brightness(1) drop-shadow(0 0 8px rgba(0, 243, 255, 0.5)); }
+            50% { filter: brightness(1.18) drop-shadow(0 0 18px rgba(0, 243, 255, 0.85)); }
+            100% { filter: brightness(1.08) drop-shadow(0 0 16px rgba(255, 0, 85, 0.65)); }
         }
 
         @keyframes reflectionShimmer {
-            0% { opacity: 0.32; filter: blur(2.2px); }
-            100% { opacity: 0.52; filter: blur(1.4px); }
+            0% { opacity: 0.34; filter: blur(1.8px); }
+            100% { opacity: 0.54; filter: blur(1.1px); }
         }
 
-        /* Glassmorphism con bordes luminosos */
+        /* Tarjetas Glassmorphism Neón */
         .neon-card {
             background: var(--card-bg);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(0, 243, 255, 0.22);
-            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(0, 243, 255, 0.04);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .neon-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 243, 255, 0.55);
-            box-shadow: 0 14px 40px -8px rgba(0, 243, 255, 0.18), inset 0 0 24px rgba(0, 243, 255, 0.08);
+            border: 1px solid rgba(0, 243, 255, 0.24);
+            box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.82), inset 0 0 18px rgba(0, 243, 255, 0.04);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         .neon-card-magenta {
-            border-color: rgba(255, 0, 85, 0.32);
-            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 0, 85, 0.05);
-        }
-
-        .neon-card-magenta:hover {
-            border-color: rgba(255, 0, 85, 0.72);
-            box-shadow: 0 14px 40px -8px rgba(255, 0, 85, 0.24), inset 0 0 25px rgba(255, 0, 85, 0.1);
+            border-color: rgba(255, 0, 85, 0.35);
+            box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.82), inset 0 0 18px rgba(255, 0, 85, 0.05);
         }
 
         .neon-card-gold {
-            border-color: rgba(255, 215, 0, 0.3);
-            box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 215, 0, 0.04);
+            border-color: rgba(255, 183, 3, 0.34);
+            box-shadow: 0 8px 30px -10px rgba(0, 0, 0, 0.82), inset 0 0 18px rgba(255, 183, 3, 0.05);
         }
 
-        .neon-card-gold:hover {
-            border-color: rgba(255, 215, 0, 0.7);
-            box-shadow: 0 14px 40px -8px rgba(255, 215, 0, 0.2), inset 0 0 24px rgba(255, 215, 0, 0.09);
-        }
-
-        /* Textos neón */
         .text-glow-cyan { text-shadow: 0 0 12px rgba(0, 243, 255, 0.75); }
         .text-glow-magenta { text-shadow: 0 0 12px rgba(255, 0, 85, 0.8); }
         .text-glow-gold { text-shadow: 0 0 12px rgba(255, 215, 0, 0.75); }
@@ -244,7 +190,7 @@
             max-width: 100%;
         }
         .mantra-main {
-            font-size: clamp(1.3rem, 5.4vw, 3rem);
+            font-size: clamp(1.25rem, 5.2vw, 2.85rem);
             line-height: 1.15;
             background: linear-gradient(90deg, #00f3ff, #ffffff, #ffb703);
             -webkit-background-clip: text;
@@ -253,55 +199,43 @@
             text-shadow: 0 0 22px rgba(0, 243, 255, 0.5);
         }
         .mantra-mirror {
-            font-size: clamp(1.3rem, 5.4vw, 3rem);
+            font-size: clamp(1.25rem, 5.2vw, 2.85rem);
             line-height: 1.15;
             position: absolute;
             left: 0;
             right: 0;
-            top: 80%;
-            transform: scaleY(-0.6);
+            top: 78%;
+            transform: scaleY(-0.58);
             transform-origin: top center;
             background: linear-gradient(90deg, rgba(0,243,255,0.5), rgba(255,255,255,0.4), rgba(255,183,3,0.5));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            opacity: 0.35;
-            filter: blur(1.4px);
+            opacity: 0.36;
+            filter: blur(1.3px);
             -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
             mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
             pointer-events: none;
         }
 
-        /* Touch target mínimo de 44px para smartphones */
+        /* Touch targets mínimos de 44px */
         .touch-target {
             min-height: 44px;
             min-width: 44px;
-        }
-
-        /* Animación de entrada al hacer scroll */
-        .reveal-section {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-section.visible {
-            opacity: 1;
-            transform: translateY(0);
         }
 
         /* Modo Enfoque / Presentación */
         body.focus-mode .section-block {
             opacity: 0.22;
             filter: grayscale(40%);
-            transition: all 0.4s ease;
+            transition: all 0.35s ease;
         }
         body.focus-mode .section-block.active-focus {
             opacity: 1;
             filter: grayscale(0%);
-            transform: scale(1.01);
+            transform: scale(1.008);
         }
 
-        /* Canvas de partículas de fondo */
         #neon-particles {
             position: fixed;
             inset: 0;
@@ -311,8 +245,7 @@
             z-index: 0;
         }
 
-        /* Scrollbar personalizada */
-        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #05070d; }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #00f3ff, #b537f2);
@@ -320,62 +253,66 @@
         }
     </style>
 </head>
-<body class="cyber-grid tatami-vignette min-h-screen relative selection:bg-cyan-500 selection:text-slate-950">
+<body class="cyber-grid tatami-vignette relative selection:bg-cyan-500 selection:text-slate-950">
 
-    <!-- Canvas de Partículas Neón Flotantes -->
+    <!-- Partículas Neón Flotantes -->
     <canvas id="neon-particles"></canvas>
 
-    <!-- Barra Superior Compacta Mobile-First -->
-    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/90 border-b border-cyan-500/25 shadow-lg shadow-cyan-950/20">
-        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <!-- Logo / Indicador -->
+    <!-- Barra Superior Ultra-Compacta -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/90 border-b border-cyan-500/25 shadow-md">
+        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-1.5 flex items-center justify-between gap-2">
+            <!-- Logo / Escudo EJJ -->
             <a href="#inicio" class="flex items-center gap-2 touch-target">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_12px_#00f3ff] animate-pulse shrink-0"></span>
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 via-pink-500 to-purple-600 p-[1.5px] shadow-[0_0_10px_rgba(0,243,255,0.5)] shrink-0">
+                    <div class="w-full h-full bg-slate-950 rounded-[6px] flex items-center justify-center font-orbitron font-black text-[10px] text-cyan-300">
+                        EJJ
+                    </div>
+                </div>
                 <span class="font-orbitron font-bold text-xs sm:text-sm tracking-wider text-white">
                     EJJ <span class="text-cyan-400">GAMEPLAN</span>
                 </span>
             </a>
 
             <!-- Enlaces Desktop -->
-            <div class="hidden md:flex items-center gap-2 text-xs font-rajdhani font-semibold uppercase tracking-wider">
-                <a href="#round-1" class="px-3 py-2 rounded-xl bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">🥋 Round 1</a>
-                <a href="#round-2" class="px-3 py-2 rounded-xl bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">🔴 Round 2 & Puntos</a>
-                <a href="#checklist" class="px-3 py-2 rounded-xl bg-purple-500/10 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition">📌 Plan Domingo</a>
-                <a href="#reglas" class="px-3 py-2 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">⚠️ Reglas Oficiales</a>
-                <a href="#cierre" class="px-3 py-2 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-600/40 hover:border-cyan-400/50 transition">🔥 Cierre</a>
+            <div class="hidden md:flex items-center gap-1.5 text-xs font-rajdhani font-semibold uppercase tracking-wider">
+                <a href="#round-1" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">🥋 R1</a>
+                <a href="#round-2" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 transition">🔴 R2 & Pts</a>
+                <a href="#checklist" class="px-2.5 py-1.5 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/30 hover:bg-purple-500/25 transition">📌 7 Pasos</a>
+                <a href="#reglas" class="px-2.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">⚠️ Reglas</a>
+                <a href="#cierre" class="px-2.5 py-1.5 rounded-lg bg-slate-800/80 text-slate-200 border border-slate-600/40 hover:border-cyan-400/50 transition">🔥 Cierre</a>
             </div>
 
-            <!-- Acciones Rápidas: Modo Enfoque + Pantalla Completa -->
+            <!-- Botones Táctiles: Modo Enfoque + Pantalla Completa -->
             <div class="flex items-center gap-1.5">
-                <button id="toggleFocusBtn" onclick="toggleFocusMode()" class="touch-target px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-orbitron font-semibold tracking-wider bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 text-cyan-200 active:scale-95 transition flex items-center gap-1.5 cursor-pointer" title="Resalta una sección a la vez">
+                <button id="toggleFocusBtn" onclick="toggleFocusMode()" class="touch-target px-2.5 py-1 rounded-xl text-[11px] font-orbitron font-semibold tracking-wider bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/45 text-cyan-200 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-crosshairs text-cyan-400"></i>
                     <span id="focusBtnText">ENFOQUE: OFF</span>
                 </button>
-                <button onclick="toggleFullscreen()" class="touch-target px-2.5 py-1.5 rounded-xl text-xs bg-slate-900 border border-pink-500/40 text-pink-300 active:scale-95 transition flex items-center justify-center cursor-pointer" title="Pantalla completa">
+                <button onclick="toggleFullscreen()" class="touch-target px-2.5 py-1 rounded-xl text-xs bg-slate-900 border border-pink-500/45 text-pink-300 active:scale-95 transition flex items-center justify-center cursor-pointer" title="Pantalla completa">
                     <i class="fa-solid fa-expand"></i>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="relative z-10 max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8 pb-28 md:pb-20 space-y-10 sm:space-y-14">
+    <!-- CONTENIDO PRINCIPAL COMPACTO DESDE EL INICIO -->
+    <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-4 pb-24 md:pb-16 space-y-6 sm:space-y-10">
 
-        <!-- HERO HEADER CON TÍTULO REFLECTIVO -->
-        <section id="inicio" class="vice-perspective-floor text-center pt-2 pb-6 space-y-5">
-            <!-- Sol Retro Miami Sunset de fondo -->
-            <div class="mx-auto w-28 h-14 sm:w-36 sm:h-16 rounded-t-full bg-gradient-to-b from-amber-400 via-pink-500 to-purple-700 opacity-30 blur-md -mb-8 pointer-events-none"></div>
+        <!-- HERO ULTRA-COMPACTO ABOVE THE FOLD -->
+        <section id="inicio" class="vice-perspective-floor text-center pt-1 pb-2 space-y-2.5 sm:space-y-3.5">
+            <!-- Sol Retro Miami Sunset compacto -->
+            <div class="mx-auto w-24 h-10 sm:w-32 sm:h-12 rounded-t-full bg-gradient-to-b from-amber-400 via-pink-500 to-purple-700 opacity-30 blur-md -mb-6 pointer-events-none"></div>
 
-            <!-- Badge superior -->
-            <div class="relative z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/90 border border-pink-500/60 shadow-[0_0_24px_rgba(255,42,133,0.35)]">
-                <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
-                <span class="font-rajdhani font-bold text-[11px] sm:text-sm tracking-[0.16em] uppercase text-pink-300">
-                    BRIEFING OFICIAL • RYSKOMBAT AMATEUR
+            <!-- Badge superior compacto -->
+            <div class="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/90 border border-pink-500/60 shadow-[0_0_18px_rgba(255,42,133,0.35)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-ping"></span>
+                <span class="font-rajdhani font-bold text-[10px] sm:text-xs tracking-[0.14em] uppercase text-pink-300">
+                    CHARLA TÉCNICA | SUBMISSION AMATEUR
                 </span>
             </div>
 
             <!-- Título Principal con Reflejo Espejo -->
-            <div class="py-1 px-1">
+            <div class="px-1">
                 <div class="reflective-wrapper">
                     <h1 class="neon-title-main">
                         EJJ GAMEPLAN - RYSKOMBAT RULES
@@ -384,50 +321,34 @@
                         EJJ GAMEPLAN - RYSKOMBAT RULES
                     </div>
                 </div>
-                <div class="horizon-floor-glow mt-1.5"></div>
+                <div class="horizon-floor-glow"></div>
             </div>
 
-            <!-- Subtítulo Destacado -->
+            <!-- Subtítulo Estrategia para el domingo -->
             <div class="max-w-3xl mx-auto px-1">
-                <h2 class="font-rajdhani font-bold text-lg sm:text-3xl tracking-wide text-white leading-snug">
-                    CHARLA TÉCNICA – <span class="text-cyan-400 text-glow-cyan">Estrategia para el domingo</span>
-                    <span class="block sm:inline-block mt-1.5 sm:mt-0 sm:ml-2 px-3 py-0.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm sm:text-xl">
-                        Submission Amateur (2R x 3min)
+                <h2 class="font-rajdhani font-bold text-base sm:text-2xl tracking-wide text-white leading-tight">
+                    Estrategia para el domingo
+                    <span class="inline-block ml-1.5 px-2.5 py-0.5 rounded-lg bg-rose-500/20 border border-rose-500/45 text-rose-300 text-xs sm:text-lg">
+                        2R x 3min
                     </span>
                 </h2>
             </div>
 
-            <!-- Badges de Estructura de Combate -->
-            <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-3xl mx-auto pt-1">
-                <div class="neon-card rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center">
-                    <span class="text-[10px] sm:text-xs font-rajdhani uppercase tracking-wider text-slate-400">Formato</span>
-                    <span class="font-orbitron font-extrabold text-base sm:text-2xl text-cyan-400 text-glow-cyan mt-0.5">2 ROUNDS</span>
-                    <span class="text-[10px] sm:text-xs text-slate-300 mt-0.5">Plan distinto</span>
-                </div>
-                <div class="neon-card rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center">
-                    <span class="text-[10px] sm:text-xs font-rajdhani uppercase tracking-wider text-slate-400">Tiempo</span>
-                    <span class="font-orbitron font-extrabold text-base sm:text-2xl text-purple-400 text-glow-purple mt-0.5">3 MIN</span>
-                    <span class="text-[10px] sm:text-xs text-slate-300 mt-0.5">Por round</span>
-                </div>
-                <div class="neon-card rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center">
-                    <span class="text-[10px] sm:text-xs font-rajdhani uppercase tracking-wider text-slate-400">Clave</span>
-                    <span class="font-orbitron font-extrabold text-sm sm:text-2xl text-amber-400 text-glow-gold mt-0.5">CABEZA</span>
-                    <span class="text-[10px] sm:text-xs text-slate-300 mt-0.5">Cero improviso</span>
-                </div>
-            </div>
-
-            <!-- BLOQUE 1: INTRODUCCIÓN -->
-            <div class="section-block active-focus neon-card rounded-3xl p-5 sm:p-8 text-left border-l-4 border-l-cyan-400 max-w-4xl mx-auto relative overflow-hidden" onclick="setFocus(this)">
-                <div class="flex items-center gap-2 mb-3">
-                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-orbitron text-[11px] font-bold tracking-wider">
-                        00 // MENTALIDAD Y PLAN
+            <!-- BLOQUE DE ARRANQUE DE LA CHARLA (VISIBLE DE INMEDIATO SIN SCROLL) -->
+            <div class="section-block active-focus neon-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-left border-l-4 border-l-cyan-400 max-w-4xl mx-auto relative overflow-hidden" onclick="setFocus(this)">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-orbitron text-[10px] font-bold tracking-wider">
+                        00 // PLAN DE COMBATE
+                    </span>
+                    <span class="text-[10px] sm:text-xs font-rajdhani font-bold uppercase tracking-wider text-amber-300">
+                        ⚡ Cero improvisación
                     </span>
                 </div>
-                <div class="space-y-3.5 text-sm sm:text-lg leading-relaxed text-slate-200">
+                <div class="space-y-2.5 text-xs sm:text-base leading-relaxed text-slate-200">
                     <p>
                         Quiero que el domingo tengan muy claro cómo vamos a plantear las luchas. <strong class="text-cyan-300 font-semibold">No quiero que salgan a improvisar ni que gasten energía sin sentido.</strong> Quiero que cada uno tenga un plan y sepa qué hacer en cada round.
                     </p>
-                    <p class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-cyan-500/30 font-medium text-white">
+                    <p class="p-2.5 sm:p-3.5 rounded-xl bg-slate-900/90 border border-cyan-500/35 font-medium text-white">
                         Tenemos <span class="text-cyan-400 font-bold">dos rounds de 3 minutos</span> y quiero que los trabajen de manera diferente.
                     </p>
                 </div>
@@ -435,25 +356,25 @@
         </section>
 
         <!-- SECCIÓN 2: PRIMER ROUND -->
-        <section id="round-1" class="section-block reveal-section neon-card rounded-3xl p-5 sm:p-9 relative overflow-hidden" onclick="setFocus(this)">
-            <div class="pb-5 border-b border-cyan-500/20">
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-orbitron text-[11px] font-bold mb-2">
+        <section id="round-1" class="section-block neon-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden" onclick="setFocus(this)">
+            <div class="pb-3.5 border-b border-cyan-500/25">
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-orbitron text-[10px] font-bold mb-1.5">
                     ROUND 01 • MINUTOS 0:00 – 3:00
                 </div>
-                <h3 class="font-orbitron font-extrabold text-xl sm:text-3xl text-white tracking-wide flex items-start sm:items-center gap-2.5">
-                    <span class="text-2xl sm:text-3xl">🥋</span>
+                <h3 class="font-orbitron font-extrabold text-lg sm:text-2xl text-white tracking-wide flex items-start sm:items-center gap-2">
+                    <span class="text-xl sm:text-2xl">🥋</span>
                     <span>PRIMER ROUND: <span class="text-cyan-400 text-glow-cyan">BUSCAR LA FINALIZACIÓN</span></span>
                 </h3>
             </div>
 
-            <div class="mt-5 space-y-3.5 text-sm sm:text-lg leading-relaxed text-slate-200">
+            <div class="mt-4 space-y-3 text-sm sm:text-base leading-relaxed text-slate-200">
                 <p>
                     En el primer round quiero que busquen finalizar la pelea, pero que lo hagan <strong class="text-cyan-300">inteligentemente</strong>.
                 </p>
                 <p>
                     No quiero que se queden dos minutos haciendo fuerza sobre un submission hold que no está funcionando o de baja efectividad. <strong class="text-white">Si ven que una sumisión no progresa, quiero que sepan soltar, cambiar de posición y volver a construir el ataque.</strong>
                 </p>
-                <p class="p-3.5 sm:p-4 rounded-2xl bg-cyan-950/35 border border-cyan-500/35 text-cyan-100 font-medium">
+                <p class="p-3 sm:p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-cyan-100 font-medium">
                     ⚡ No quiero que quemen toda la nafta en el primer intento de finalización.
                 </p>
                 <p>
@@ -462,67 +383,67 @@
             </div>
 
             <!-- Arsenal de 8 Finalizaciones Efectivas -->
-            <div class="mt-6 pt-5 border-t border-cyan-500/25">
-                <div class="text-[11px] sm:text-xs font-orbitron uppercase tracking-wider text-cyan-300 mb-3.5 flex flex-wrap items-center justify-between gap-2">
-                    <span class="flex items-center gap-2">
+            <div class="mt-5 pt-4 border-t border-cyan-500/25">
+                <div class="text-[11px] sm:text-xs font-orbitron uppercase tracking-wider text-cyan-300 mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span class="flex items-center gap-1.5">
                         <i class="fa-solid fa-bullseye text-pink-400"></i>
                         <span>8 Finalizaciones Efectivas para Arriesgar Nafta:</span>
                     </span>
-                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px]">
-                        100% LEGALES EN AMATEUR
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px]">
+                        100% LEGALES AMATEUR
                     </span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-cyan-300">RNC</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Mataleón / Espalda</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Mataleón / Espalda</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-pink-300">TRIÁNGULO</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Estrangulación piernas</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Estrangulación piernas</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-cyan-300">DARCE</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Presión brazo-cuello</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Presión brazo-cuello</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-pink-300">ARMBAR</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Llave brazo recta</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Llave brazo recta</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-pink-300">GUILLOTINA</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Cierre frontal rápido</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Cierre frontal rápido</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-cyan-300">ANACONDA</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Gator roll / frente</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Gator roll / frente</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-pink-500/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-pink-300">KIMURA</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Control y hombro</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Control y hombro</p>
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-cyan-400/45 text-center">
                         <span class="font-orbitron font-bold text-xs sm:text-sm text-cyan-300">KATA GATAME</span>
-                        <p class="text-[10px] sm:text-[11px] text-slate-400 mt-0.5">Arm-triangle</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Arm-triangle</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SECCIÓN 3: SEGUNDO ROUND Y SISTEMA DE PUNTUACIÓN -->
-        <section id="round-2" class="section-block reveal-section neon-card neon-card-magenta rounded-3xl p-5 sm:p-9 relative overflow-hidden" onclick="setFocus(this)">
-            <div class="pb-5 border-b border-rose-500/25">
-                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-500/50 text-rose-300 font-orbitron text-[11px] font-bold mb-2">
+        <section id="round-2" class="section-block neon-card neon-card-magenta rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden" onclick="setFocus(this)">
+            <div class="pb-3.5 border-b border-rose-500/25">
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/50 text-rose-300 font-orbitron text-[10px] font-bold mb-1.5">
                     ROUND 02 • ROUND ESTRATÉGICO CLAVE
                 </div>
-                <h3 class="font-orbitron font-extrabold text-xl sm:text-3xl text-white tracking-wide flex items-start sm:items-center gap-2.5">
-                    <span class="text-2xl sm:text-3xl">🔴</span>
+                <h3 class="font-orbitron font-extrabold text-lg sm:text-2xl text-white tracking-wide flex items-start sm:items-center gap-2">
+                    <span class="text-xl sm:text-2xl">🔴</span>
                     <span>SEGUNDO ROUND: <span class="text-rose-400 text-glow-magenta">DERRIBAR, QUEDAR ARRIBA Y SUMAR PUNTOS</span></span>
                 </h3>
             </div>
 
-            <div class="mt-5 space-y-3.5 text-sm sm:text-lg leading-relaxed text-slate-200">
-                <p class="p-3.5 sm:p-4 rounded-2xl bg-rose-950/40 border border-rose-500/40 text-rose-100 font-semibold">
+            <div class="mt-4 space-y-3 text-sm sm:text-base leading-relaxed text-slate-200">
+                <p class="p-3 sm:p-3.5 rounded-xl bg-rose-950/45 border border-rose-500/45 text-rose-100 font-semibold">
                     Para mí, este es el round más importante desde el punto de vista estratégico.
                 </p>
                 <p>
@@ -534,85 +455,85 @@
             </div>
 
             <!-- SIMULADOR DE PUNTOS TÁCTIL -->
-            <div class="my-6 p-4 sm:p-6 rounded-2xl bg-slate-950/90 border border-rose-500/35">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div class="my-5 p-3.5 sm:p-5 rounded-2xl bg-slate-950/95 border border-rose-500/35">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3.5">
                     <div>
-                        <h4 class="font-orbitron font-bold text-base sm:text-xl text-white flex items-center gap-2">
+                        <h4 class="font-orbitron font-bold text-sm sm:text-lg text-white flex items-center gap-2">
                             <i class="fa-solid fa-trophy text-amber-400"></i>
-                            <span>EL SISTEMA DE PUNTUACIÓN</span>
+                            <span>SISTEMA DE PUNTUACIÓN</span>
                         </h4>
-                        <p class="text-xs text-slate-400">Toca cada posición para sumar puntos</p>
+                        <p class="text-[11px] text-slate-400">Toca cada posición para sumar puntos</p>
                     </div>
 
-                    <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900 px-3.5 py-2 rounded-2xl border border-amber-400/50">
+                    <div class="flex items-center justify-between sm:justify-end gap-3 bg-slate-900 px-3 py-1.5 rounded-xl border border-amber-400/50">
                         <div>
-                            <div class="text-[10px] font-orbitron uppercase tracking-wider text-amber-300">Marcador</div>
-                            <div class="font-orbitron font-black text-xl sm:text-2xl text-amber-400 text-glow-gold">
+                            <div class="text-[9px] font-orbitron uppercase tracking-wider text-amber-300">Marcador</div>
+                            <div class="font-orbitron font-black text-lg sm:text-xl text-amber-400 text-glow-gold">
                                 <span id="simScore">0</span> <span class="text-xs font-normal text-slate-300">PTS</span>
                             </div>
                         </div>
-                        <button onclick="resetScore(event)" class="touch-target px-3 py-1.5 rounded-xl bg-slate-800 active:bg-rose-500/30 text-slate-200 border border-slate-600 text-xs font-rajdhani font-bold uppercase cursor-pointer">
+                        <button onclick="resetScore(event)" class="touch-target px-3 py-1 rounded-lg bg-slate-800 active:bg-rose-500/30 text-slate-200 border border-slate-600 text-xs font-rajdhani font-bold uppercase cursor-pointer">
                             Reset
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
-                    <button onclick="addScore(2, 'Derribo', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-2">
+                    <button onclick="addScore(2, 'Derribo', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Derribo</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Takedown</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Derribo</span>
+                            <span class="text-[10px] text-slate-400">Takedown</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-cyan-400 text-glow-cyan">+2</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-cyan-400 text-glow-cyan">+2</span>
                     </button>
 
-                    <button onclick="addScore(2, 'Raspaje', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                    <button onclick="addScore(2, 'Raspaje', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Raspaje</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Sweep</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Raspaje</span>
+                            <span class="text-[10px] text-slate-400">Sweep</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-cyan-400 text-glow-cyan">+2</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-cyan-400 text-glow-cyan">+2</span>
                     </button>
 
-                    <button onclick="addScore(2, 'Knee on Belly', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                    <button onclick="addScore(2, 'Knee on Belly', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-cyan-500/35 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Knee on Belly</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Rodilla abdomen</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Knee on Belly</span>
+                            <span class="text-[10px] text-slate-400">Rodilla abdomen</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-cyan-400 text-glow-cyan">+2</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-cyan-400 text-glow-cyan">+2</span>
                     </button>
 
-                    <button onclick="addScore(3, 'Pasaje de guardia', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-purple-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                    <button onclick="addScore(3, 'Pasaje de guardia', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-purple-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Pasaje</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Guard pass</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Pasaje guardia</span>
+                            <span class="text-[10px] text-slate-400">Guard pass</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-purple-400 text-glow-purple">+3</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-purple-400 text-glow-purple">+3</span>
                     </button>
 
-                    <button onclick="addScore(4, 'Montada', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-amber-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                    <button onclick="addScore(4, 'Montada', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-amber-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Montada</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Mount</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Montada</span>
+                            <span class="text-[10px] text-slate-400">Mount</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-amber-400 text-glow-gold">+4</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-amber-400 text-glow-gold">+4</span>
                     </button>
 
-                    <button onclick="addScore(4, 'Espalda', event)" class="touch-target p-3 sm:p-4 rounded-xl bg-slate-900/95 border border-amber-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
+                    <button onclick="addScore(4, 'Espalda', event)" class="touch-target p-2.5 sm:p-3.5 rounded-xl bg-slate-900/95 border border-amber-500/45 active:scale-95 transition text-left flex items-center justify-between cursor-pointer">
                         <div>
-                            <span class="font-rajdhani font-bold text-base sm:text-lg text-white block leading-tight">Espalda</span>
-                            <span class="text-[10px] sm:text-xs text-slate-400">Back control</span>
+                            <span class="font-rajdhani font-bold text-sm sm:text-base text-white block leading-tight">Espalda</span>
+                            <span class="text-[10px] text-slate-400">Back control</span>
                         </div>
-                        <span class="font-orbitron font-black text-xl sm:text-2xl text-amber-400 text-glow-gold">+4</span>
+                        <span class="font-orbitron font-black text-lg sm:text-xl text-amber-400 text-glow-gold">+4</span>
                     </button>
                 </div>
 
-                <div id="scoreHistory" class="mt-3 text-xs text-slate-400 font-rajdhani min-h-[1.25rem]">
+                <div id="scoreHistory" class="mt-2.5 text-[11px] text-slate-400 font-rajdhani min-h-[1.1rem]">
                     Secuencia: <span class="text-slate-500 italic">Derribo (+2) → Pasaje (+3) → Montada (+4) = 9 pts</span>
                 </div>
             </div>
 
-            <div class="space-y-3.5 text-sm sm:text-lg leading-relaxed text-slate-200">
+            <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-200">
                 <p>
                     Quiero que entiendan que <strong class="text-white">no alcanza con derribar</strong>. Después del derribo hay que consolidar la posición, controlar las caderas, distribuir el peso y hacer que el otro tenga que trabajar para escapar.
                 </p>
@@ -622,235 +543,268 @@
                 <p>
                     Quiero que busquen las posiciones que más puntúan: <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">pasaje</span>, <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">montada</span> y <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">espalda</span>.
                 </p>
-                <p class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border-l-4 border-l-rose-500 text-slate-100">
+                <p class="p-3 sm:p-3.5 rounded-xl bg-slate-900/90 border-l-4 border-l-rose-500 text-slate-100">
                     Si tenemos la oportunidad de finalizar, perfecto. Pero no quiero que sacrifiquen una posición dominante por perseguir una sumisión que no está cerrada.
                 </p>
             </div>
         </section>
 
-        <!-- SECCIÓN 4: ¿QUÉ QUIERO QUE HAGAN EL DOMINGO? -->
-        <section id="checklist" class="section-block reveal-section neon-card rounded-3xl p-5 sm:p-9 relative overflow-hidden" onclick="setFocus(this)">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-purple-500/25">
-                <h3 class="font-orbitron font-extrabold text-xl sm:text-3xl text-white tracking-wide flex items-center gap-2.5">
-                    <span class="text-2xl sm:text-3xl">📌</span>
+        <!-- SECCIÓN 4: ¿QUÉ QUIERO QUE HAGAN EL DOMINGO? (7 PASOS INTERACTIVOS) -->
+        <section id="checklist" class="section-block neon-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden" onclick="setFocus(this)">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3.5 border-b border-purple-500/25">
+                <h3 class="font-orbitron font-extrabold text-lg sm:text-2xl text-white tracking-wide flex items-center gap-2">
+                    <span class="text-xl sm:text-2xl">📌</span>
                     <span>¿QUÉ QUIERO QUE HAGAN <span class="text-purple-400 text-glow-purple">EL DOMINGO?</span></span>
                 </h3>
-                <span class="text-[11px] font-rajdhani uppercase tracking-widest text-purple-300 bg-purple-500/15 border border-purple-400/30 px-3 py-1 rounded-full self-start">
-                    7 Pasos de Ejecución
+                <span class="text-[10px] font-rajdhani uppercase tracking-widest text-purple-300 bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 rounded-full self-start">
+                    Toca cada paso para marcar
                 </span>
             </div>
 
-            <div class="mt-5 grid grid-cols-1 gap-2.5">
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">1</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Salir a luchar de pie.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">2</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Buscar el derribo.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-500/20 border border-purple-400/50 text-purple-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">3</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Quedar arriba y estabilizar.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-purple-500/20 border border-purple-400/50 text-purple-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">4</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Pasar la guardia.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">5</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Progresar a montada o espalda.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-700/70 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">6</span>
-                    <span class="text-sm sm:text-lg font-medium text-white">Mantener el control y seguir sumando.</span>
-                </div>
-                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900/85 border border-rose-500/45 flex items-center gap-3.5">
-                    <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-300 font-orbitron font-black text-sm flex items-center justify-center shrink-0">7</span>
-                    <span class="text-sm sm:text-lg font-semibold text-rose-200">No regalar posiciones por atacar desesperadamente.</span>
-                </div>
+            <div class="mt-4 grid grid-cols-1 gap-2">
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">1</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Salir a luchar de pie.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">2</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Buscar el derribo.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/50 text-purple-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">3</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Quedar arriba y estabilizar.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/50 text-purple-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">4</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Pasar la guardia.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">5</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Progresar a montada o espalda.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-slate-700/70 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">6</span>
+                        <span class="text-sm sm:text-base font-medium text-white">Mantener el control y seguir sumando.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
+
+                <button type="button" onclick="toggleStep(this, event)" class="touch-target step-item w-full text-left p-3 rounded-xl bg-slate-900/90 border border-rose-500/45 flex items-center justify-between gap-3 active:scale-[0.99] transition cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-300 font-orbitron font-black text-xs flex items-center justify-center shrink-0">7</span>
+                        <span class="text-sm sm:text-base font-semibold text-rose-200">No regalar posiciones por atacar desesperadamente.</span>
+                    </div>
+                    <i class="fa-regular fa-circle-check text-slate-600 text-lg step-check"></i>
+                </button>
             </div>
 
-            <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-cyan-950/40 border border-cyan-500/35 text-sm sm:text-lg text-slate-200 leading-relaxed">
+            <div class="mt-4 p-3.5 rounded-xl bg-gradient-to-r from-slate-900 to-cyan-950/45 border border-cyan-500/35 text-sm sm:text-base text-slate-200 leading-relaxed">
                 <p>
                     Si el rival nos derriba, tenemos que trabajar para recuperar la posición. El <strong class="text-cyan-300">raspaje también suma 2 puntos</strong>, pero nuestra estrategia principal es ser nosotros quienes derriben.
                 </p>
             </div>
         </section>
 
-        <!-- SECCIÓN 5: REGLAMENTO OFICIAL RYSKOMBAT AMATEUR (TABLA EXACTA DE LA IMAGEN) -->
-        <section id="reglas" class="section-block reveal-section neon-card neon-card-gold rounded-3xl p-5 sm:p-9 relative overflow-hidden" onclick="setFocus(this)">
-            <div class="pb-5 border-b border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="text-2xl sm:text-3xl">⚠️</span>
+        <!-- SECCIÓN 5: REGLAMENTO OFICIAL RYSKOMBAT AMATEUR -->
+        <section id="reglas" class="section-block neon-card neon-card-gold rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden" onclick="setFocus(this)">
+            <div class="pb-3.5 border-b border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl sm:text-2xl">⚠️</span>
                     <div>
-                        <h3 class="font-orbitron font-extrabold text-xl sm:text-3xl text-amber-400 text-glow-gold tracking-wide">
-                            REGLAS RYSKOMBAT AMATEUR
+                        <h3 class="font-orbitron font-extrabold text-lg sm:text-2xl text-amber-400 text-glow-gold tracking-wide">
+                            REGLAMENTO RYSKOMBAT AMATEUR
                         </h3>
-                        <p class="text-xs sm:text-sm text-slate-300">Reglamento Oficial Submission (basado en ADCC • 2R x 3min)</p>
+                        <p class="text-[11px] sm:text-xs text-slate-300">Basado en reglamento ADCC • 2R x 3min</p>
                     </div>
                 </div>
 
-                <!-- Pestañas Táctiles Prohibidas vs Permitidas para consulta rápida en smartphone -->
-                <div class="flex rounded-xl bg-slate-950 p-1 border border-slate-700 self-start sm:self-auto w-full sm:w-auto">
-                    <button id="tabProhibidasBtn" onclick="switchRulesTab('prohibidas', event)" class="touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold bg-rose-600 text-white shadow-[0_0_12px_rgba(225,29,72,0.6)] transition cursor-pointer">
+                <!-- Pestañas Táctiles Prohibidas vs Permitidas -->
+                <div class="flex rounded-xl bg-slate-950 p-1 border border-slate-700 w-full sm:w-auto">
+                    <button id="tabProhibidasBtn" onclick="switchRulesTab('prohibidas', event)" class="touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold bg-rose-600 text-white shadow-[0_0_12px_rgba(225,29,72,0.6)] transition cursor-pointer">
                         🚫 PROHIBIDAS (11)
                     </button>
-                    <button id="tabPermitidasBtn" onclick="switchRulesTab('permitidas', event)" class="touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold text-slate-300 hover:text-emerald-300 transition cursor-pointer">
+                    <button id="tabPermitidasBtn" onclick="switchRulesTab('permitidas', event)" class="touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold text-slate-300 hover:text-emerald-300 transition cursor-pointer">
                         ✅ PERMITIDAS (15)
                     </button>
                 </div>
             </div>
 
-            <!-- CONTENIDO PESTAÑA 1: PROHIBIDAS EN AMATEUR (ROJO OFICIAL RYSKOMBAT) -->
-            <div id="rulesProhibidasPanel" class="mt-5 space-y-4">
-                <div class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-500/50 text-xs sm:text-sm text-rose-200 flex items-center gap-2.5">
-                    <i class="fa-solid fa-skull-crossbones text-rose-400 text-base shrink-0"></i>
-                    <span><strong>ATENCIÓN AMATEUR (2R x 3min):</strong> Todas estas técnicas y acciones están en <strong class="text-rose-400 underline">ROJO (PROHIBIDAS)</strong> en la tabla oficial RyskCombat:</span>
+            <!-- PESTAÑA 1: PROHIBIDAS EN AMATEUR -->
+            <div id="rulesProhibidasPanel" class="mt-4 space-y-3">
+                <div class="p-3 rounded-xl bg-rose-950/45 border border-rose-500/50 text-xs text-rose-200 flex items-center gap-2">
+                    <i class="fa-solid fa-skull-crossbones text-rose-400 text-sm shrink-0"></i>
+                    <span><strong>PROHIBIDO EN AMATEUR (2R x 3min):</strong> Cualquiera de estas acciones implica descalificación o penalización directa:</span>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <!-- Acciones de guardia prohibidas -->
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Llamar a la guardia</div>
-                            <div class="text-xs text-rose-300">Saltar, llamar o sentarse voluntariamente</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Llamar a la guardia</div>
+                            <div class="text-[11px] text-rose-300">Saltar, llamar o sentarse voluntariamente</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Doble guard pull</div>
-                            <div class="text-xs text-rose-300">Caer ambos a guardia simultáneamente</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Doble guard pull</div>
+                            <div class="text-[11px] text-rose-300">Caer ambos a guardia a la vez</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <!-- Llaves de piernas / rodillas prohibidas -->
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Heel Hook (llave de tobillo)</div>
-                            <div class="text-xs text-slate-400">Solo permitido en Pro</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Heel Hook (llave de tobillo)</div>
+                            <div class="text-[11px] text-slate-400">Solo permitido en Pro</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Knee Reaping</div>
-                            <div class="text-xs text-slate-400">Cruzar la pierna hacia adentro</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Knee Reaping</div>
+                            <div class="text-[11px] text-slate-400">Cruzar la pierna hacia adentro</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Llave de Rodilla (Kneebar)</div>
-                            <div class="text-xs text-slate-400">Hiperextensión de rodilla</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Llave de Rodilla (Kneebar)</div>
+                            <div class="text-[11px] text-slate-400">Palanca recta de rodilla</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Americana de Pie (Toe Hold)</div>
-                            <div class="text-xs text-slate-400">Torsión de tobillo/pie</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Americana de Pie (Toe Hold)</div>
+                            <div class="text-[11px] text-slate-400">Torsión de tobillo/pie</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <!-- Slicers, Wristlocks, Cervicales e Impactos -->
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Biceps / Calf Slicer</div>
-                            <div class="text-xs text-slate-400">Compresión muscular</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Biceps / Calf Slicer</div>
+                            <div class="text-[11px] text-slate-400">Compresión muscular</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Mano de vaca (Wristlock)</div>
-                            <div class="text-xs text-slate-400">Palanca de muñeca</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Mano de vaca (Wristlock)</div>
+                            <div class="text-[11px] text-slate-400">Palanca de muñeca</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Twister / Silla Eléctrica / Banana Split</div>
-                            <div class="text-xs text-slate-400">Torsiones espinales y apertura</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Twister / Silla Eléctrica / Banana Split</div>
+                            <div class="text-[11px] text-slate-400">Torsiones espinales y apertura</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-xl bg-slate-950/90 border-l-4 border-l-rose-500 border border-rose-500/30 flex items-center justify-between gap-2">
                         <div>
-                            <div class="font-rajdhani font-bold text-base sm:text-lg text-white">Suplex & Slam / Bate estaca</div>
-                            <div class="text-xs text-slate-400">Proyecciones de alto impacto / azote</div>
+                            <div class="font-rajdhani font-bold text-sm sm:text-base text-white">Suplex & Slam / Bate estaca</div>
+                            <div class="text-[11px] text-slate-400">Proyecciones de impacto / azote</div>
                         </div>
-                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[10px] font-bold shrink-0">PROHIBIDO</span>
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-orbitron text-[9px] font-bold shrink-0">ROJO</span>
                     </div>
                 </div>
             </div>
 
-            <!-- CONTENIDO PESTAÑA 2: PERMITIDAS EN AMATEUR (VERDE OFICIAL RYSKOMBAT) -->
-            <div id="rulesPermitidasPanel" class="hidden mt-5 space-y-4">
-                <div class="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-500/50 text-xs sm:text-sm text-emerald-200 flex items-center gap-2.5">
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
-                    <span><strong>TÉCNICAS LEGALES EN AMATEUR (VERDE):</strong> Listado oficial habilitado en RyskCombat Amateur (2R x 3min):</span>
+            <!-- PESTAÑA 2: PERMITIDAS EN AMATEUR -->
+            <div id="rulesPermitidasPanel" class="hidden mt-4 space-y-3">
+                <div class="p-3 rounded-xl bg-emerald-950/45 border border-emerald-500/50 text-xs text-emerald-200 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-sm shrink-0"></i>
+                    <span><strong>TÉCNICAS LEGALES EN AMATEUR (VERDE):</strong> 15 sumisiones habilitadas en RyskCombat Amateur:</span>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Americana
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Llave de Brazo Recta
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Mataleón (RNC)
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Guillotina
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Omoplata
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Kimura
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Ezequiel
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Buggy Choke
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Tapar la boca
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Baratoplata / Tarikoplata
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
                         <span class="text-emerald-400">✔</span> Llave de pie recta (Botinha)
                     </div>
-                    <div class="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm sm:text-base flex items-center gap-2">
-                        <span class="text-emerald-400">✔</span> Triángulo / Darce / Anaconda / Kata Gatame
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
+                        <span class="text-emerald-400">✔</span> Triángulo
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
+                        <span class="text-emerald-400">✔</span> Darce
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
+                        <span class="text-emerald-400">✔</span> Anaconda
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-emerald-200 font-rajdhani font-bold text-sm flex items-center gap-1.5">
+                        <span class="text-emerald-400">✔</span> Kata Gatame
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- SECCIÓN 6: CIERRE MOTIVACIONAL Y RESUMEN TÁCTICO -->
-        <section id="cierre" class="section-block reveal-section neon-card rounded-3xl p-5 sm:p-10 relative overflow-hidden border-2 border-cyan-400/40 shadow-[0_0_50px_rgba(0,243,255,0.15)]" onclick="setFocus(this)">
-            <div class="relative z-10 space-y-5 text-sm sm:text-lg leading-relaxed text-slate-200">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-orbitron text-[11px] font-bold">
-                    <i class="fa-solid fa-fire"></i> RESUMEN FINAL & MENTALIDAD DE CAMPEÓN
+        <section id="cierre" class="section-block neon-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 relative overflow-hidden border-2 border-cyan-400/45 shadow-[0_0_40px_rgba(0,243,255,0.16)]" onclick="setFocus(this)">
+            <div class="relative z-10 space-y-4 text-sm sm:text-base leading-relaxed text-slate-200">
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-orbitron text-[10px] font-bold">
+                    <i class="fa-solid fa-fire"></i> RESUMEN FINAL & MENTALIDAD
                 </div>
 
-                <p class="text-lg sm:text-2xl font-rajdhani font-bold text-white">
+                <p class="text-base sm:text-xl font-rajdhani font-bold text-white">
                     Quiero que el domingo compitan con cabeza.
                 </p>
 
@@ -863,46 +817,46 @@
                 </p>
 
                 <!-- Síntesis de los 2 Rounds -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-3">
-                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-cyan-400/40 flex flex-col justify-between gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-2">
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-400/40 flex flex-col justify-between gap-2.5">
                         <div>
-                            <div class="text-xs font-orbitron font-bold text-cyan-400 uppercase mb-1">Síntesis Round 1</div>
-                            <p class="text-slate-100 text-sm sm:text-base">
+                            <div class="text-[11px] font-orbitron font-bold text-cyan-400 uppercase mb-1">Síntesis Round 1</div>
+                            <p class="text-slate-100 text-xs sm:text-sm">
                                 El primer round es para buscar la finalización sin hipotecar toda la energía, tiene que ser un Submission hold efectivo para arriesgar nafta:
                             </p>
                         </div>
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[11px] font-bold">RNC</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[11px] font-bold">Triángulo</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[11px] font-bold">Darce</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[11px] font-bold">Armbar</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[11px] font-bold">Guillotina</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[11px] font-bold">Anaconda</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[11px] font-bold">Kimura</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[11px] font-bold">Kata Gatame</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[10px] font-bold">RNC</span>
+                            <span class="px-2 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[10px] font-bold">Triángulo</span>
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[10px] font-bold">Darce</span>
+                            <span class="px-2 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[10px] font-bold">Armbar</span>
+                            <span class="px-2 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[10px] font-bold">Guillotina</span>
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[10px] font-bold">Anaconda</span>
+                            <span class="px-2 py-0.5 rounded-md bg-pink-500/15 border border-pink-400/45 text-pink-300 font-orbitron text-[10px] font-bold">Kimura</span>
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 font-orbitron text-[10px] font-bold">Kata Gatame</span>
                         </div>
                     </div>
-                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-rose-500/45 flex flex-col justify-center">
-                        <div class="text-xs font-orbitron font-bold text-rose-400 uppercase mb-1">Síntesis Round 2</div>
-                        <p class="text-slate-100 text-sm sm:text-base">
+                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-rose-500/45 flex flex-col justify-center">
+                        <div class="text-[11px] font-orbitron font-bold text-rose-400 uppercase mb-1">Síntesis Round 2</div>
+                        <p class="text-slate-100 text-xs sm:text-sm">
                             El segundo es para imponer nuestro juego, <strong class="text-rose-300">derribar, quedar en top position y sumar puntos</strong>.
                         </p>
                     </div>
                 </div>
 
                 <!-- LOS 3 MANDAMIENTOS EN NEÓN -->
-                <div class="p-4 sm:p-6 rounded-2xl bg-slate-950/95 border border-rose-500/50 shadow-[0_0_30px_rgba(255,0,85,0.2)] text-center">
-                    <p class="font-orbitron font-extrabold text-base sm:text-2xl text-rose-400 text-glow-magenta tracking-wide leading-snug">
+                <div class="p-3.5 sm:p-5 rounded-2xl bg-slate-950/95 border border-rose-500/55 shadow-[0_0_25px_rgba(255,0,85,0.22)] text-center">
+                    <p class="font-orbitron font-extrabold text-sm sm:text-xl text-rose-400 text-glow-magenta tracking-wide leading-snug">
                         No llamamos a la guardia. No regalamos la posición. No gastamos energía innecesariamente.
                     </p>
                 </div>
 
-                <p class="text-center text-base sm:text-xl text-slate-100 font-medium pt-1">
+                <p class="text-center text-sm sm:text-lg text-slate-100 font-medium">
                     Quiero que sean ustedes los que decidan dónde se desarrolla la lucha.
                 </p>
 
                 <!-- LEMA FINAL GIGANTE CON EFECTO REFLECTIVO NEÓN -->
-                <div class="text-center pt-4 pb-7">
+                <div class="text-center pt-2 pb-6">
                     <div class="mantra-reflective">
                         <div class="mantra-main font-orbitron font-black tracking-wider uppercase">
                             DERRIBAR. CONTROLAR. DOMINAR.
@@ -915,7 +869,7 @@
 
                 <!-- Frase de cierre -->
                 <div class="text-center pt-2 border-t border-cyan-500/20">
-                    <p class="font-rajdhani font-bold text-lg sm:text-2xl text-cyan-300 text-glow-cyan tracking-wide">
+                    <p class="font-rajdhani font-bold text-base sm:text-xl text-cyan-300 text-glow-cyan tracking-wide">
                         Luchen con inteligencia y impongan su Jiu Jitsu por sobre el oponente.
                     </p>
                 </div>
@@ -924,56 +878,44 @@
 
     </main>
 
-    <!-- Barra de Navegación Inferior Táctil Exclusiva para Smartphones (App-Like Bottom Dock) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950/95 backdrop-blur-xl border-t border-cyan-500/30 px-1.5 py-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] shadow-[0_-8px_25px_rgba(0,0,0,0.85)]">
-        <div class="grid grid-cols-5 gap-1 text-center">
+    <!-- Dock Inferior Táctil para Smartphones -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-slate-950/95 backdrop-blur-xl border-t border-cyan-500/35 px-1 py-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] shadow-[0_-6px_22px_rgba(0,0,0,0.9)]">
+        <div class="grid grid-cols-6 gap-0.5 text-center">
+            <a href="#inicio" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-slate-200 active:bg-cyan-500/20 transition">
+                <span class="text-xs leading-none">🏠</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">INICIO</span>
+            </a>
             <a href="#round-1" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-cyan-300 active:bg-cyan-500/20 transition">
-                <span class="text-sm leading-none">🥋</span>
-                <span class="font-orbitron text-[9px] font-bold mt-1">R1</span>
+                <span class="text-xs leading-none">🥋</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">R1</span>
             </a>
             <a href="#round-2" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-rose-300 active:bg-rose-500/20 transition">
-                <span class="text-sm leading-none">🔴</span>
-                <span class="font-orbitron text-[9px] font-bold mt-1">R2 PTS</span>
+                <span class="text-xs leading-none">🔴</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">R2 PTS</span>
             </a>
             <a href="#checklist" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-purple-300 active:bg-purple-500/20 transition">
-                <span class="text-sm leading-none">📌</span>
-                <span class="font-orbitron text-[9px] font-bold mt-1">7 PASOS</span>
+                <span class="text-xs leading-none">📌</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">7 PASOS</span>
             </a>
             <a href="#reglas" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-amber-300 active:bg-amber-500/20 transition">
-                <span class="text-sm leading-none">⚠️</span>
-                <span class="font-orbitron text-[9px] font-bold mt-1">REGLAS</span>
+                <span class="text-xs leading-none">⚠️</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">REGLAS</span>
             </a>
             <a href="#cierre" class="touch-target flex flex-col items-center justify-center rounded-xl py-1 text-pink-300 active:bg-pink-500/20 transition">
-                <span class="text-sm leading-none">🔥</span>
-                <span class="font-orbitron text-[9px] font-bold mt-1">CIERRE</span>
+                <span class="text-xs leading-none">🔥</span>
+                <span class="font-orbitron text-[8px] font-bold mt-1">CIERRE</span>
             </a>
         </div>
     </nav>
 
     <!-- Footer discreto -->
-    <footer class="relative z-10 border-t border-slate-800/80 py-6 mb-16 md:mb-0 text-center text-[11px] text-slate-500 font-rajdhani tracking-widest uppercase">
+    <footer class="relative z-10 border-t border-slate-800/80 py-4 mb-14 md:mb-0 text-center text-[10px] text-slate-500 font-rajdhani tracking-widest uppercase">
         EJJ GAMEPLAN • RYSKOMBAT RULES • SUBMISSION AMATEUR (2R x 3MIN)
     </footer>
 
     <!-- SCRIPTS DE INTERACTIVIDAD Y PARTÍCULAS NEÓN -->
     <script>
-        // 1. Animaciones de entrada con IntersectionObserver
-        const observerOptions = {
-            threshold: 0.12,
-            rootMargin: '0px 0px -40px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.reveal-section').forEach(sec => observer.observe(sec));
-
-        // 2. Simulador Interactivo de Puntos Ryskombat
+        // 1. Simulador Interactivo de Puntos Ryskombat
         let currentScore = 0;
         let scoreMoves = [];
 
@@ -985,7 +927,7 @@
             const scoreEl = document.getElementById('simScore');
             scoreEl.textContent = currentScore;
             scoreEl.classList.add('scale-125');
-            setTimeout(() => scoreEl.classList.remove('scale-125'), 180);
+            setTimeout(() => scoreEl.classList.remove('scale-125'), 160);
 
             const historyEl = document.getElementById('scoreHistory');
             historyEl.innerHTML = `Secuencia: <span class="text-amber-300 font-semibold">${scoreMoves.join(' → ')}</span>`;
@@ -999,7 +941,23 @@
             document.getElementById('scoreHistory').innerHTML = 'Secuencia: <span class="text-slate-500 italic">Marcador reiniciado. Toca una posición para sumar.</span>';
         }
 
-        // 3. Modo Enfoque / Presentación para exponer sección por sección
+        // 2. Checklist Táctil de 7 Pasos
+        function toggleStep(btn, event) {
+            if (event) event.stopPropagation();
+            const icon = btn.querySelector('.step-check');
+            const isChecked = btn.classList.toggle('border-emerald-400/60');
+            if (isChecked) {
+                btn.classList.add('bg-emerald-950/35');
+                icon.classList.remove('fa-regular', 'text-slate-600');
+                icon.classList.add('fa-solid', 'text-emerald-400');
+            } else {
+                btn.classList.remove('bg-emerald-950/35');
+                icon.classList.remove('fa-solid', 'text-emerald-400');
+                icon.classList.add('fa-regular', 'text-slate-600');
+            }
+        }
+
+        // 3. Modo Enfoque para exponer sección por sección
         let focusModeActive = false;
 
         function toggleFocusMode() {
@@ -1014,7 +972,7 @@
             element.classList.add('active-focus');
         }
 
-        // 3B. Pestañas Interactivas del Reglamento RyskCombat (Prohibidas vs Permitidas)
+        // 4. Pestañas del Reglamento RyskCombat (Prohibidas vs Permitidas)
         function switchRulesTab(tab, event) {
             if (event) event.stopPropagation();
             const prohibidasPanel = document.getElementById('rulesProhibidasPanel');
@@ -1025,17 +983,17 @@
             if (tab === 'prohibidas') {
                 prohibidasPanel.classList.remove('hidden');
                 permitidasPanel.classList.add('hidden');
-                prohibidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold bg-rose-600 text-white shadow-[0_0_12px_rgba(225,29,72,0.6)] transition cursor-pointer';
-                permitidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold text-slate-300 hover:text-emerald-300 transition cursor-pointer';
+                prohibidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold bg-rose-600 text-white shadow-[0_0_12px_rgba(225,29,72,0.6)] transition cursor-pointer';
+                permitidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold text-slate-300 hover:text-emerald-300 transition cursor-pointer';
             } else {
                 prohibidasPanel.classList.add('hidden');
                 permitidasPanel.classList.remove('hidden');
-                permitidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold bg-emerald-600 text-white shadow-[0_0_12px_rgba(16,185,129,0.6)] transition cursor-pointer';
-                prohibidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg font-orbitron text-xs font-bold text-slate-300 hover:text-rose-300 transition cursor-pointer';
+                permitidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold bg-emerald-600 text-white shadow-[0_0_12px_rgba(16,185,129,0.6)] transition cursor-pointer';
+                prohibidasBtn.className = 'touch-target flex-1 sm:flex-initial px-3 py-1 rounded-lg font-orbitron text-[11px] font-bold text-slate-300 hover:text-rose-300 transition cursor-pointer';
             }
         }
 
-        // 3C. Pantalla completa en dispositivos compatibles
+        // 5. Pantalla completa
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {});
@@ -1044,7 +1002,7 @@
             }
         }
 
-        // 4. Canvas de Partículas / Destellos Neón Ambientales
+        // 6. Canvas de Partículas Neón Ambientales
         const canvas = document.getElementById('neon-particles');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -1056,17 +1014,15 @@
         }
 
         class Particle {
-            constructor() {
-                this.reset();
-            }
+            constructor() { this.reset(); }
             reset() {
                 this.x = Math.random() * canvas.width;
                 this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.2 + 0.6;
-                this.speedY = -(Math.random() * 0.45 + 0.12);
-                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = -(Math.random() * 0.42 + 0.12);
+                this.speedX = (Math.random() - 0.5) * 0.22;
                 this.color = colors[Math.floor(Math.random() * colors.length)];
-                this.alpha = Math.random() * 0.55 + 0.15;
+                this.alpha = Math.random() * 0.5 + 0.15;
             }
             update() {
                 this.y += this.speedY;
@@ -1080,7 +1036,7 @@
                 ctx.save();
                 ctx.globalAlpha = this.alpha;
                 ctx.fillStyle = this.color;
-                ctx.shadowBlur = 10;
+                ctx.shadowBlur = 8;
                 ctx.shadowColor = this.color;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -1092,18 +1048,13 @@
         function initParticles() {
             resizeCanvas();
             particles = [];
-            const count = Math.min(55, Math.floor(window.innerWidth / 22));
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle());
-            }
+            const count = Math.min(45, Math.floor(window.innerWidth / 24));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
         }
 
         function animateParticles() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
+            particles.forEach(p => { p.update(); p.draw(); });
             requestAnimationFrame(animateParticles);
         }
 
